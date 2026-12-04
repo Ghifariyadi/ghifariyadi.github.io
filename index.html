@@ -283,7 +283,8 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
 .dock{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .dock img{width:24px;height:24px;border-radius:6px}
 
-.skrow{margin-top:36px}
+.skrow{margin-top:48px}
+.skp+.phrow{margin-top:40px}
 .skb svg{transition:transform .5s cubic-bezier(.16,1,.3,1)!important}
 .skb[aria-expanded="true"] svg{transform:rotate(45deg)}
 .skp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.16,1,.3,1)!important}
@@ -315,6 +316,15 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
   <h1 id="name" aria-label="Ghifariyadi M. (Ghif)">Ghifariyadi M. <span class="nick">(Ghif)</span></h1>
   <p class="p">Currently pursuing a master’s at UC Berkeley, concentrating on applied statistics and causal inference. Graduating in May 2027.</p>
   <p class="p">Over the past five years, most of my work in strategy and analytics has focused on improving core business metrics for <b>two-sided marketplaces serving tens of millions of monthly active users</b> by identifying <b>which levers to prioritize and the optimal level for each</b>, through targeted initiatives considering business constraints and competitive dynamics, and evaluating their impact through <b>extensive experimentation</b>.</p>
+  <div class="phrow skrow">
+   <h2 class="ph">Skills</h2>
+   <button class="ddb skb" id="skb" type="button" aria-expanded="false" aria-controls="skp"><span id="skl">Show</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M1.5 5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="skp" id="skp" inert><div class="ski">
+   <div class="g" style="--d:0"><p class="gl">Causal Inference &amp; Experimentation</p><p>A/B Testing, Difference-in-Differences (DiD), Propensity Score Matching (PSM), Regression Discontinuity Design (RDD), Instrumental Variables (IV)</p></div>
+   <div class="g" style="--d:1"><p class="gl">Applied ML &amp; Optimization</p><p>Supervised Learning (Regression, Classification), Ensemble Methods, Demand Forecasting, Single &amp; Multi-Objective Optimization</p></div>
+   <div class="g" style="--d:2"><p class="gl">Data and BI tools</p><p>Programming (Python, R, SQL); Data warehouses (Google BigQuery, Alibaba MaxCompute); ETL (Airflow); Visualization (Tableau, Looker Studio, Metabase, QuickBI)</p></div>
+  </div></div>
   <div class="phrow">
    <h2 class="ph">Projects</h2>
    <div class="dd" id="dd">
@@ -325,7 +335,7 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
      <li role="option" data-c="reliability">Supply / Reliability<span></span></li>
      <li role="option" data-c="profitability">Profitability<span></span></li>
      <li role="option" data-c="policy">Data Visualization<span></span></li>
-     <li role="option" data-c="etl">Dashboarding &amp; ETL<span></span></li>
+     <li role="option" data-c="etl">ETL<span></span></li>
      <li role="option" data-c="insights">Consumer Insights (Text Data)<span></span></li>
     </ul>
    </div>
@@ -336,19 +346,10 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
    <li data-c="growth"><div><div class="meta"><span class="tag">Demand</span><span class="ind">Ride-hailing</span></div>Built a single-source-of-truth dashboard for the Strategy &amp; Planning demand team, covering economics metrics from number of orders and GMV to several conversion metrics, to monitor marketplace health across slices such as trip distance. Mostly used to understand user behavior within each slice and to track these metrics during pricing or product experiments.</div></li>
    <li data-c="insights"><div><div class="meta"><span class="tag">Consumer Insights (Text Data)</span><span class="ind">UC Berkeley class project</span></div>Built a pipeline to uncover toxicity patterns in Steam game reviews that can improve content moderation. Gemini labeled each review against a codebook first tested by human annotators (Cohen’s kappa 0.85–0.90), then Google’s Sensemaker handled further topic modeling. The same approach can uncover patterns in any text data, from trust and safety to app reviews and customer feedback.<a class="plink" href="https://ghifariyadi.github.io/team-steam/" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a></div></li>
    <li data-c="policy"><div><div class="meta"><span class="tag">Data Visualization</span><span class="ind">UC Berkeley class project</span></div>Analyzed how California public libraries changed from 2019 to 2023 from three angles, spending, visits, and programs, using the IMLS Public Libraries Survey. Built the analysis in R and SQL and turned the findings into explanatory charts.</div></li>
-   <li data-c="etl"><div><div class="meta"><span class="tag">Dashboarding &amp; ETL</span><span class="ind">Ride-hailing</span></div>Automated several manual data processes by developing ETL pipelines using Optimus (an Airflow-based orchestration framework) to push data into the MaxCompute data warehouse for production use.</div></li>
-   <li data-c="etl"><div><div class="meta"><span class="tag">Dashboarding &amp; ETL</span><span class="ind">Ride-hailing</span></div>Migrated more than a dozen queries, including dashboard queries, from BigQuery to MaxCompute for the Strategy &amp; Planning demand team.</div></li>
+   <li data-c="etl"><div><div class="meta"><span class="tag">ETL</span><span class="ind">Ride-hailing</span></div>Automated several manual data processes by developing ETL pipelines using Optimus (an Airflow-based orchestration framework) to push data into the MaxCompute data warehouse for production use.</div></li>
+   <li data-c="etl"><div><div class="meta"><span class="tag">ETL</span><span class="ind">Ride-hailing</span></div>Migrated more than a dozen queries, including dashboard queries, from BigQuery to MaxCompute for the Strategy &amp; Planning demand team.</div></li>
   </ol>
   <p class="pjempty" id="pjempty" hidden>Nothing here yet.</p>
-  <div class="phrow skrow">
-   <h2 class="ph">Skills</h2>
-   <button class="ddb skb" id="skb" type="button" aria-expanded="false" aria-controls="skp"><span id="skl">Show</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M1.5 5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
-  </div>
-  <div class="skp" id="skp" inert><div class="ski">
-   <div class="g" style="--d:0"><p class="gl">Causal Inference &amp; Experimentation</p><p>A/B Testing, Difference-in-Differences (DiD), Propensity Score Matching (PSM), Regression Discontinuity Design (RDD), Instrumental Variables (IV)</p></div>
-   <div class="g" style="--d:1"><p class="gl">Applied ML &amp; Optimization</p><p>Supervised Learning (Regression, Classification), Ensemble Methods, Demand Forecasting, Single &amp; Multi-Objective Optimization</p></div>
-   <div class="g" style="--d:2"><p class="gl">Data and BI tools</p><p>Programming (Python, R, SQL); Data warehouses (Google BigQuery, Alibaba MaxCompute); ETL (Airflow); Visualization (Tableau, Looker Studio, Metabase, QuickBI)</p></div>
-  </div></div>
   <div class="foot"><span>© 2026 Ghifariyadi M.</span><span id="clock"></span></div>
  </div></main>
 </div>
