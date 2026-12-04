@@ -297,6 +297,19 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
 [data-theme="light"] .skp .g p{color:#3d3d3d}
 [data-theme="light"] .skp .g .gl{color:var(--ink3)}
 @media (prefers-reduced-motion:reduce){.skp,.skp .g,.skb svg{transition:none!important}}
+
+.skh{margin:48px 0 6px}
+.acc+.phrow{margin-top:40px}
+.ah{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 0;background:none;border:0;color:var(--ink);font:400 16px/1.5 var(--f);text-align:left;cursor:pointer}
+.ah svg{flex:none;color:var(--ink3);transition:transform .5s cubic-bezier(.16,1,.3,1),color .2s ease!important}
+.ah:hover svg{color:var(--ink)}
+.ah[aria-expanded="true"] svg{transform:rotate(45deg);color:var(--ink)}
+.ab{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.16,1,.3,1)!important}
+.ab.open{grid-template-rows:1fr}
+.abi{overflow:hidden;min-height:0}
+.abi p{margin:0;padding:0 0 12px;font-size:15px;line-height:1.6;color:var(--ink2);opacity:0;transform:translate3d(0,6px,0);transition:opacity .2s ease,transform .25s ease!important}
+.ab.open .abi p{opacity:1;transform:none;transition:opacity .5s ease .12s,transform .7s cubic-bezier(.16,1,.3,1) .12s!important}
+@media (prefers-reduced-motion:reduce){.ab,.abi p,.ah svg{transition:none!important}}
 </style>
 </head>
 <body>
@@ -316,15 +329,12 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
   <h1 id="name" aria-label="Ghifariyadi M. (Ghif)">Ghifariyadi M. <span class="nick">(Ghif)</span></h1>
   <p class="p">Currently pursuing a master’s at UC Berkeley, concentrating on applied statistics and causal inference. Graduating in May 2027.</p>
   <p class="p">Over the past five years, most of my work in strategy and analytics has focused on improving core business metrics for <b>two-sided marketplaces serving tens of millions of monthly active users</b> by identifying <b>which levers to prioritize and the optimal level for each</b>, through targeted initiatives considering business constraints and competitive dynamics, and evaluating their impact through <b>extensive experimentation</b>.</p>
-  <div class="phrow skrow">
-   <h2 class="ph">Skills</h2>
-   <button class="ddb skb" id="skb" type="button" aria-expanded="false" aria-controls="skp"><span id="skl">Show</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M1.5 5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+  <h2 class="ph skh">Skills</h2>
+  <div class="acc">
+   <div class="ai"><button class="ah" type="button" aria-expanded="false" aria-controls="ak0"><span>Causal Inference &amp; Experimentation</span><svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M1.5 5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button><div class="ab" id="ak0" inert><div class="abi"><p>A/B Testing, Difference-in-Differences (DiD), Propensity Score Matching (PSM), Regression Discontinuity Design (RDD), Instrumental Variables (IV)</p></div></div></div>
+   <div class="ai"><button class="ah" type="button" aria-expanded="false" aria-controls="ak1"><span>Applied ML &amp; Optimization</span><svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M1.5 5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button><div class="ab" id="ak1" inert><div class="abi"><p>Supervised Learning (Regression, Classification), Ensemble Methods, Demand Forecasting, Single &amp; Multi-Objective Optimization</p></div></div></div>
+   <div class="ai"><button class="ah" type="button" aria-expanded="false" aria-controls="ak2"><span>Data and BI tools</span><svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M1.5 5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button><div class="ab" id="ak2" inert><div class="abi"><p>Programming (Python, R, SQL); Data warehouses (Google BigQuery, Alibaba MaxCompute); ETL (Airflow); Visualization (Tableau, Looker Studio, Metabase, QuickBI)</p></div></div></div>
   </div>
-  <div class="skp" id="skp" inert><div class="ski">
-   <div class="g" style="--d:0"><p class="gl">Causal Inference &amp; Experimentation</p><p>A/B Testing, Difference-in-Differences (DiD), Propensity Score Matching (PSM), Regression Discontinuity Design (RDD), Instrumental Variables (IV)</p></div>
-   <div class="g" style="--d:1"><p class="gl">Applied ML &amp; Optimization</p><p>Supervised Learning (Regression, Classification), Ensemble Methods, Demand Forecasting, Single &amp; Multi-Objective Optimization</p></div>
-   <div class="g" style="--d:2"><p class="gl">Data and BI tools</p><p>Programming (Python, R, SQL); Data warehouses (Google BigQuery, Alibaba MaxCompute); ETL (Airflow); Visualization (Tableau, Looker Studio, Metabase, QuickBI)</p></div>
-  </div></div>
   <div class="phrow">
    <h2 class="ph">Projects</h2>
    <div class="dd" id="dd">
@@ -461,6 +471,9 @@ const ck=$("clock"),tk=()=>{ck.textContent=new Intl.DateTimeFormat("en-US",{time
 (()=>{const b=document.getElementById('skb'),p=document.getElementById('skp'),l=document.getElementById('skl');if(!b||!p)return;
  b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);p.classList.toggle('open',o);p.inert=!o;l.textContent=o?'Hide':'Show'});
 })();
+
+(()=>{document.querySelectorAll('.ah').forEach(h=>{const p=document.getElementById(h.getAttribute('aria-controls'));
+ h.addEventListener('click',()=>{const o=h.getAttribute('aria-expanded')!=='true';h.setAttribute('aria-expanded',o);p.classList.toggle('open',o);p.inert=!o})})})();
 </script>
 </body>
 </html>
