@@ -189,24 +189,24 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
 .meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:2px 0 8px}
 .meta .tag{display:inline-block;margin:0}
 .ind{font-size:13px;color:var(--ink3)}
-@keyframes gUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes gUp{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @keyframes gDd{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes gFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:no-preference){
- .js .doc>*{animation:gUp .9s cubic-bezier(.16,1,.3,1) both!important}
- .js .doc>:nth-child(2){animation-delay:.07s!important}
- .js .doc>:nth-child(3){animation-delay:.14s!important}
- .js .doc>:nth-child(4){animation-delay:.21s!important}
- .js .doc>:nth-child(5){animation-delay:.28s!important}
- .js .doc>.pj,.js .doc>.foot,.js .doc>.pjempty{animation:none!important}
- .js .pj>li{opacity:0}
- .js .pj>li.in{animation:gUp .7s cubic-bezier(.16,1,.3,1) both!important;animation-delay:calc(var(--i,0) * 80ms)!important}
+ .js .sr{opacity:0}
+ .js .sr.in{animation:gUp 1s cubic-bezier(.16,1,.3,1) both!important;animation-delay:calc(var(--i,0) * 90ms)!important}
+ .plink span{display:inline-block;transition:transform .3s cubic-bezier(.16,1,.3,1)!important}
+ .plink:hover span{transform:translate(2px,-2px)}
+ .plink{transition:color .2s ease,text-decoration-color .2s ease!important}
  .ddm:not([hidden]){animation:gDd .18s cubic-bezier(.16,1,.3,1) both!important;transform-origin:top right}
  .ddb svg{transition:transform .25s cubic-bezier(.16,1,.3,1)!important}
  .ddb[aria-expanded="true"] svg{transform:rotate(180deg)}
  .ddb,.ddm li{transition:background-color .15s ease,border-color .15s ease,color .15s ease!important}
  .pjempty:not([hidden]){animation:gFade .4s ease both!important}
 }
+
+.plink{display:table;margin-top:10px;font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:#444;text-underline-offset:4px}
+.plink:hover{text-decoration-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -242,7 +242,7 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
   <ol class="pj">
    <li data-c="growth"><div><div class="meta"><span class="tag">Growth</span><span class="ind">Ride-hailing</span></div>Improved completed orders by building sharper user segmentation based on price sensitivity and other relevant signals, refined over several projects and iterations across cities and use cases. Results varied, but on average lifted completed orders by tens of percent.</div></li>
    <li data-c="reliability"><div><div class="meta"><span class="tag">Reliability</span><span class="ind">Ride-hailing</span></div>Cut customer waiting time by ~42% at Soekarno-Hatta International Airport (CGK), Indonesia’s busiest airport (~90% of JFK’s passenger traffic), by positioning drivers ahead of passenger demand. Built the ride-hailing demand forecasting model behind it with LightGBM and XGBoost, at 12% MAPE.</div></li>
-   <li data-c="insights"><div><div class="meta"><span class="tag">Consumer Insights (Text Data)</span><span class="ind">UC Berkeley class project</span></div>Built a pipeline to uncover toxicity patterns in Steam game reviews that can improve content moderation. Gemini labeled each review against a codebook first tested by human annotators (Cohen’s kappa 0.85–0.90), then Google’s Sensemaker handled further topic modeling. The same approach can uncover patterns in any text data, from trust and safety to app reviews and customer feedback.</div></li>
+   <li data-c="insights"><div><div class="meta"><span class="tag">Consumer Insights (Text Data)</span><span class="ind">UC Berkeley class project</span></div>Built a pipeline to uncover toxicity patterns in Steam game reviews that can improve content moderation. Gemini labeled each review against a codebook first tested by human annotators (Cohen’s kappa 0.85–0.90), then Google’s Sensemaker handled further topic modeling. The same approach can uncover patterns in any text data, from trust and safety to app reviews and customer feedback.<a class="plink" href="https://ghifariyadi.github.io/team-steam/" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a></div></li>
   </ol>
   <p class="pjempty" id="pjempty" hidden>Nothing here yet.</p>
   <div class="foot"><span>© 2026 Ghifariyadi M.</span><span id="clock"></span></div>
@@ -275,7 +275,8 @@ setInterval(()=>document.querySelectorAll(".rv:not(.on)").forEach(el=>{if(el.get
 /* smooth scrolling: long, eased glide */
 let ty=scrollY,cy=scrollY,gl=false;const maxY=()=>document.documentElement.scrollHeight-innerHeight;
 const glide=()=>{gl=true;cy=L(cy,ty,.065);if(Math.abs(ty-cy)<.4){cy=ty;gl=false}scrollTo(0,cy);if(gl)requestAnimationFrame(glide)};
-const goTo=y=>{if(R){scrollTo(0,y);return}if(!gl)cy=scrollY;ty=Math.max(0,Math.min(maxY(),y));if(!gl)requestAnimationFrame(glide)};
+let ez=0;const ease=y=>{cancelAnimationFrame(ez);const y0=scrollY,d=y-y0;if(!d)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){scrollTo(0,y);return}const T=Math.min(1500,Math.max(800,500+Math.abs(d)*.25)),t0=performance.now(),f=t=>t<.5?16*t**5:1-(-2*t+2)**5/2;const step=n=>{const p=Math.min(1,(n-t0)/T);scrollTo(0,y0+d*f(p));if(p<1)ez=requestAnimationFrame(step)};ez=requestAnimationFrame(step);const stop=()=>{cancelAnimationFrame(ez);['wheel','touchstart','keydown'].forEach(k=>removeEventListener(k,stop))};['wheel','touchstart','keydown'].forEach(k=>addEventListener(k,stop,{passive:true,once:true}))};
+const goTo=y=>{if(R){ease(y);return}if(!gl)cy=scrollY;ty=Math.max(0,Math.min(maxY(),y));if(!gl)requestAnimationFrame(glide)};
 if(fine&&!R)addEventListener("wheel",e=>{if(e.ctrlKey)return;e.preventDefault();if(!gl){cy=ty=scrollY}goTo(ty+e.deltaY*(e.deltaMode===1?32:1))},{passive:false});
 addEventListener("scroll",()=>{if(!gl){ty=cy=scrollY}},{passive:true});
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"],[data-top]');if(!a)return;e.preventDefault();const id=a.dataset.top!==undefined?"home":a.getAttribute("href").slice(1);
@@ -317,9 +318,9 @@ const ck=$("clock"),tk=()=>{ck.textContent=new Intl.DateTimeFormat("en-US",{time
   else if(e.key==='ArrowUp'){{const v=vis();k=opts.indexOf(v[(v.indexOf(opts[k])-1+v.length)%v.length]);}mark();e.preventDefault()}else if(e.key==='Enter'){pick(opts[k]);e.preventDefault()}});
 })();
 
-(()=>{const items=[...document.querySelectorAll('.pj>li')];if(!('IntersectionObserver' in window)){items.forEach(l=>l.classList.add('in'));return}
+(()=>{const items=[...document.querySelectorAll('.pj>li')],blocks=[...document.querySelectorAll('.doc>*:not(.pj):not(.pjempty)'),...items];blocks.forEach(b=>b.classList.add('sr'));if(!('IntersectionObserver' in window)){blocks.forEach(l=>l.classList.add('in'));return}
  const io=new IntersectionObserver(es=>{let b=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty('--i',b++);e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
- items.forEach(l=>io.observe(l));
+ blocks.forEach(l=>io.observe(l));
  window.__pjReplay=()=>{let i=0;items.forEach(l=>{if(l.hidden)return;io.unobserve(l);l.classList.remove('in');l.style.setProperty('--i',i++);void l.offsetWidth;l.classList.add('in')})};
 })();
 </script>
