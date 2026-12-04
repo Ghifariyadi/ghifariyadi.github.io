@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a">
 <script>(function(){var d=document.documentElement,t;d.classList.add("js");try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})()</script>
@@ -260,7 +261,11 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
 [data-theme="light"] .cv a{color:#0b57d0}
 .cv h1{overflow-wrap:normal;word-break:normal;hyphens:none}
 .cv .ct span{white-space:nowrap}
-@media (max-width:640px){.cv{font-size:15px}.cv h1{font-size:23px}.cv .ct{font-size:13.5px}.cv .hd>span:last-child{margin-left:0;color:var(--ink2)}.cv .hd{flex-direction:column;gap:0}.cv ul{padding-left:20px}}
+.sheetwrap{position:relative;width:100%}
+.cv{width:800px;transform-origin:top left}
+.cv h1{font-size:30px}
+.cv .hd{flex-wrap:nowrap}
+@media (max-width:640px){.page:has(.cv){padding-left:14px!important;padding-right:14px!important}}
 @media print{.chrome,.top,.mbar,.mtop,.spot{display:none!important}.win{border:0!important;width:100%!important;margin:0!important}body,.win{background:#fff!important}
  .page{padding:0!important}.cv *{color:#111!important}.sr{opacity:1!important;animation:none!important}}
 </style>
@@ -278,7 +283,7 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
   <nav class="tabs" aria-label="Sections"><a class="tab mag" href="./"><img class="fv" src="me-64.jpg" alt="">Home</a><a class="tab mag on" href="#home" data-s="home"><svg class="fv fvd" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.5L12.25 4.5v9.75H4z"/><path d="M9.5 1.75V4.5h2.75M6 8h4.5M6 10.5h4.5"/></svg>CV</a></nav>
  </div>
  <main class="page"><div class="doc">
- <div class="cv">
+ <div class="sheetwrap" id="sw"><div class="cv" id="sheet">
   <h1 id="name" aria-label="Muhammad “Ghif” Ghifariyadi">Muhammad “Ghif” Ghifariyadi</h1>
   <p class="ct"><span>ghifariyadi.muhammad@gmail.com</span> · <span>(510) 960-9200</span> · <span><a href="https://www.linkedin.com/in/ghifariyadi/" target="_blank" rel="noopener">linkedin.com/in/ghifariyadi</a></span> · <span><a href="./">https://ghifariyadi.github.io/</a></span></p>
 
@@ -312,7 +317,7 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
   <p><b>Causal Inference &amp; Experimentation:</b> A/B Testing, Difference-in-Differences (DiD), Propensity Score Matching (PSM), Regression Discontinuity Design (RDD), Instrumental Variables (IV)</p>
   <p><b>Applied ML &amp; Optimization:</b> Supervised Learning (Regression, Classification), Ensemble Methods, Demand Forecasting, Single &amp; Multi-Objective Optimization</p>
   <p><b>Data and BI tools:</b> Programming (Python, R, SQL); Data warehouses (Google BigQuery, Alibaba MaxCompute); ETL (Airflow); Visualization (Tableau, Looker Studio, Metabase, QuickBI)</p>
- </div>
+ </div></div>
   <div class="foot"><span>© 2026 Ghifariyadi M.</span><span id="clock"></span></div>
  </div></main>
 </div>
@@ -396,6 +401,11 @@ const ck=$("clock"),tk=()=>{ck.textContent=new Intl.DateTimeFormat("en-US",{time
 (()=>{const d=document.documentElement,b=document.getElementById('thm'),m=document.querySelector('meta[name="theme-color"]');
  const sync=()=>{const l=d.dataset.theme==='light';b.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode');if(m)m.content=l?'#ececec':'#000'};sync();
  b.addEventListener('click',()=>{d.classList.add('tt');d.dataset.theme=d.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',d.dataset.theme)}catch(e){}sync();setTimeout(()=>d.classList.remove('tt'),400)});
+})();
+
+(()=>{const w=document.getElementById('sw'),s=document.getElementById('sheet');if(!w||!s)return;
+ const fit=()=>{const k=Math.min(1,w.clientWidth/800);s.style.transform=k<1?`scale(${k})`:'';w.style.height=k<1?(s.offsetHeight*k)+'px':''};
+ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
 })();
 </script>
 </body>
