@@ -310,6 +310,12 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
 .abi p{margin:0;padding:0 0 12px;font-size:15px;line-height:1.6;color:var(--ink2);opacity:0;transform:translate3d(0,6px,0);transition:opacity .2s ease,transform .25s ease!important}
 .ab.open .abi p{opacity:1;transform:none;transition:opacity .5s ease .12s,transform .7s cubic-bezier(.16,1,.3,1) .12s!important}
 @media (prefers-reduced-motion:reduce){.ab,.abi p,.ah svg{transition:none!important}}
+
+.ucb{display:inline-block;height:1.12em;aspect-ratio:420/83;margin:0 -.04em 0 .02em;vertical-align:-.26em;background:#fdb515;
+ -webkit-mask:url(ucb-mask.png) center/contain no-repeat;mask:url(ucb-mask.png) center/contain no-repeat}
+[data-theme="light"] .ucb{background:#002676}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.ucb{background:#002676}}
 </style>
 </head>
 <body>
@@ -327,7 +333,7 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
  <main class="page"><div class="doc">
   <span class="loc">Berkeley, CA</span>
   <h1 id="name" aria-label="Ghifariyadi M. (Ghif)">Ghifariyadi M. <span class="nick">(Ghif)</span></h1>
-  <p class="p">Currently pursuing a master’s at UC Berkeley, concentrating on applied statistics and causal inference. Graduating in May 2027.</p>
+  <p class="p">Currently pursuing a master’s at <span class="ucb" role="img" aria-label="UC Berkeley"><span class="vh">UC Berkeley</span></span>, concentrating on applied statistics and causal inference. Graduating in May 2027.</p>
   <p class="p">Over the past five years, most of my work in strategy and analytics has focused on improving core business metrics for <b>two-sided marketplaces serving tens of millions of monthly active users</b> by identifying <b>which levers to prioritize and the optimal level for each</b>, through targeted initiatives considering business constraints and competitive dynamics, and evaluating their impact through <b>extensive experimentation</b>.</p>
   <h2 class="ph skh">Skills</h2>
   <div class="acc">
