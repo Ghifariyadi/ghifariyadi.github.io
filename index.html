@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a">
+<script>document.documentElement.classList.add("js")</script>
 <title>Ghifariyadi M. (Ghif)</title>
 <link rel="icon" href="me-64.jpg">
 <meta name="description" content="Master’s student at UC Berkeley in applied statistics and causal inference. Five years in strategy and analytics for two-sided marketplaces.">
@@ -168,7 +169,7 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
 
 .pj .tag{display:table;margin:2px 0 8px;padding:2px 8px;border:1px solid var(--line2);border-radius:999px;font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--ink2);letter-spacing:.01em}
 
-.phrow{display:flex;align-items:center;justify-content:space-between;margin:48px 0 14px}
+.phrow{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;margin:48px 0 14px}
 .phrow .ph{margin:0}
 .dd{position:relative}
 .ddb{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 10px 0 12px;background:#161616;border:1px solid var(--line2);border-radius:8px;color:var(--ink);font:500 13px var(--f);cursor:pointer}
@@ -184,6 +185,28 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
 .pj > li[hidden]{display:none!important}
 
 .pjempty{margin:0;padding:4px 0 18px 36px;color:var(--ink3);font-size:15px}
+
+.meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:2px 0 8px}
+.meta .tag{display:inline-block;margin:0}
+.ind{font-size:13px;color:var(--ink3)}
+@keyframes gUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes gDd{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes gFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+ .js .doc>*{animation:gUp .9s cubic-bezier(.16,1,.3,1) both!important}
+ .js .doc>:nth-child(2){animation-delay:.07s!important}
+ .js .doc>:nth-child(3){animation-delay:.14s!important}
+ .js .doc>:nth-child(4){animation-delay:.21s!important}
+ .js .doc>:nth-child(5){animation-delay:.28s!important}
+ .js .doc>.pj,.js .doc>.foot,.js .doc>.pjempty{animation:none!important}
+ .js .pj>li{opacity:0}
+ .js .pj>li.in{animation:gUp .7s cubic-bezier(.16,1,.3,1) both!important;animation-delay:calc(var(--i,0) * 80ms)!important}
+ .ddm:not([hidden]){animation:gDd .18s cubic-bezier(.16,1,.3,1) both!important;transform-origin:top right}
+ .ddb svg{transition:transform .25s cubic-bezier(.16,1,.3,1)!important}
+ .ddb[aria-expanded="true"] svg{transform:rotate(180deg)}
+ .ddb,.ddm li{transition:background-color .15s ease,border-color .15s ease,color .15s ease!important}
+ .pjempty:not([hidden]){animation:gFade .4s ease both!important}
+}
 </style>
 </head>
 <body>
@@ -217,9 +240,9 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
    </div>
   </div>
   <ol class="pj">
-   <li data-c="growth"><div><span class="tag">Growth</span>Improved completed orders by building sharper user segmentation based on price sensitivity and other relevant signals, refined over several projects and iterations across cities and use cases. Results varied, but on average lifted completed orders by tens of percent.</div></li>
-   <li data-c="reliability"><div><span class="tag">Reliability</span>Cut customer waiting time by ~42% at Soekarno-Hatta International Airport (CGK), Indonesia’s busiest airport (~90% of JFK’s passenger traffic), by positioning drivers ahead of passenger demand. Built the ride-hailing demand forecasting model behind it with LightGBM and XGBoost, at 12% MAPE.</div></li>
-   <li data-c="insights"><div><span class="tag">Consumer Insights (Text Data)</span>Built a pipeline with my team at Berkeley to make sense of 7,365 Steam game reviews, ~80% of them not in English. Gemini labeled each review in its original language against a codebook two human raters agreed on, then Google’s Sensemaker grouped the toxic ones into themes. The same setup carries over to trust and safety, app reviews, or customer feedback.</div></li>
+   <li data-c="growth"><div><div class="meta"><span class="tag">Growth</span><span class="ind">Ride-hailing</span></div>Improved completed orders by building sharper user segmentation based on price sensitivity and other relevant signals, refined over several projects and iterations across cities and use cases. Results varied, but on average lifted completed orders by tens of percent.</div></li>
+   <li data-c="reliability"><div><div class="meta"><span class="tag">Reliability</span><span class="ind">Ride-hailing</span></div>Cut customer waiting time by ~42% at Soekarno-Hatta International Airport (CGK), Indonesia’s busiest airport (~90% of JFK’s passenger traffic), by positioning drivers ahead of passenger demand. Built the ride-hailing demand forecasting model behind it with LightGBM and XGBoost, at 12% MAPE.</div></li>
+   <li data-c="insights"><div><div class="meta"><span class="tag">Consumer Insights (Text Data)</span><span class="ind">UC Berkeley class project</span></div>Built an LLM-assisted pipeline with my team to uncover toxicity patterns in Steam game reviews that can sharpen content moderation. Gemini labeled each review against a codebook first tested by human annotators (Cohen’s kappa 0.85–0.90), then Google’s Sensemaker handled further topic modeling. The same approach can uncover patterns in any text data, from trust and safety to app reviews and customer feedback.</div></li>
   </ol>
   <p class="pjempty" id="pjempty" hidden>Nothing here yet.</p>
   <div class="foot"><span>© 2026 Ghifariyadi M.</span><span id="clock"></span></div>
@@ -285,13 +308,19 @@ const ck=$("clock"),tk=()=>{ck.textContent=new Intl.DateTimeFormat("en-US",{time
  let k=0;const open=v=>{m.hidden=!v;b.setAttribute('aria-expanded',v);if(v){k=opts.findIndex(o=>o.getAttribute('aria-selected')==='true');mark();}};
  const vis=()=>opts.filter(o=>!o.hidden);const mark=()=>opts.forEach((o,i)=>o.classList.toggle('kb',i===k));
  const pick=o=>{const c=o.dataset.c;opts.forEach(x=>x.setAttribute('aria-selected',x===o));lab.textContent=o.firstChild.textContent;
-  let n=0;items.forEach(i=>{const on=c==='all'||i.dataset.c===c;i.hidden=!on;n+=on});empty.hidden=n>0;open(false);b.focus();};
+  let n=0;items.forEach(i=>{const on=c==='all'||i.dataset.c===c;i.hidden=!on;n+=on});empty.hidden=n>0;window.__pjReplay&&__pjReplay();open(false);b.focus();};
  b.addEventListener('click',e=>{e.stopPropagation();open(m.hidden)});
  opts.forEach(o=>o.addEventListener('click',e=>{e.stopPropagation();pick(o)}));
  document.addEventListener('click',()=>open(false));
  document.addEventListener('keydown',e=>{if(m.hidden)return;
   if(e.key==='Escape'){open(false);b.focus()}else if(e.key==='ArrowDown'){{const v=vis();k=opts.indexOf(v[(v.indexOf(opts[k])+1)%v.length]);}mark();e.preventDefault()}
   else if(e.key==='ArrowUp'){{const v=vis();k=opts.indexOf(v[(v.indexOf(opts[k])-1+v.length)%v.length]);}mark();e.preventDefault()}else if(e.key==='Enter'){pick(opts[k]);e.preventDefault()}});
+})();
+
+(()=>{const items=[...document.querySelectorAll('.pj>li')];if(!('IntersectionObserver' in window)){items.forEach(l=>l.classList.add('in'));return}
+ const io=new IntersectionObserver(es=>{let b=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty('--i',b++);e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+ items.forEach(l=>io.observe(l));
+ window.__pjReplay=()=>{let i=0;items.forEach(l=>{if(l.hidden)return;io.unobserve(l);l.classList.remove('in');l.style.setProperty('--i',i++);void l.offsetWidth;l.classList.add('in')})};
 })();
 </script>
 </body>
