@@ -262,6 +262,40 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
 [data-theme="light"] .cv ul,[data-theme="light"] .cv .prev,[data-theme="light"] .cv .sk{color:#3d3d3d}
 @media print{.chrome,.top,.mbar,.mtop,.spot{display:none!important}.win{border:0!important;width:100%!important;margin:0!important}body,.win{background:#fff!important}
  .page{padding:0!important}.cv *{color:#111!important}.sr{opacity:1!important;animation:none!important}}
+
+
+.num{font-family:var(--mono);font-size:.92em;color:var(--ink);font-variant-numeric:tabular-nums}
+.lights i{cursor:pointer;position:relative;outline-offset:2px}
+.lights i::after{position:absolute;inset:0;display:grid;place-items:center;font:700 9px/1 var(--f);color:rgba(0,0,0,.55);opacity:0}
+.lights:hover i::after,.lights i:focus-visible::after{opacity:1}
+.lights i[data-a="close"]::after{content:"×";font-size:10px}
+.lights i[data-a="min"]::after{content:"−"}
+.lights i[data-a="zoom"]::after{content:"+"}
+.lights:hover i:nth-child(1),.lights i:focus-visible:nth-child(1){background:#ff5f57}
+.lights:hover i:nth-child(2),.lights i:focus-visible:nth-child(2){background:#febc2e}
+.lights:hover i:nth-child(3),.lights i:focus-visible:nth-child(3){background:#28c840}
+.win.wide{width:calc(100% - 24px)!important;margin-top:12px}
+.closed{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;z-index:40;text-align:center}
+.closed[hidden],.dock[hidden]{display:none}
+.closed p{margin:0;color:var(--ink3);font-size:15px}
+.closed button,.dock{font:500 14px var(--f);color:var(--ink);background:var(--win);border:1px solid var(--line2);border-radius:10px;padding:9px 16px;cursor:pointer}
+.closed button:hover,.dock:hover{border-color:var(--ink3)}
+.dock{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.dock img{width:24px;height:24px;border-radius:6px}
+
+.skrow{margin-top:36px}
+.skb svg{transition:transform .5s cubic-bezier(.16,1,.3,1)!important}
+.skb[aria-expanded="true"] svg{transform:rotate(45deg)}
+.skp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.16,1,.3,1)!important}
+.skp.open{grid-template-rows:1fr}
+.ski{overflow:hidden;min-height:0}
+.skp .g{padding:0 0 16px;opacity:0;transform:translate3d(0,8px,0);transition:opacity .25s ease,transform .3s ease!important}
+.skp.open .g{opacity:1;transform:none;transition:opacity .6s ease calc(.12s + var(--d)*.1s),transform .8s cubic-bezier(.16,1,.3,1) calc(.12s + var(--d)*.1s)!important}
+.skp .g p{margin:0;font-size:15.5px;line-height:1.6;color:#c9c9c9}
+.skp .g .gl{font-size:13px;color:var(--ink3);margin-bottom:2px}
+[data-theme="light"] .skp .g p{color:#3d3d3d}
+[data-theme="light"] .skp .g .gl{color:var(--ink3)}
+@media (prefers-reduced-motion:reduce){.skp,.skp .g,.skb svg{transition:none!important}}
 </style>
 </head>
 <body>
@@ -269,7 +303,7 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
 <div class="win" id="home">
  <div class="chrome">
   <div class="tb">
-   <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+   <div class="lights"><i role="button" tabindex="0" data-a="close" aria-label="Close window"></i><i role="button" tabindex="0" data-a="min" aria-label="Minimize window"></i><i role="button" tabindex="0" data-a="zoom" aria-label="Expand window"></i></div>
    <div class="nav2"><button class="ib mag" type="button" aria-label="Back to top" data-top><svg viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button></div>
    <div class="addr"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg><span>ghifariyadi.github.io<span class="path" id="path"></span></span><i class="load" id="load"></i></div>
    <div class="tbr"><button class="ib" id="thm" type="button" aria-label="Switch to light mode"><svg class="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.2"/><path d="M10 2.5v1.6M10 15.9v1.6M2.5 10h1.6M15.9 10h1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M4.7 15.3l1.1-1.1M14.2 5.8l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 20 20"><path d="M15.5 12.3A6 6 0 0 1 7.7 4.5a6 6 0 1 0 7.8 7.8z"/></svg></button><a class="ib cvb" href="Ghifariyadi_M._Resume.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)">CV</a><a class="ib mag" href="https://www.linkedin.com/in/ghifariyadi/" aria-label="LinkedIn"><svg viewBox="0 0 20 20"><path d="M6 7v7M6 4.5v.01M9.5 14v-4a2.2 2.2 0 0 1 4.5 0v4M9.5 7v7"/></svg></a></div>
@@ -290,19 +324,32 @@ body,a,button{cursor:auto!important}a,button{cursor:pointer!important}
      <li role="option" data-c="growth">Growth<span></span></li>
      <li role="option" data-c="reliability">Reliability<span></span></li>
      <li role="option" data-c="profitability">Profitability<span></span></li>
+     <li role="option" data-c="policy">Data Visualization<span></span></li>
      <li role="option" data-c="insights">Consumer Insights (Text Data)<span></span></li>
     </ul>
    </div>
   </div>
   <ol class="pj">
+   <li data-c="reliability"><div><div class="meta"><span class="tag">Reliability</span><span class="ind">Ride-hailing</span></div>Cut customer waiting time by ~<span class="num" data-to="42">42</span>% at Soekarno-Hatta International Airport (CGK), Indonesia’s busiest airport (~90% of JFK’s passenger traffic), by positioning drivers ahead of passenger demand. Built the ride-hailing demand forecasting model behind it with LightGBM and XGBoost, at <span class="num" data-to="12">12</span>% MAPE.</div></li>
    <li data-c="growth"><div><div class="meta"><span class="tag">Growth</span><span class="ind">Ride-hailing</span></div>Improved completed orders by building sharper user segmentation based on price sensitivity and other relevant signals, refined over several projects and iterations across cities and use cases. Results varied, but on average lifted completed orders by tens of percent.</div></li>
-   <li data-c="reliability"><div><div class="meta"><span class="tag">Reliability</span><span class="ind">Ride-hailing</span></div>Cut customer waiting time by ~42% at Soekarno-Hatta International Airport (CGK), Indonesia’s busiest airport (~90% of JFK’s passenger traffic), by positioning drivers ahead of passenger demand. Built the ride-hailing demand forecasting model behind it with LightGBM and XGBoost, at 12% MAPE.</div></li>
    <li data-c="insights"><div><div class="meta"><span class="tag">Consumer Insights (Text Data)</span><span class="ind">UC Berkeley class project</span></div>Built a pipeline to uncover toxicity patterns in Steam game reviews that can improve content moderation. Gemini labeled each review against a codebook first tested by human annotators (Cohen’s kappa 0.85–0.90), then Google’s Sensemaker handled further topic modeling. The same approach can uncover patterns in any text data, from trust and safety to app reviews and customer feedback.<a class="plink" href="https://ghifariyadi.github.io/team-steam/" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a></div></li>
+   <li data-c="policy"><div><div class="meta"><span class="tag">Data Visualization</span><span class="ind">UC Berkeley class project</span></div>Analyzed how California public libraries changed from 2019 to 2023 from three angles, spending, visits, and programs, using the IMLS Public Libraries Survey. Built the analysis in R and SQL and turned the findings into explanatory charts.</div></li>
   </ol>
   <p class="pjempty" id="pjempty" hidden>Nothing here yet.</p>
+  <div class="phrow skrow">
+   <h2 class="ph">Skills</h2>
+   <button class="ddb skb" id="skb" type="button" aria-expanded="false" aria-controls="skp"><span id="skl">Show</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M1.5 5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="skp" id="skp" inert><div class="ski">
+   <div class="g" style="--d:0"><p class="gl">Causal Inference &amp; Experimentation</p><p>A/B Testing, Difference-in-Differences (DiD), Propensity Score Matching (PSM), Regression Discontinuity Design (RDD), Instrumental Variables (IV)</p></div>
+   <div class="g" style="--d:1"><p class="gl">Applied ML &amp; Optimization</p><p>Supervised Learning (Regression, Classification), Ensemble Methods, Demand Forecasting, Single &amp; Multi-Objective Optimization</p></div>
+   <div class="g" style="--d:2"><p class="gl">Data and BI tools</p><p>Programming (Python, R, SQL); Data warehouses (Google BigQuery, Alibaba MaxCompute); ETL (Airflow); Visualization (Tableau, Looker Studio, Metabase, QuickBI)</p></div>
+  </div></div>
   <div class="foot"><span>© 2026 Ghifariyadi M.</span><span id="clock"></span></div>
  </div></main>
 </div>
+<div class="closed" id="closed" hidden><p>Window closed.</p><button type="button" id="reopen">Reopen</button></div>
+<button type="button" class="dock" id="dock" hidden><img src="me-64.jpg" alt="">Ghifariyadi M.</button>
 <nav class="mbar" aria-label="Browser">
  <div class="mpill"><span class="aa">AA</span><span class="dm">ghifariyadi.github.io<span class="path" id="path2"></span></span><i class="load" id="load2"></i></div>
  <div class="mrow">
@@ -383,6 +430,31 @@ const ck=$("clock"),tk=()=>{ck.textContent=new Intl.DateTimeFormat("en-US",{time
 (()=>{const d=document.documentElement,b=document.getElementById('thm'),m=document.querySelector('meta[name="theme-color"]');
  const sync=()=>{const l=d.dataset.theme==='light';b.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode');if(m)m.content=l?'#ececec':'#000'};sync();
  b.addEventListener('click',()=>{d.classList.add('tt');d.dataset.theme=d.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',d.dataset.theme)}catch(e){}sync();setTimeout(()=>d.classList.remove('tt'),400)});
+})();
+
+(()=>{const win=document.querySelector('.win'),closed=document.getElementById('closed'),dock=document.getElementById('dock'),topb=document.getElementById('top');if(!win)return;
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,E='cubic-bezier(.16,1,.3,1)',anim=(el,k,o)=>calm?{finished:Promise.resolve()}:el.animate(k,o);
+ const hide=()=>{win.style.visibility='hidden';win.style.height='0';win.style.overflow='hidden';win.style.margin='0 auto';if(topb)topb.style.display='none'};
+ const show=()=>{win.style.visibility='';win.style.height='';win.style.overflow='';win.style.margin='';if(topb)topb.style.display=''};
+ const act={
+  close(){anim(win,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.96)'}],{duration:260,easing:'ease-in'}).finished.then(()=>{hide();closed.hidden=false;anim(closed,[{opacity:0},{opacity:1}],{duration:400,easing:'ease'});document.getElementById('reopen').focus()})},
+  min(){const r=win.getBoundingClientRect(),dy=innerHeight-r.top-40;anim(win,[{opacity:1,transform:'none'},{opacity:0,transform:`translateY(${Math.min(dy,innerHeight)}px) scale(.08)`}],{duration:520,easing:'cubic-bezier(.55,0,.75,.35)',transformOrigin:'50% 0'}).finished.then(()=>{hide();dock.hidden=false;anim(dock,[{opacity:0,transform:'translate(-50%,16px)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:450,easing:E});dock.focus()})},
+  zoom(){if(innerWidth<=640)return;const a=win.offsetWidth;win.classList.toggle('wide');const b=win.offsetWidth;anim(win,[{width:a+'px'},{width:b+'px'}],{duration:550,easing:E})}
+ };
+ document.querySelectorAll('.lights i[data-a]').forEach(i=>{const go=()=>act[i.dataset.a]();i.addEventListener('click',e=>{e.stopPropagation();go()});i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+ const back=(from)=>{from.hidden=true;show();scrollTo(0,0);anim(win,[{opacity:0,transform:from===dock?'translateY(40vh) scale(.08)':'scale(.96)'},{opacity:1,transform:'none'}],{duration:from===dock?600:420,easing:E})};
+ document.getElementById('reopen').addEventListener('click',()=>back(closed));
+ dock.addEventListener('click',()=>back(dock));
+})();
+(()=>{const ns=[...document.querySelectorAll('.num[data-to]')];if(!ns.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const run=n=>{const to=+n.dataset.to,t0=performance.now()+500,T=2600;n.textContent='0';const f=t=>1-Math.pow(1-t,3);const step=now=>{const p=Math.max(0,Math.min(1,(now-t0)/T));n.textContent=Math.round(to*f(p));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+ ns.forEach(n=>{n.textContent='0';io.observe(n)});
+ const rp=window.__pjReplay;if(rp)window.__pjReplay=()=>{rp();ns.forEach(n=>{if(!n.closest('li').hidden)run(n)})};
+})();
+
+(()=>{const b=document.getElementById('skb'),p=document.getElementById('skp'),l=document.getElementById('skl');if(!b||!p)return;
+ b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);p.classList.toggle('open',o);p.inert=!o;l.textContent=o?'Hide':'Show'});
 })();
 </script>
 </body>
