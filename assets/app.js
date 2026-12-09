@@ -16,7 +16,7 @@ const SMOOTH=.59;      // seconds for the scroll spring to land (critically damp
 const INTRO=3.2;       // seconds for the particles to gather on first load
 const PARALLAX=2.3;    // how quickly the scene follows the mouse, per second
 const TEXT_FADE=2.4;   // outgoing text is gone after 1/TEXT_FADE of a slide of raw scroll
-const TEXT_DRIFT=34;   // px the outgoing text drifts per slide of raw scroll
+const TEXT_DRIFT=44;   // px the outgoing text drifts per slide of raw scroll
 const STAGGER_HOLD=60;// ms the scroll must sit on a new slide before its text starts to reveal
 
 /* ---------- page bits that work without WebGL ---------- */
@@ -32,8 +32,21 @@ const slides=$$('.slide'),NS=slides.length,ins=slides.map(s=>$('.in',s)),tk=$('#
 const go=i=>slides[i].scrollIntoView({behavior:RM?'auto':'smooth'});
 slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';
  b.setAttribute('aria-label',(s.getAttribute('aria-label')||($('h1,h2',s)||{}).textContent||'Slide '+(i+1)).trim());
- b.addEventListener('click',()=>go(i));tk.appendChild(b)});
-const tks=$$('button',tk);
+ b.dataset.index=String(i).padStart(2,'0');b.addEventListener('click',()=>go(i));tk.appendChild(b)});
+const tks=$('button',tk);
+// A real chapter counter, not a simulated business KPI.
+const hud=document.createElement('div');hud.className='motion-hud';hud.setAttribute('aria-hidden','true');
+hud.innerHTML='<span class="mh-k">INDEX</span><span class="mh-count"><span>0</span><span class="mh-window"><span class="mh-reel">'+Array.from({length:NS},(_,i)=>'<span>'+i+'</span>').join('')+'</span></span></span><span class="mh-total"> / '+String(NS-1).padStart(2,'0')+'</span>';
+document.body.appendChild(hud);
+const reel=$('.mh-reel',hud),rail=document.createElement('div');rail.className='motion-rail';rail.setAttribute('aria-hidden','true');rail.innerHTML='<i></i>';document.body.appendChild(rail);
+const railFill=$('i',rail);
+let lastHud=-100;
+function paintMotion(){
+ const n=RM?Math.round(sT):sC;
+ if(Math.abs(n-lastHud)<.0001)return;lastHud=n;
+ reel.style.transform='translate3d(0,'+(-n*100/NS)+'%,0)';
+ railFill.style.transform='scaleX('+clamp(n/Math.max(1,NS-1))+')';
+}
 
 /* raw scroll (sT), and a critically damped spring (sC, sV) that the scene follows */
 let sT=0,sC=0,sV=0;
@@ -49,11 +62,25 @@ const spring=dt=>{
 /* text: fixed layers. The one you leave fades and drifts with raw scroll; the one you reach reveals line by line */
 const RV=slides.map(s=>$$('.name,.l1,.who,.step>*,.ttl,.rows>div,.copy,.links,.foot,.hint',s));
 RV.forEach(l=>l.forEach((e,j)=>{e.classList.add('rv');e.style.setProperty('--i',j)}));
+// Reveal words as a typographic cascade; preserve text, spaces, and accessible headings.
+if(!RM)$('.name,.ttl,.step>b,.l1').forEach(el=>{
+ if(el.childElementCount)return;
+ const raw=el.textContent,parts=raw.split(/( +)/);
+ if(parts.length<2)return;
+ const frag=document.createDocumentFragment();let n=0;
+ for(const part of parts){if(!part)continue;
+  if(/^ +$/.test(part)){frag.appendChild(document.createTextNode(part));continue;}
+  const w=document.createElement('span');w.className='kin-word';w.style.setProperty('--w',n++);
+  w.textContent=part;frag.appendChild(w);
+ }
+ el.replaceChildren(frag);el.classList.add('kin-type');
+});
 const tO=new Float32Array(NS),tY=new Float32Array(NS);
 ins.forEach(el=>el.style.opacity='0');
 let cur=-1,cand=-1,candAt=0,arrived=false,textGate=0,lastTxt=0;
 const setCur=c=>{cur=c;arrived=false;slides.forEach((s,i)=>{s.classList.toggle('on',i===c);s.classList.toggle('past',i<c)});tks.forEach((t,i)=>t.classList.toggle('on',i===c))};
 const paintText=now=>{
+ paintMotion();
  const dt=lastTxt?Math.min(.1,(now-lastTxt)/1000):0;lastTxt=now;
  const c=Math.round(sT);if(c!==cand){cand=c;candAt=now}
  if(now>=textGate&&cand!==cur&&(RM||now-candAt>STAGGER_HOLD))setCur(cand);
@@ -224,7 +251,10 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
    vec3 cold=vec3(.13,.49,.46),med=vec3(.30,.88,.66),hot=vec3(.83,1.,.29);
    vec3 group=ix<.5?cold:ix<1.5?med:hot;
    vec3 sens=iz<.5?cold:iz<1.5?med:hot;
-   vec3 p=mix(d*1.30,p1,a1);p=mix(p,p2,a2);p=mix(p,p3,a3);
+   vec3 p=mix(d*1.30,p1,a1);
+   p.z+=sin(a1*3.14159265)*.22*sin(B.w*6.28318);
+   p=mix(p,p2,a2);p.z+=sin(a2*3.14159265)*.30*cos(B.w*6.28318);
+   p=mix(p,p3,a3);p.x+=sin(a3*3.14159265)*.13*sin(B.x*12.56636);
    vec3 co=mix(spectral(d,uTime),group,a1);co=mix(co,sens,a3);
    // Three conceptual response curves; an example threshold is highlighted, not inferred.
    float x=(B.x*2.-1.)*1.90;
@@ -233,7 +263,7 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
    vec3 ribbon=vec3(x,y,(iz-1.)*.24)+(d*.032);
    float marker=step(.92,B.y);
    if(marker>.5){ribbon=vec3(knee,mix(-1.05,1.06,B.x),-.12)+d*.012;}
-   p=mix(p,ribbon,a4);co=mix(co,marker>.5?vec3(.89,1.,.70):sens,a4);
+   p=mix(p,ribbon,a4);p.z+=sin(a4*3.14159265)*.30*cos(B.w*6.28318);co=mix(co,marker>.5?vec3(.89,1.,.70):sens,a4);
    float pulse=.85+.15*sin(uTime*2.4);
    c=shade(co,.82,d);c.a=mix(c.a,marker>.5?.22:.55+iz*.11,a4)*mix(1.,pulse,a3*step(1.5,iz));
    s=mix(.80,marker>.5?.65:1.05,a4);return p;
@@ -243,7 +273,7 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
    float split=s5((uExp-.1)/2.6),effect=s5((uExp-3.8)/2.5);
    bool treated=B.w<.5;vec3 center=vec3(treated?.95:-.95,0.,0.);
    float radius=.64+(treated?.19*effect:0.);
-   vec3 p=mix(d*1.05,center+d*radius,split);
+   vec3 p=mix(d*1.05,center+d*radius,split);p.z+=sin(split*3.14159265)*.31*sin(B.x*6.28318);p.y+=sin(split*3.14159265)*(treated?.16:-.16);
    c=shade(mix(spectral(d,uTime),treated?vec3(.74,1.,.34):GC,split),.95,d);
    return p;
   }
@@ -284,13 +314,22 @@ void main(){
  float k=s5(uMix*1.32-(.22*r+.10*lane));
  vec3 p=mix(p0,p1,k);
  vec3 delta=p1-p0;
- vec3 turn=normalize(cross(delta,vec3(.13,.29,1.))+vec3(.0001));
+ vec3 axis=normalize(delta+vec3(.0001));
+ vec3 turn=normalize(cross(axis,vec3(.13,.29,1.))+vec3(.0001));
+ vec3 binormal=normalize(cross(axis,turn)+vec3(.0001));
  float arc=sin(k*3.14159265);
- float gate=1.-step(.9999,k);
- p+=turn*arc*gate*(.08+.31*lane)*min(length(delta),1.6);
- p.z+=arc*(.10+.19*r)*sin(6.28318*lane);
+ float ribbon=floor(lane*7.);
+ float handed=mod(ribbon,2.)<.5?-1.:1.;
+ float angle=handed*k*5.3+ribbon*.8976;
+ float envelope=arc*arc*(.12+.22*lane)*min(length(delta),1.8);
+ p+=(turn*cos(angle)+binormal*sin(angle))*envelope;
+ p.z+=arc*(.08+.20*r)*sin(6.28318*lane+k*4.);
  p.y+=arc*(r-.5)*.12;
  vec4 c=mix(c0,c1,k);float sz=mix(s0,s1,k);
+ float crest=pow(max(0.,1.-abs(k-.5)*2.),4.);
+ float strand=pow(.5+.5*sin(lane*43.98+k*7.),8.);
+ c.rgb=mix(c.rgb,vec3(.68,1.,.76),crest*strand*.30);
+ sz*=1.+crest*strand*.30;
  p+=.006*vec3(sin(uTime*.5+r*40.),cos(uTime*.43+r*31.),sin(uTime*.47+r*23.));
  vec3 sc=(vec3(fract(r*91.7),fract(r*47.3),fract(r*13.9))-.5)*vec3(13.,8.,5.);
  float it=s5(uIntro*1.40-fract(r*7.3)*.40);
@@ -353,7 +392,7 @@ try{
   if(o<=0){if(L.on){L.e.style.opacity='0';L.on=false}continue}
   if(!L.on||!L.w)L.w=L.e.offsetWidth;const q=proj(typeof L.p==='function'?L.p(T):L.p),lw=L.w,m=8;
   const x=L.al==='l'?clamp(q[0],m,W-lw-m):L.al==='r'?clamp(q[0]-lw,m,W-lw-m):clamp(q[0]-lw/2,m,W-lw-m);
-  L.e.style.opacity=o.toFixed(3);L.e.style.transform=`translate3d(${x.toFixed(1)}px,${q[1].toFixed(1)}px,0) translateY(-50%)`;L.on=true}};
+  L.e.style.opacity=o.toFixed(3);L.e.style.transform=`translate3d(${x.toFixed(1)}px,${(q[1]+(RM?0:(1-o)*8)).toFixed(1)}px,0) translateY(-50%)`;L.on=true}};
 
  const frame=now=>{
   const dt=Math.min(.08,last?(now-last)/1000:0);last=now;if(!RM)T+=dt;
