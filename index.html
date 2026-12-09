@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ghifariyadi M. (Ghif)</title>
 <link rel="icon" href="me-64.jpg">
-<meta name="description" content="Master’s student at UC Berkeley in applied statistics and causal inference. Five years in strategy and analytics for two-sided marketplaces.">
+<meta name="description" content="Ghifariyadi M. figures out which levers move a metric, then tests whether they actually did. Causal inference at UC Berkeley, before that strategy and analytics at Gojek.">
 <link rel="canonical" href="https://ghifariyadi.github.io/">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:title" content="Ghifariyadi M. (Ghif)">
-<meta property="og:description" content="Master’s student at UC Berkeley in applied statistics and causal inference. Five years in strategy and analytics for two-sided marketplaces.">
+<meta property="og:description" content="Ghifariyadi M. figures out which levers move a metric, then tests whether they actually did. Causal inference at UC Berkeley, before that strategy and analytics at Gojek.">
 <meta property="og:url" content="https://ghifariyadi.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ghifariyadi.github.io/og.png">
@@ -19,422 +19,87 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ghifariyadi.github.io/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ghifariyadi M.","alternateName":"Ghif","url":"https://ghifariyadi.github.io/","sameAs":["https://www.linkedin.com/in/ghifariyadi/","https://x.com/ghifariydi"]}</script>
-<meta name="theme-color" content="#000">
+<meta name="theme-color" content="#0A0A0B">
+<meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#000;--card:#111;--green:#34363a;--green2:#44464b;--amber:#e8b04b;--paper:#e9e9eb;--white:#fff;--ink:#0b0b0b;--muted:#8a8a8f;--f:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--serif:"Instrument Serif",ui-serif,Georgia,"Times New Roman",serif;--r:22px;--E:cubic-bezier(.16,1,.3,1)}
-*{box-sizing:border-box}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:#fff;font-family:var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-button{font:inherit;color:inherit}
-::selection{background:#d4ff3f;color:#000}
-.wrap{padding:0 clamp(12px,2.4vw,24px)}
-
-/* header */
-.hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,3vw,32px);background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 22px/1 var(--f);letter-spacing:-.02em}
-.brand img{width:30px;height:30px;border-radius:9px;object-fit:cover}
-.hb{display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:12px;background:#1a1a1a;border:0;text-decoration:none;font:500 15px var(--f);cursor:pointer;transition:background .2s ease}
-.btn:hover{background:#262626}
-.btn.sq{width:52px;padding:0}
-.btn.sq i{display:block;width:18px;height:2px;background:#fff;border-radius:2px;position:relative;transition:transform .35s var(--E),background .2s}
-.btn.sq i::before,.btn.sq i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .35s var(--E)}
-.btn.sq i::before{top:-5px}.btn.sq i::after{top:5px}
-.menu-open .btn.sq i{background:transparent}
-.menu-open .btn.sq i::before{transform:translateY(5px) rotate(45deg)}
-.menu-open .btn.sq i::after{transform:translateY(-5px) rotate(-45deg)}
-
-/* menu overlay */
-.ov{position:fixed;inset:0;z-index:25;background:#000;padding:96px clamp(20px,5vw,56px) 40px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;pointer-events:none;transition:opacity .35s ease}
-.menu-open .ov{opacity:1;pointer-events:auto}
-.ov nav{display:flex;flex-direction:column;gap:6px}
-.ov nav a{font:500 clamp(40px,9vw,84px)/1.08 var(--f);letter-spacing:-.035em;text-decoration:none;color:#fff;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .7s var(--E),color .2s}
-.ov nav a:hover{color:#d4ff3f}
-.menu-open .ov nav a{opacity:1;transform:none}
-.menu-open .ov nav a:nth-child(2){transition-delay:.05s}.menu-open .ov nav a:nth-child(3){transition-delay:.1s}.menu-open .ov nav a:nth-child(4){transition-delay:.15s}
-.ov small{color:var(--muted);font-size:14px}
-
-/* hero photo card with annotation overlay */
-.hero{position:relative;margin-top:8px;border-radius:var(--r);overflow:hidden;background:#111;transform:scale(var(--hs,1));transform-origin:50% 0;display:grid}
-.ph{position:relative;aspect-ratio:749/702;overflow:hidden}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04) translateY(var(--hy,0px))}
-.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
-.box{position:absolute;z-index:2;border:1.5px solid rgba(255,255,255,.9);border-radius:8px;opacity:0;animation:boxIn .8s var(--E) forwards}
-.box b{position:absolute;left:-1.5px;top:-22px;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.92);color:#000;font:500 10.5px var(--mono);white-space:nowrap}
-.tri{position:absolute;z-index:2;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid rgba(255,255,255,.85);opacity:0;animation:triIn .6s ease forwards,drift 6s ease-in-out infinite alternate}
-@keyframes boxIn{from{opacity:0;transform:scale(1.15)}to{opacity:1;transform:none}}
-@keyframes triIn{to{opacity:1}}
-@keyframes drift{from{translate:0 0}to{translate:6px -8px}}
-.hcap{position:absolute;z-index:3;left:clamp(18px,3vw,36px);bottom:clamp(16px,3vw,32px);right:18px}
-.hcap small{display:block;color:rgba(255,255,255,.75);font:500 13px var(--mono);margin-bottom:6px}
-.hcap h1{margin:0;font:500 clamp(34px,6vw,84px)/1.02 var(--f);letter-spacing:-.04em}
-.hcap h1 span{color:rgba(255,255,255,.55)}
-@media (min-width:900px){.hero{grid-template-columns:1fr minmax(0,min(46%,620px))}.ph{grid-column:2;grid-row:1}.hcap{position:relative;grid-column:1;grid-row:1;align-self:end;left:auto;right:auto;bottom:auto;padding:clamp(32px,4vw,56px)}}
-
-/* statement card: words light up as you scroll */
-.stack{position:relative;margin-top:12px}
-.pin{height:210vh}
-.green{position:sticky;top:76px;min-height:min(86vh,760px);border-radius:var(--r);overflow:hidden;background:var(--green);padding:clamp(28px,6vw,72px) clamp(24px,6vw,80px)}
-.say{margin:0;font:400 clamp(30px,5.2vw,64px)/1.16 var(--f);letter-spacing:-.03em;max-width:17ch}
-.say .w{color:rgba(255,255,255,.16);transition:color .35s ease}
-.say .w.on{color:#fff}
-.say .w.ucb{display:inline-block;height:.86em;aspect-ratio:420/83;vertical-align:-.12em;background:rgba(255,255,255,.16);-webkit-mask:url(ucb-mask.png) center/contain no-repeat;mask:url(ucb-mask.png) center/contain no-repeat;transition:background .35s ease}
-.say .w.ucb.on{background:#fdb515}
-.gnote{position:absolute;left:clamp(24px,6vw,80px);bottom:clamp(24px,4vw,44px);color:rgba(255,255,255,.55);font:500 13px var(--mono)}
-
-/* light sheet that slides over the green card */
-.paper{position:relative;z-index:2;margin-top:-34vh;border-radius:var(--r);background:var(--paper);color:var(--ink);overflow:hidden}
-.float{position:relative;height:min(82vh,680px);margin:0 clamp(16px,3vw,40px)}
-.chip{position:absolute;transform:translate3d(calc(-1*var(--x)),calc(var(--py,0px)*var(--s)),0);padding:9px 14px;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.08);font:500 13px var(--f);white-space:nowrap;animation:bob 5s ease-in-out var(--d) infinite alternate}
-.chip:nth-child(3n){background:#111;color:#fff}
-.chip:nth-child(4n){background:var(--green);color:#fff}
-@keyframes bob{from{margin-top:0}to{margin-top:-10px}}
-.fl{position:absolute;left:clamp(20px,4vw,48px);bottom:clamp(20px,4vw,40px);font:500 clamp(30px,5vw,56px)/1.05 var(--f);letter-spacing:-.035em;margin:0}
-
-/* project carousel */
-.pjs{padding:clamp(40px,7vw,90px) 0 clamp(28px,4vw,48px)}
-.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(20px,4vw,48px);scrollbar-width:none;-ms-overflow-style:none}
-.track::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(86%,420px);scroll-snap-align:center;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-height:clamp(380px,52vh,480px);padding:clamp(26px,3vw,36px);border:0;border-radius:var(--r);background:#fff;color:var(--ink);text-align:left;cursor:pointer;transition:transform .5s var(--E),box-shadow .3s ease}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
-.lg{display:grid;place-items:center;width:84px;height:84px;border-radius:14px;background:#eef0f3}
-.lg-gj img{width:64px;height:auto}
-.ucb{display:inline-block;width:66px;aspect-ratio:420/83;background:#002676;-webkit-mask:url(ucb-mask.png) center/contain no-repeat;mask:url(ucb-mask.png) center/contain no-repeat}
-.ct{margin-top:auto;padding-top:48px;font:400 clamp(24px,2.6vw,30px)/1.22 var(--f);letter-spacing:-.02em}
-.cm{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:auto;padding-top:28px;color:var(--muted);font-size:15px}
-.ctl{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:28px clamp(20px,4vw,48px) 0}
-.ctl h2{margin:0;font:400 clamp(30px,4.6vw,52px)/1.06 var(--f);letter-spacing:-.035em}
-.arr{display:flex;gap:10px}
-.arr button{width:56px;height:56px;border-radius:12px;border:1.5px solid #111;background:transparent;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
-.arr button:hover{background:#111;color:#fff}
-.arr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.count{padding:14px clamp(20px,4vw,48px) 0;font:500 13px var(--mono);color:var(--muted)}
-
-/* skills */
-.sks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.sk{border-radius:var(--r);background:var(--card);padding:clamp(24px,3vw,36px);min-height:300px;display:flex;flex-direction:column}
-.sk:nth-child(2){background:var(--green)}
-.skn{font:500 13px var(--mono);color:rgba(255,255,255,.5)}
-.sk h3{margin:auto 0 12px;padding-top:60px;font:400 clamp(24px,2.4vw,30px)/1.15 var(--f);letter-spacing:-.02em}
-.sk p{margin:0;color:rgba(255,255,255,.7);font-size:15px;line-height:1.6}
-
-/* footer */
-.ft{margin:12px 0 0;padding:clamp(48px,8vw,110px) clamp(24px,5vw,56px) 28px;border-radius:var(--r) var(--r) 0 0;background:#0d0d0d}
-.ft h2{margin:0 0 28px;font:500 clamp(44px,9vw,120px)/.98 var(--f);letter-spacing:-.05em}
-.ft .links{display:flex;flex-wrap:wrap;gap:10px}
-.ft .bot{display:flex;justify-content:space-between;gap:12px;margin-top:64px;color:var(--muted);font-size:13px}
-
-/* project sheet */
-.sh{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,0);pointer-events:none;transition:background .35s ease}
-.sh.open{background:rgba(0,0,0,.55);pointer-events:auto}
-.sheet{width:min(720px,100%);max-height:86vh;overflow:auto;margin:0 10px 10px;border-radius:var(--r);background:#fff;color:var(--ink);padding:clamp(24px,4vw,40px);transform:translateY(105%);transition:transform .55s var(--E)}
-.sh.open .sheet{transform:none}
-.sheet .x{float:right;width:40px;height:40px;border-radius:10px;border:0;background:#eef0f3;cursor:pointer;font-size:18px}
-.sheet small{display:block;color:var(--muted);font:500 13px var(--mono);margin-bottom:14px}
-.sheet h3{margin:0 0 16px;font:400 clamp(26px,3.4vw,36px)/1.15 var(--f);letter-spacing:-.025em}
-.sheet p{margin:0;font-size:16.5px;line-height:1.62;color:#333}
-.sheet a.go[hidden]{display:none}
-.sheet a.go{display:inline-flex;margin-top:22px;height:44px;align-items:center;padding:0 18px;border-radius:12px;background:#111;color:#fff;text-decoration:none;font-weight:500}
-
-/* reveal */
-.rv{opacity:0;transform:translate3d(0,24px,0);transition:opacity .9s ease,transform 1.1s var(--E)}
-.rv.in{opacity:1;transform:none}
-
-@media (max-width:820px){.sks{grid-template-columns:1fr}.sk{min-height:240px}}
-@media (max-width:640px){
- .hd{padding:12px 14px}.brand{font-size:20px}
- .btn{height:46px}
- .green{top:70px;min-height:78vh}
- .chip{font-size:12px;padding:8px 11px}
- .ctl{flex-direction:column;align-items:flex-start}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.box,.tri{opacity:1}.say .w{color:#fff}.say .w.ucb{background:#fdb515}}
-
-.green .say{position:relative}.green .gnote{z-index:1}
-.chip:nth-child(4n){background:var(--green);color:#fff}
-.sk:nth-child(2){background:var(--green)}
-::selection{background:#f2a43a;color:#000}
-.ov nav a:hover{color:#f2a43a}
-
-
-.say{font-size:clamp(30px,4.4vw,58px);max-width:22ch}
-.say2{margin-top:clamp(22px,3vw,36px);font-size:clamp(18px,1.9vw,26px);line-height:1.45;letter-spacing:-.01em;max-width:46ch}
-.say .w.gjk{display:inline-block;height:.95em;aspect-ratio:370/96;vertical-align:-.18em;background:url(gojek-dark.png) center/contain no-repeat;opacity:.16;transition:opacity .35s ease}
-.say .w.gjk.on{opacity:1}
-.say .w.ucb.on{background:#fdb515}
-
-.say .w{transition:none!important}
-.say .w.ucb{background:#fdb515!important}
-.say .w.gjk{opacity:.18}
-.say .w.k{font-weight:500}
-.say .w.ucb.on,.say .w.gjk.on{color:inherit}
-
-/* project cards without logos */
-.card{min-height:clamp(340px,46vh,420px);gap:0}
-.ctop{display:flex;width:100%;justify-content:space-between;align-items:center;font:500 13px var(--mono);color:var(--muted)}
-.cn{color:var(--ink)}
-.card .ct{margin-top:auto;padding-top:28px}
-.cx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:14px;font-size:15px;line-height:1.55;color:#5c5f66}
-.cf{display:flex;width:100%;justify-content:space-between;align-items:center;margin-top:26px}
-.cg{padding:6px 12px;border-radius:999px;background:#f1f2f4;font-size:13px;color:#3a3d42}
-.ca{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#111;color:#fff;transition:transform .4s var(--E)}
-.ca svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.card:hover .ca{transform:rotate(45deg)}
-
-/* UC Berkeley wordmark in California Gold */
-.say .w.ucb{background:#fdb515!important;-webkit-mask:url(ucb-mask.png) center/contain no-repeat!important;mask:url(ucb-mask.png) center/contain no-repeat!important;height:.86em;width:auto!important;aspect-ratio:420/83;padding:0;border-radius:0;vertical-align:-.12em}
-
-.credit{margin-top:10px;color:#5d5f64;font-size:12.5px}
-.credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-
-
-
-.say .w.scr{display:inline-block;white-space:nowrap;overflow:visible;text-align:left}
-
-/* desktop: two cards side by side - photo card (name inside) + grey statement card */
-.gid{display:none}
-@media (min-width:900px){
- .hero{display:none!important}
- .stack{margin-top:8px}
- .green{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;padding:0!important;background:transparent!important;overflow:visible!important}
- .gid{display:block;position:relative;border-radius:var(--r);overflow:hidden;background:#111;min-height:inherit}
- .gid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
- .gid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.6))}
- .gid small,.gid b{position:absolute;z-index:2;left:clamp(24px,2.6vw,40px)}
- .gid small{bottom:calc(clamp(24px,2.6vw,40px) + clamp(36px,3.6vw,58px));color:rgba(255,255,255,.78);font:500 13px var(--mono)}
- .gid b{bottom:clamp(24px,2.6vw,40px);right:20px;font:500 clamp(32px,3.4vw,52px)/1.02 var(--f);letter-spacing:-.035em;color:#fff}
- .gid b span{color:rgba(255,255,255,.6)}
- .gtx{border-radius:var(--r);background:var(--green);padding:clamp(36px,4.4vw,72px) clamp(32px,4vw,64px);display:flex;flex-direction:column;justify-content:center}
- .green .say{max-width:none;font-size:clamp(28px,2.7vw,42px)}
- .green .say2{font-size:clamp(17px,1.3vw,20px)}
-}
-/* methods & tools: tighter cluster */
-.float{height:min(70vh,560px)}
-@media (max-width:640px){
- .float{height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px;padding:36px 4px 0}
- .float .chip{position:static;transform:translate3d(0,calc(var(--py,0px)*var(--s)*.25),0)!important}
- .float .fl{position:static;flex-basis:100%;margin-top:44px;padding:0 6px}
-}
-
-/* skill chips: react to the cursor's area (magnetic field) */
-.float{pointer-events:auto;touch-action:pan-y}
-.chip{cursor:default;z-index:1;will-change:translate,scale}
-.chip::after{content:attr(data-g);position:absolute;left:50%;bottom:calc(100% + 10px);translate:-50% 6px;scale:.6;opacity:0;padding:5px 10px;border-radius:999px;background:#111;color:#fff;font:500 11.5px var(--f);white-space:nowrap;pointer-events:none;transition:opacity .25s ease,translate .45s cubic-bezier(.34,1.56,.64,1),scale .45s cubic-bezier(.34,1.56,.64,1)}
-.chip:nth-child(3n)::after,.chip:nth-child(4n)::after{background:#fff;color:#111}
-.chip.near{z-index:6;box-shadow:0 18px 40px rgba(0,0,0,.22)}
-.chip.near::after{opacity:1;translate:-50% 0;scale:1}
-.float.live .chip{animation-play-state:paused}
-
-/* project page sneak peek */
-.card{position:relative;overflow:hidden;isolation:isolate}
-.card>*:not(.peek){position:relative;z-index:2;transition:opacity .35s ease}
-.peek{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;transition:opacity .45s ease}
-.peek{background:var(--pbg,#0b0a0a)}
-.peek img{position:absolute;left:0;top:42%;width:100%;height:auto;translate:0 -50%;transform:translateY(16px) scale(.96);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
-.peek::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.7))}
-.pv{position:absolute;z-index:2;left:clamp(26px,3vw,36px);bottom:clamp(24px,3vw,32px);color:#fff;font:500 15px var(--f)}
-@media (hover:hover){
- .card.has-peek:hover .peek,.card.has-peek:focus-visible .peek{opacity:1}
- .card.has-peek:hover .peek img,.card.has-peek:focus-visible .peek img{transform:none}
- .card.has-peek:hover>*:not(.peek),.card.has-peek:focus-visible>*:not(.peek){opacity:0}
-}
-@media (hover:none){
- .card.has-peek .peek{position:relative;inset:auto;order:-1;flex:none;width:100%;aspect-ratio:auto;margin:0 0 18px;border-radius:12px;overflow:hidden;opacity:1;box-shadow:0 10px 24px -10px rgba(0,0,0,.35)}
- .card.has-peek .peek img{position:static;display:block;transform:none;translate:none}
- .card.has-peek .peek::after,.card.has-peek .pv{display:none}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
 </head>
 <body>
-<header class="hd">
- <a class="brand" href="#top"><img src="me-64.jpg" alt="">ghif</a>
- <div class="hb"><a class="btn" href="Ghifariyadi_M._Resume.pdf" target="_blank" rel="noopener">View CV</a><button class="btn sq" id="mb" type="button" aria-label="Menu" aria-expanded="false"><i></i></button></div>
-</header>
-<div class="ov" id="ov" aria-hidden="true">
- <nav><a href="#work">Projects</a><a href="#skills">Skills</a><a href="https://www.linkedin.com/in/ghifariyadi/" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/ghifariydi" target="_blank" rel="noopener">X</a><a href="Ghifariyadi_M._Resume.pdf" target="_blank" rel="noopener">CV</a></nav>
- <small>Berkeley, CA · <span class="clk"></span></small>
-</div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="labels" id="labels" aria-hidden="true"></div>
 
-<main class="wrap" id="top">
- <section class="hero" id="hero">
-  <div class="ph">
-   <img src="ghif-hero.jpg" alt="Ghif in a Berkeley sweatshirt at the Golden Gate Bridge">
-   <span class="tri" style="left:62%;top:20%;animation-delay:1s,1s"></span><span class="tri" style="left:84%;top:34%;animation-delay:1.1s,1.4s"></span>
-   <span class="tri" style="left:8%;top:62%;animation-delay:1.2s,.6s"></span><span class="tri" style="left:88%;top:62%;animation-delay:1.3s,.2s"></span>
-   <span class="tri" style="left:40%;top:10%;animation-delay:1.4s,1.8s"></span><span class="tri" style="left:78%;top:12%;animation-delay:1.5s,.9s"></span>
+<header class="hd">
+ <a class="brand" href="#s0">ghif</a>
+ <nav class="act" aria-label="Links"><a class="b" href="Ghifariyadi_M._Resume.pdf" target="_blank" rel="noopener">CV</a><a class="b" href="mailto:ghifariyadi.muhammad@gmail.com">Email</a></nav>
+</header>
+<nav class="ticks" id="ticks" aria-label="Slides"></nav>
+
+<main class="deck">
+ <section class="slide" id="s0" aria-label="Start with everyone">
+  <div class="in">
+   <div class="fx">
+    <h1 class="name">Ghifariyadi&nbsp;M.</h1>
+    <p class="l1">I figure out which levers move a metric, then test whether they actually did.</p>
+    <p class="who mono">Causal inference · UC Berkeley, May 2027 · before that, Gojek</p>
+   </div>
+   <div class="step fx"><span class="mono">00</span><b>Start with everyone.</b><span>A city of trips. Each dot is a ride, each column is demand. At Gojek that’s 20M+ people a month.</span></div>
   </div>
-  <div class="hcap"><small>Berkeley, CA</small><h1>Ghifariyadi M. <span>(Ghif)</span></h1></div>
+  <p class="hint mono fx">Scroll ↓</p>
  </section>
 
- <div class="stack">
-  <div class="pin" id="pin"><section class="green" id="say">
-   <div class="gid" aria-hidden="true"><img src="ghif-hero.jpg" alt=""><small>Berkeley, CA</small><b>Ghifariyadi M. <span>(Ghif)</span></b></div>
-   <div class="gtx"><p class="say" id="sayt">Currently pursuing a master’s at <span class="w ucb" role="img" aria-label="UC Berkeley"></span>, furthering my study of causal inference. Graduating in May 2027.</p>
-   <p class="say say2" id="sayt2">Over the past five years, most recently at <span class="w gjk" role="img" aria-label="Gojek"></span>, my work in strategy and analytics has focused on improving core business metrics for two-sided marketplaces serving tens of millions of monthly active users. I primarily focused on figuring out which levers to pull and to what extent, given business constraints and competitive dynamics, and then testing their impact through experimentation.</p></div>
-  </section></div>
-  <section class="paper" id="work">
-   <div class="float" id="float"><span class="chip" data-g="Experimentation" tabindex="0" style="left:26%;top:6%;--x:26%;--s:0.6;--d:0.00s">A/B testing</span><span class="chip" data-g="Causal inference" tabindex="0" style="left:60%;top:4%;--x:60%;--s:1.2;--d:0.37s">Difference-in-differences</span><span class="chip" data-g="Causal inference" tabindex="0" style="left:42%;top:13%;--x:42%;--s:0.9;--d:0.74s">Propensity score matching</span><span class="chip" data-g="Causal inference" tabindex="0" style="left:74%;top:15%;--x:74%;--s:0.5;--d:1.11s">Regression discontinuity</span><span class="chip" data-g="Causal inference" tabindex="0" style="left:22%;top:21%;--x:22%;--s:1.1;--d:1.48s">Instrumental variables</span><span class="chip" data-g="Machine learning" tabindex="0" style="left:54%;top:23%;--x:54%;--s:0.7;--d:1.85s">LightGBM</span><span class="chip" data-g="Machine learning" tabindex="0" style="left:80%;top:28%;--x:80%;--s:1.3;--d:2.22s">XGBoost</span><span class="chip" data-g="Machine learning" tabindex="0" style="left:32%;top:31%;--x:32%;--s:0.8;--d:2.59s">Demand forecasting</span><span class="chip" data-g="Programming" tabindex="0" style="left:66%;top:35%;--x:66%;--s:1.0;--d:2.96s">Python</span><span class="chip" data-g="Programming" tabindex="0" style="left:20%;top:40%;--x:20%;--s:0.6;--d:3.33s">R</span><span class="chip" data-g="Programming" tabindex="0" style="left:46%;top:42%;--x:46%;--s:1.2;--d:3.70s">SQL</span><span class="chip" data-g="Data warehouse" tabindex="0" style="left:76%;top:46%;--x:76%;--s:0.9;--d:4.07s">BigQuery</span><span class="chip" data-g="Data warehouse" tabindex="0" style="left:30%;top:51%;--x:30%;--s:0.7;--d:4.44s">MaxCompute</span><span class="chip" data-g="ETL" tabindex="0" style="left:58%;top:54%;--x:58%;--s:1.1;--d:4.81s">Airflow</span><span class="chip" data-g="Visualization" tabindex="0" style="left:82%;top:58%;--x:82%;--s:0.6;--d:5.18s">Tableau</span><span class="chip" data-g="Visualization" tabindex="0" style="left:42%;top:62%;--x:42%;--s:0.8;--d:5.55s">Looker Studio</span><p class="fl">What I work with.</p></div>
-   <div class="pjs">
-    <div class="track" id="track">
-   <button class="card" type="button" data-i="0">
-    <span class="ctop"><span class="cn">01</span><span class="ci">Ride-hailing</span></span>
-    <span class="ct">Cutting airport pickup waits ~42% at Jakarta’s busiest airport</span>
-    <span class="cx">Cut customer waiting time by ~42% at Soekarno-Hatta International Airport (CGK), Indonesia’s busiest airport (~90% of JFK’s passenger traffic), by positioning drivers ahead of passenger demand. Built the ride-hailing demand forecasting model behind it with LightGBM and XGBoost, at 12% MAPE.</span>
-    <span class="cf"><span class="cg">Supply / Reliability</span><span class="ca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span>
-   </button>
-   <button class="card" type="button" data-i="1">
-    <span class="ctop"><span class="cn">02</span><span class="ci">Ride-hailing</span></span>
-    <span class="ct">Growing rides by segmenting users on price sensitivity</span>
-    <span class="cx">Improved completed orders by building sharper user segmentation based on price sensitivity and other relevant signals, refined over several projects and iterations across cities and use cases. Results varied, but on average lifted completed orders by tens of percent.</span>
-    <span class="cf"><span class="cg">Demand</span><span class="ca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span>
-   </button>
-   <button class="card" type="button" data-i="2">
-    <span class="ctop"><span class="cn">03</span><span class="ci">Ride-hailing</span></span>
-    <span class="ct">One source of truth for marketplace health</span>
-    <span class="cx">Built a single-source-of-truth dashboard for the Strategy &amp; Planning demand team, covering economics metrics from number of orders and GMV to several conversion metrics, to monitor marketplace health across slices such as trip distance. Mostly used to understand user behavior within each slice and to track these metrics during pricing or product experiments.</span>
-    <span class="cf"><span class="cg">Demand</span><span class="ca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span>
-   </button>
-   <button class="card has-peek" type="button" data-i="3">
-    <span class="peek" aria-hidden="true" style="--pbg:#0c0a0a"><img src="peek-steam.jpg" alt="" loading="lazy"><span class="pv">View project ↗</span></span>
-    <span class="ctop"><span class="cn">04</span><span class="ci">UC Berkeley class project</span></span>
-    <span class="ct">Mapping toxicity in multilingual game reviews with LLMs</span>
-    <span class="cx">Built a pipeline to uncover toxicity patterns in Steam game reviews that can improve content moderation. Gemini labeled each review against a codebook first tested by human annotators (Cohen’s kappa 0.85–0.90), then Google’s Sensemaker handled further topic modeling. The same approach can uncover patterns in any text data, from trust and safety to app reviews and customer feedback.</span>
-    <span class="cf"><span class="cg">Consumer Insights (Text Data)</span><span class="ca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span>
-   </button>
-   <button class="card has-peek" type="button" data-i="4">
-    <span class="peek" aria-hidden="true" style="--pbg:#3a5fb6"><img src="peek-lib.jpg" alt="" loading="lazy"><span class="pv">View project ↗</span></span>
-    <span class="ctop"><span class="cn">05</span><span class="ci">UC Berkeley class project</span></span>
-    <span class="ct">How California’s public libraries changed after COVID</span>
-    <span class="cx">Analyzed how California public libraries changed from 2019 to 2023 from three angles, spending, visits, and programs, using the IMLS Public Libraries Survey. Built the analysis in R and SQL and turned the findings into explanatory charts.</span>
-    <span class="cf"><span class="cg">Data Visualization</span><span class="ca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span>
-   </button>
-   <button class="card" type="button" data-i="5">
-    <span class="ctop"><span class="cn">06</span><span class="ci">Ride-hailing</span></span>
-    <span class="ct">Automating manual reporting with Airflow pipelines</span>
-    <span class="cx">Automated several manual data processes by developing ETL pipelines using Optimus (an Airflow-based orchestration framework) to push data into the MaxCompute data warehouse for production use.</span>
-    <span class="cf"><span class="cg">ETL</span><span class="ca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span>
-   </button>
-   <button class="card" type="button" data-i="6">
-    <span class="ctop"><span class="cn">07</span><span class="ci">Ride-hailing</span></span>
-    <span class="ct">Moving a dozen-plus queries from BigQuery to MaxCompute</span>
-    <span class="cx">Migrated more than a dozen queries, including dashboard queries, from BigQuery to MaxCompute for the Strategy &amp; Planning demand team.</span>
-    <span class="cf"><span class="cg">ETL</span><span class="ca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span>
-   </button>
-    </div>
-    <div class="ctl"><h2>Selected<br>projects.</h2><div class="arr"><button type="button" id="prev" aria-label="Previous project"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" id="next" aria-label="Next project"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div></div>
-    <div class="count" id="count">01 / 07</div>
+ <section class="slide" id="s1" aria-label="Randomize">
+  <div class="in"><span></span><div class="step fx"><span class="mono">01</span><b>Randomize.</b><span>Split the city into zones by chance, so the change is the only difference.</span></div></div>
+ </section>
+
+ <section class="slide" id="s2" aria-label="Measure the gap">
+  <div class="in"><span></span><div class="step a fx"><span class="mono">02</span><b>Measure the gap.</b><span>Like the 42% cut in airport pickup waits at CGK.</span></div></div>
+ </section>
+
+ <section class="slide" id="s3" aria-label="Find the lever">
+  <div class="in"><span></span><div class="step fx"><span class="mono">03</span><b>Find the lever.</b><span>Then work out how far to pull it: which price, which incentive.</span></div></div>
+ </section>
+
+ <section class="slide s-list" id="s4" aria-labelledby="ex">
+  <div class="in">
+   <div class="panel fx">
+    <h2 class="ttl" id="ex">From Jakarta to Berkeley.</h2>
+    <dl class="rows">
+     <div><dt>Now</dt><dd>Master of Computational Social Science, UC Berkeley. 4.0/4.0 so far. Done May 2027.</dd></div>
+     <div><dt>2025–26</dt><dd>Gojek, Senior Analyst, Transport Strategic Insight</dd></div>
+     <div><dt>2023–25</dt><dd>Katadata, Data &amp; Analytics Specialist</dd></div>
+     <div><dt>2021–23</dt><dd>Pintarnya, Bareksa, Ruangguru</dd></div>
+     <div><dt>2020</dt><dd>BEc, Universitas Tazkia</dd></div>
+    </dl>
    </div>
-  </section>
- </div>
+  </div>
+ </section>
 
- <section class="sks" id="skills"><div class="sk"><span class="skn">01</span><h3>Causal Inference &amp; Experimentation</h3><p>A/B Testing, Difference-in-Differences (DiD), Propensity Score Matching (PSM), Regression Discontinuity Design (RDD), Instrumental Variables (IV)</p></div><div class="sk"><span class="skn">02</span><h3>Applied ML &amp; Optimization</h3><p>Supervised Learning (Regression, Classification), Ensemble Methods, Demand Forecasting, Single &amp; Multi-Objective Optimization</p></div><div class="sk"><span class="skn">03</span><h3>Data and BI tools</h3><p>Programming (Python, R, SQL); Data warehouses (Google BigQuery, Alibaba MaxCompute); ETL (Airflow); Visualization (Tableau, Looker Studio, Metabase, QuickBI)</p></div></section>
+ <section class="slide s-list" id="s5" aria-labelledby="sk">
+  <div class="in">
+   <div class="panel fx">
+    <h2 class="ttl" id="sk">What I work with.</h2>
+    <dl class="rows">
+     <div><dt>Causal</dt><dd>A/B tests<i>&nbsp;· </i>Difference-in-differences<i>&nbsp;· </i>Matching<i>&nbsp;· </i>Synthetic control<i>&nbsp;· </i>RDD<i>&nbsp;· </i>IV</dd></div>
+     <div><dt>Modeling</dt><dd>Forecasting (LightGBM, XGBoost)<i>&nbsp;· </i>Segmentation<i>&nbsp;· </i>LLM labeling<i>&nbsp;· </i>Optimization</dd></div>
+     <div><dt>Data</dt><dd>Python<i>&nbsp;· </i>R<i>&nbsp;· </i>SQL<i>&nbsp;· </i>BigQuery<i>&nbsp;· </i>MaxCompute<i>&nbsp;· </i>Airflow<i>&nbsp;· </i>Looker Studio<i>&nbsp;· </i>Tableau</dd></div>
+    </dl>
+   </div>
+  </div>
+ </section>
 
- <footer class="ft">
-  <h2 class="rv">Let’s talk.</h2>
-  <div class="links rv"><a class="btn" href="mailto:ghifariyadi.muhammad@gmail.com">Email</a><a class="btn" href="https://www.linkedin.com/in/ghifariyadi/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://x.com/ghifariydi" target="_blank" rel="noopener">X</a><a class="btn" href="Ghifariyadi_M._Resume.pdf" target="_blank" rel="noopener">CV</a></div>
-  <div class="bot"><span>© 2026 Ghifariyadi M.<br><span class="credit">Design inspired by <a href="https://scale.com/" target="_blank" rel="noopener">Scale AI</a></span></span><span><span class="clk"></span> in Berkeley</span></div>
- </footer>
+ <section class="slide s-end" id="s6" aria-labelledby="lt">
+  <div class="in">
+   <span></span>
+   <div class="end fx">
+    <h2 class="name" id="lt">Let’s talk.</h2>
+    <button class="copy" type="button" data-v="ghifariyadi.muhammad@gmail.com"><span class="addr">ghifariyadi.muhammad@gmail.com</span><span class="st mono">copy</span></button>
+    <div class="links"><a class="b" href="https://www.linkedin.com/in/ghifariyadi/" target="_blank" rel="noopener">LinkedIn</a><a class="b" href="https://x.com/ghifariydi" target="_blank" rel="noopener">X</a><a class="b" href="Ghifariyadi_M._Resume.pdf" target="_blank" rel="noopener">CV</a></div>
+   </div>
+   <div class="foot mono fx"><span>© 2026 Ghifariyadi M. · Berkeley, CA · <span class="clk"></span></span><span>Drawn live in WebGL. No libraries, no tracking.</span></div>
+  </div>
+ </section>
 </main>
-
-<div class="sh" id="sh" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"><button class="x" id="shx" type="button" aria-label="Close">×</button><small id="shm"></small><h3 id="sht"></h3><p id="shd"></p><a class="go" id="shl" target="_blank" rel="noopener" hidden>View project ↗</a></div></div>
-
-<script>
-const P=[{"c": "reliability", "tag": "Supply / Reliability", "ind": "Ride-hailing", "title": "Cutting airport pickup waits ~42% at Jakarta’s busiest airport", "desc": "Cut customer waiting time by ~42% at Soekarno-Hatta International Airport (CGK), Indonesia’s busiest airport (~90% of JFK’s passenger traffic), by positioning drivers ahead of passenger demand. Built the ride-hailing demand forecasting model behind it with LightGBM and XGBoost, at 12% MAPE.", "link": null}, {"c": "growth", "tag": "Demand", "ind": "Ride-hailing", "title": "Growing rides by segmenting users on price sensitivity", "desc": "Improved completed orders by building sharper user segmentation based on price sensitivity and other relevant signals, refined over several projects and iterations across cities and use cases. Results varied, but on average lifted completed orders by tens of percent.", "link": null}, {"c": "growth", "tag": "Demand", "ind": "Ride-hailing", "title": "One source of truth for marketplace health", "desc": "Built a single-source-of-truth dashboard for the Strategy &amp; Planning demand team, covering economics metrics from number of orders and GMV to several conversion metrics, to monitor marketplace health across slices such as trip distance. Mostly used to understand user behavior within each slice and to track these metrics during pricing or product experiments.", "link": null}, {"c": "insights", "tag": "Consumer Insights (Text Data)", "ind": "UC Berkeley class project", "title": "Mapping toxicity in multilingual game reviews with LLMs", "desc": "Built a pipeline to uncover toxicity patterns in Steam game reviews that can improve content moderation. Gemini labeled each review against a codebook first tested by human annotators (Cohen’s kappa 0.85–0.90), then Google’s Sensemaker handled further topic modeling. The same approach can uncover patterns in any text data, from trust and safety to app reviews and customer feedback.", "link": "https://ghifariyadi.github.io/team-steam/"}, {"c": "policy", "tag": "Data Visualization", "ind": "UC Berkeley class project", "title": "How California’s public libraries changed after COVID", "desc": "Analyzed how California public libraries changed from 2019 to 2023 from three angles, spending, visits, and programs, using the IMLS Public Libraries Survey. Built the analysis in R and SQL and turned the findings into explanatory charts.", "link": "https://ghifariyadi.github.io/california-library/"}, {"c": "etl", "tag": "ETL", "ind": "Ride-hailing", "title": "Automating manual reporting with Airflow pipelines", "desc": "Automated several manual data processes by developing ETL pipelines using Optimus (an Airflow-based orchestration framework) to push data into the MaxCompute data warehouse for production use.", "link": null}, {"c": "etl", "tag": "ETL", "ind": "Ride-hailing", "title": "Moving a dozen-plus queries from BigQuery to MaxCompute", "desc": "Migrated more than a dozen queries, including dashboard queries, from BigQuery to MaxCompute for the Strategy &amp; Planning demand team.", "link": null}];
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* clock */
-const tick=()=>{const t=new Date().toLocaleTimeString('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit'});document.querySelectorAll('.clk').forEach(c=>c.textContent=t)};tick();setInterval(tick,15000);
-/* menu */
-const mb=document.getElementById('mb'),ov=document.getElementById('ov');
-const menu=o=>{document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);ov.setAttribute('aria-hidden',!o)};
-mb.addEventListener('click',()=>menu(!document.body.classList.contains('menu-open')));
-ov.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)));
-/* statement words */
-const sayEls=[document.getElementById('sayt'),document.getElementById('sayt2')];
-sayEls.forEach(say=>{say.innerHTML=say.innerHTML.split(/(<span[^>]*><\/span>|\s+)/).map(t=>!t||/^\s+$/.test(t)?t:(t.startsWith('<span')?t:(m=>m?`<span class="w">${m[1]}</span><span class="w">${m[2]}</span>`:`<span class="w">${t}</span>`)(t.match(/^(.*[A-Za-z0-9])([.,;:]+)$/)))).join('')});
-const words=sayEls.flatMap(e=>[...e.querySelectorAll('.w')]);
-/* connector phrases get the emphasis */
-{const K=['causal inference','May 2027','improving core business metrics','which levers to pull','given business constraints','through experimentation'];
- const norm=t=>t.toLowerCase().replace(/[^a-z0-9’'-]/g,'');
- const starts=new Set(sayEls.map(e=>words.indexOf(e.querySelector('.w'))));
- for(let i=0;i<words.length;i++)for(const k of K){const ks=k.split(' ');if(ks.every((x,j)=>words[i+j]&&norm(words[i+j].textContent)===norm(x))){ks.forEach((_,j)=>words[i+j].classList.add('k'));starts.add(i);break}}
- const C=['concentrating on','Graduating in','most recently at','has focused on','for two-sided','I primarily','given','and then'];
- starts.clear();sayEls.forEach(e=>starts.add(words.indexOf(e.querySelector('.w'))));
- for(let i=0;i<words.length;i++)for(const k of C){const ks=k.split(' ');if(ks.every((x,j)=>words[i+j]&&norm(words[i+j].textContent)===norm(x))){starts.add(i);break}}
- let c=-1;words.forEach((w,i)=>{if(starts.has(i))c++;w.dataset.c=c});window.__nChunks=c+1;}
-/* scroll-driven bits */
-const hero=document.getElementById('hero'),fl=document.getElementById('float'),chips=[...fl.querySelectorAll('.chip')],green=document.getElementById('say');
-
-/* "tens of millions" decodes from scrambled letters; replays after scrolling back */
-const tensI=words.findIndex((w,i)=>w.textContent==='tens'&&words[i+1]&&words[i+1].textContent==='of'&&words[i+2]&&words[i+2].textContent==='millions');
-const tensW=tensI>=0?words.slice(tensI,tensI+3):[];const tensTxt=tensW.map(w=>w.textContent);
-tensW.forEach(w=>w.classList.add('scr'));const lockTens=()=>tensW.forEach((w,wi)=>{w.style.width='';w.textContent=tensTxt[wi];w.style.width=w.getBoundingClientRect().width+'px'});requestAnimationFrame(lockTens);addEventListener('resize',lockTens);if(document.fonts)document.fonts.ready.then(lockTens);
-let tensDone=false,tensRaf=0;const GL='abcdefghijklmnopqrstuvwxyz#%&*+=<>/0123456789';
-const runTens=()=>{if(!tensW.length||tensDone)return;tensDone=true;const t0=performance.now(),T=1300;
- const step=now=>{const p=Math.min(1,(now-t0)/T);let k=0;
-  tensW.forEach((w,wi)=>{const txt=tensTxt[wi];let out='';for(let c=0;c<txt.length;c++,k++){const reveal=(k/14)*.8;out+=p>=reveal+.2?txt[c]:GL[(Math.random()*GL.length)|0]}w.textContent=out});
-  if(p<1)tensRaf=requestAnimationFrame(step);else tensW.forEach((w,wi)=>w.textContent=tensTxt[wi])};
- cancelAnimationFrame(tensRaf);tensRaf=requestAnimationFrame(step)};
-const resetTens=()=>{if(!tensDone)return;tensDone=false;cancelAnimationFrame(tensRaf);tensW.forEach((w,wi)=>w.textContent=tensTxt[wi])};
-let ticking=false,sayTarget=0,sayCur=0,sayRaf=0;const D=.18,N=words.length;
-const paint=p=>{for(let i=0;i<N;i++){const st=i/N*(1-D),v=Math.min(1,Math.max(0,(p-st)/D)),w=words[i];
- if(w.classList.contains('ucb')||w.classList.contains('gjk')){w.style.opacity=(.18+.82*v).toFixed(3)}else if(w.classList.contains('k'))w.style.color=`rgba(255,255,255,${(.16+.84*v).toFixed(3)})`;else w.style.color=`rgba(237,237,237,${(.16+.56*v).toFixed(3)})`}};
-const sayStep=()=>{sayCur+=(sayTarget-sayCur)*.14;if(Math.abs(sayTarget-sayCur)<.0005)sayCur=sayTarget;paint(sayCur);if(tensI>=0){const th=tensI/N*(1-D)+D*.4;if(!tensDone&&sayCur>=th)runTens();else if(tensDone&&sayCur<th-.04)resetTens()}sayRaf=sayCur!==sayTarget?requestAnimationFrame(sayStep):0};
-
-
-const onScroll=()=>{ticking=false;const vh=innerHeight;
- const hr=hero.getBoundingClientRect();const hp=Math.min(1,Math.max(0,-hr.top/(hr.height)));
- hero.style.setProperty('--hs',(1-hp*.06).toFixed(4));hero.querySelector('.ph').style.setProperty('--hy',(hp*30).toFixed(1)+'px');
- const pr=document.getElementById('pin').getBoundingClientRect();const gp=hero.offsetParent===null?Math.min(1,Math.max(0,(90-pr.top)/(vh*.95))):Math.min(1,Math.max(0,(vh*.55-pr.top)/(vh*1.15)));
- sayTarget=gp;if(!sayRaf)sayRaf=requestAnimationFrame(sayStep);
- const fr=fl.getBoundingClientRect();const fp=(vh-fr.top)/(vh+fr.height);chips.forEach(c=>c.style.setProperty('--py',((.5-fp)*140).toFixed(1)+'px'));
-};
-if(!calm){addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});addEventListener('resize',onScroll);onScroll()}
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.rv,.sk,.card').forEach((el,i)=>{if(!el.classList.contains('rv'))el.classList.add('rv');el.style.transitionDelay=(el.classList.contains('card')?Math.min(i%3,2)*.08:0)+'s';io.observe(el)});
-/* carousel */
-const track=document.getElementById('track'),cards=[...track.children],count=document.getElementById('count');
-const cur=()=>{const m=track.scrollLeft+track.clientWidth/2;let b=0,d=1e9;cards.forEach((c,i)=>{const x=c.offsetLeft+c.offsetWidth/2,dd=Math.abs(x-m);if(dd<d){d=dd;b=i}});return b};
-const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));const c=cards[i];track.scrollTo({left:c.offsetLeft-(track.clientWidth-c.offsetWidth)/2,behavior:calm?'auto':'smooth'})};
-document.getElementById('prev').addEventListener('click',()=>go(cur()-1));
-document.getElementById('next').addEventListener('click',()=>go(cur()+1));
-track.addEventListener('scroll',()=>{count.textContent=String(cur()+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')},{passive:true});
-/* project sheet */
-const sh=document.getElementById('sh'),shl=document.getElementById('shl');let last=null;
-const openSheet=i=>{const p=P[i];document.getElementById('shm').textContent=p.tag+' · '+p.ind;document.getElementById('sht').textContent=p.title;document.getElementById('shd').innerHTML=p.desc;
- if(p.link){shl.href=p.link;shl.hidden=false}else shl.hidden=true;sh.classList.add('open');sh.setAttribute('aria-hidden','false');document.getElementById('shx').focus()};
-const closeSheet=()=>{sh.classList.remove('open');sh.setAttribute('aria-hidden','true');if(last)last.focus()};
-cards.forEach(c=>c.addEventListener('click',()=>{last=c;openSheet(+c.dataset.i)}));
-document.getElementById('shx').addEventListener('click',closeSheet);
-sh.addEventListener('click',e=>{if(e.target===sh)closeSheet()});
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();menu(false)}});
-
-
-
-
-
-/* magnetic field over the skill chips */
-(()=>{const fl=document.getElementById('float');if(!fl||calm)return;const cs=[...fl.querySelectorAll('.chip')];
- const st=cs.map(()=>({x:0,y:0,s:1,tx:0,ty:0,ts:1}));let px=-1e4,py=-1e4,amp=0,ampT=0,raf=0,near=null;
- const R=()=>fl.clientWidth<600?150:Math.max(180,Math.min(300,fl.clientWidth*.22));
- const frame=()=>{amp+=(ampT-amp)*.12;const r=R();let best=null,bd=1e9;
-  cs.forEach((c,i)=>{const b=c.getBoundingClientRect(),cx=b.left+b.width/2-st[i].x,cy=b.top+b.height/2-st[i].y,dx=cx-px,dy=cy-py,d=Math.hypot(dx,dy)||1,f=Math.max(0,1-d/r)*amp;
-   const k=f*f*(3-2*f);const P=fl.clientWidth<600?34:58,Z=fl.clientWidth<600?.28:.42;st[i].tx=dx/d*P*k;st[i].ty=dy/d*P*k;st[i].ts=1+Z*k;if(d<bd){bd=d;best=c}
-   st[i].x+=(st[i].tx-st[i].x)*.16;st[i].y+=(st[i].ty-st[i].y)*.16;st[i].s+=(st[i].ts-st[i].s)*.16;
-   c.style.translate=`${st[i].x.toFixed(1)}px ${st[i].y.toFixed(1)}px`;c.style.scale=st[i].s.toFixed(3)});
-  const nb=amp>.5&&bd<r*.55?best:null;if(nb!==near){near&&near.classList.remove('near');nb&&nb.classList.add('near');near=nb}
-  const moving=st.some(o=>Math.abs(o.x-o.tx)+Math.abs(o.y-o.ty)+Math.abs(o.s-o.ts)>.01)||Math.abs(amp-ampT)>.01;raf=moving?requestAnimationFrame(frame):0};
- const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
- fl.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;ampT=1;fl.classList.add('live');kick()});
- fl.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;ampT=0;fl.classList.remove('live');kick()});
- let tt=0;const tap=(x,y)=>{px=x;py=y;ampT=1.25;kick();clearTimeout(tt);tt=setTimeout(()=>{ampT=0;kick()},1100)};
- fl.addEventListener('touchstart',e=>{const t=e.touches[0];if(t)tap(t.clientX,t.clientY)},{passive:true});
- fl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')tap(e.clientX,e.clientY)});
- addEventListener('scroll',()=>{if(amp>.01)kick()},{passive:true});
-})();
-</script>
 </body>
 </html>
