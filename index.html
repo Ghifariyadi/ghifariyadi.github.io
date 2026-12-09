@@ -39,7 +39,7 @@ window.addEventListener('load',function(){
 });
 </script>
 <script src="assets/allocation-solver.js?v=editorial-final-20" defer></script>
-<script src="assets/app.js?v=segment-levers-56" defer></script>
+<script src="assets/app.js?v=refined-workflow-58" defer></script>
 <!-- Portfolio editorial refresh -->
 
 <style id="reading-refinement">
@@ -731,142 +731,6 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
  .js #s-understand .profile-segment,.js #s-understand.on .profile-segment,.js #s-understand .phase-segment,.js #s-understand.on .phase-segment,.js #s-understand.on .segment-figure{animation:none;opacity:1;transform:none}
 }
 @media print{#s-understand .behavior-scene{position:relative;inset:auto;transform:none;height:260px;width:100%}.js #s-understand .profile-individual,.js #s-understand.on .profile-individual,.js #s-understand .phase-profile{animation:none;opacity:0}.js #s-understand .profile-segment,.js #s-understand.on .profile-segment,.js #s-understand .phase-segment,.js #s-understand.on .segment-figure{animation:none;opacity:1;transform:none}}
-
-/* A continuous representative-user journey: metrics dissolve, the same figure
-   travels into a crowd with depth, while surrounding users arrive in layers. */
-#s-understand .behavior-column{perspective:680px;perspective-origin:50% 55%;transform-style:preserve-3d}
-#s-understand .profile-individual{position:absolute;inset:0;display:block;pointer-events:none}
-#s-understand .profile-orbit{position:absolute;top:2%;left:0;right:0;height:calc(2 * var(--orbit-ry) + 28px)}
-#s-understand .profile-anchor{position:absolute;left:50%;top:65%;width:clamp(42px,5.2vw,74px);height:auto;transform:translate(-50%,-50%) translateZ(-45px) scale(.65);transform-origin:50% 50%;z-index:3;filter:drop-shadow(0 5px 8px rgba(0,0,0,.35))}
-#s-understand .profile-segment{position:absolute;inset:0;display:block;transform-style:preserve-3d}
-#s-understand .segment-heading{position:absolute;top:2%;left:0;right:0;z-index:5}
-#s-understand .segment-crowd{position:absolute;inset:0;display:block;max-width:none;perspective:560px;perspective-origin:50% 55%;transform-style:preserve-3d}
-#s-understand .segment-figure{position:absolute;left:var(--cx);top:var(--cy);width:clamp(27px,3.6vw,49px);transform:translate(-50%,-50%) translateZ(var(--cz)) scale(var(--human-scale));transform-origin:50% 50%;filter:brightness(var(--light));will-change:transform,opacity}
-#s-understand .segment-figure:nth-child(1){--cx:29%;--cy:39%;--cz:-110px;--light:.65}
-#s-understand .segment-figure:nth-child(2){--cx:71%;--cy:39%;--cz:-110px;--light:.65}
-#s-understand .segment-figure:nth-child(3){--cx:19%;--cy:58%;--cz:-45px;--light:.86}
-#s-understand .segment-figure:nth-child(4){--cx:81%;--cy:58%;--cz:-45px;--light:.86}
-#s-understand .segment-figure:nth-child(5){--cx:31%;--cy:78%;--cz:20px;--light:1}
-#s-understand .segment-figure:nth-child(6){--cx:69%;--cy:78%;--cz:20px;--light:1}
-.js #s-understand .profile-anchor{opacity:0}
-.js #s-understand.on .profile-anchor{animation:join-crowd var(--cycle) cubic-bezier(.22,.75,.2,1) both infinite}
-.js #s-understand.on .profile-individual{animation:orbit-dissolve var(--cycle) ease both infinite}
-.js #s-understand.on .profile-segment{animation:group-visibility var(--cycle) ease both infinite}
-.js #s-understand.on .segment-figure{animation:depth-arrival var(--cycle) cubic-bezier(.18,.8,.2,1) both infinite;animation-delay:calc(var(--j)*.045s)}
-.js #s-understand.on .segment-heading{animation:segment-title-arrival var(--cycle) ease both infinite}
-@keyframes orbit-dissolve{0%{opacity:0;transform:translateY(6px)}5%,49%{opacity:1;transform:none}60%,100%{opacity:0;transform:translateY(-9px) scale(.92)}}
-@keyframes join-crowd{
- 0%{opacity:0;top:72%;transform:translate(-50%,-50%) translateZ(30px) rotateY(-14deg) scale(.92)}
- 6%,48%{opacity:1;top:72%;transform:translate(-50%,-50%) translateZ(30px) rotateY(0) scale(1)}
- 57%{opacity:1;top:66%;transform:translate(-50%,-50%) translateZ(5px) rotateY(26deg) scale(.82)}
- 71%,94%{opacity:1;top:58%;transform:translate(-50%,-50%) translateZ(-45px) rotateY(0) scale(.65)}
- 100%{opacity:0;top:58%;transform:translate(-50%,-50%) translateZ(-45px) scale(.65)}
-}
-@keyframes group-visibility{0%,46%{opacity:0}54%,94%{opacity:1}100%{opacity:0}}
-@keyframes depth-arrival{
- 0%,48%{opacity:0;transform:translate(-50%,-50%) translate3d(0,14px,-240px) scale(.6)}
- 72%,94%{opacity:1;transform:translate(-50%,-50%) translateZ(var(--cz)) scale(var(--human-scale))}
- 100%{opacity:0;transform:translate(-50%,-50%) translateZ(var(--cz)) scale(var(--human-scale))}
-}
-@keyframes segment-title-arrival{0%,59%{opacity:0;transform:translateY(5px)}70%,94%{opacity:1;transform:none}100%{opacity:0}}
-@media(max-width:720px){
- #s-understand .behavior-column{perspective:430px}
- #s-understand .segment-crowd{perspective:430px}
- #s-understand .profile-anchor{width:clamp(34px,10vw,48px)}
- #s-understand .segment-figure{width:clamp(21px,6.5vw,30px)}
-}
-@media(max-width:720px) and (max-height:650px){
- #s-understand .profile-anchor{width:30px}
- #s-understand .segment-figure{width:20px}
- #s-understand .profile-orbit{top:-4%}
-}
-@media(prefers-reduced-motion:reduce){
- .js #s-understand.on .profile-anchor,.js #s-understand .profile-anchor{animation:none;opacity:1;top:58%;transform:translate(-50%,-50%) translateZ(-45px) scale(.65)}
- .js #s-understand.on .segment-figure{animation:none;opacity:1;transform:translate(-50%,-50%) translateZ(var(--cz)) scale(var(--human-scale))}
- .js #s-understand.on .segment-heading{animation:none;opacity:1}
-}
-@media print{
- .js #s-understand.on .profile-anchor,.js #s-understand .profile-anchor{animation:none;opacity:1;top:58%;transform:translate(-50%,-50%) scale(.65)}
- .js #s-understand.on .segment-figure{animation:none;opacity:1;transform:translate(-50%,-50%) scale(var(--human-scale))}
- .js #s-understand.on .segment-heading{animation:none;opacity:1}
-}
-
-/* Continue the user segments directly into a lever-specific test hypothesis. */
-#s1 .in{justify-content:flex-end}
-#s1 .lever-scene{position:absolute;left:42%;right:4%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
-.lever-eyebrow{font-size:clamp(13px,1.2vw,18px);letter-spacing:-.02em;color:#D3DCE4;text-align:center}
-.lever-chart{display:block;width:100%;max-width:630px;overflow:visible;font-family:var(--f)}
-.lever-grid{stroke:#34373D;stroke-width:.7;fill:none}
-.lever-axis-line{stroke:#6C747C;stroke-width:1;fill:none}
-.lever-axis,.lever-axis-title{fill:#A6AAB0;font-size:11px}
-.lever-axis-title{fill:#C2C8CE;font-size:12px}
-.lever-series{color:var(--lc)}
-.lever-curve{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
-.lever-base{fill:currentColor}
-.lever-direct,.lever-value{fill:currentColor;font-size:11px;font-weight:500}
-.lever-decisions{width:100%;max-width:580px;display:flex;flex-direction:column;gap:10px;text-align:center}
-.lever-decision-label{color:#A6AAB0;font-size:12px}
-.lever-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.lever-option{display:flex;flex-direction:column;align-items:center;gap:5px}
-.lever-option span{color:var(--lc);font-size:12px}
-.lever-option strong{color:#E6E8EB;font-weight:500;letter-spacing:-.025em;font-size:clamp(15px,1.65vw,24px)}
-.lever-note{color:#909297;font-size:10px;text-align:center}
-.js #s1 .lever-curve{stroke-dashoffset:1}
-.js #s1.on .lever-curve{animation:lever-draw 1.6s cubic-bezier(.22,.7,.2,1) calc(.15s + var(--ld)) both}
-.js #s1 .lever-candidate,.js #s1 .lever-decisions{opacity:0}
-.js #s1.on .lever-candidate{animation:lever-reveal .6s ease calc(1.75s + var(--ld)) both}
-.js #s1.on .lever-decisions{animation:lever-reveal .7s ease 2.1s both}
-@keyframes lever-draw{to{stroke-dashoffset:0}}
-@keyframes lever-reveal{from{opacity:0}to{opacity:1}}
-@media(max-width:720px){
- #s1 .lever-scene{left:var(--pad);right:var(--pad);top:14%;transform:none;gap:7px}
- .lever-chart{width:100%;max-height:36svh}
- .lever-eyebrow{font-size:13px}
- .lever-decisions{gap:6px}
- .lever-decision-label,.lever-option span{font-size:10px}
- .lever-option strong{font-size:15px}
- .lever-note{font-size:9px}
-}
-@media(max-width:720px) and (max-height:650px){#s1 .lever-scene{top:12%;gap:4px}.lever-chart{max-height:30svh}.lever-option strong{font-size:13px}.lever-note{font-size:8px}}
-@media(prefers-reduced-motion:reduce){.js #s1 .lever-curve,.js #s1.on .lever-curve{animation:none;stroke-dashoffset:0}.js #s1 .lever-candidate,.js #s1 .lever-decisions{animation:none;opacity:1}}
-@media print{#s1 .lever-scene{position:relative;inset:auto;transform:none}.js #s1 .lever-curve{stroke-dashoffset:0}.js #s1 .lever-candidate,.js #s1 .lever-decisions{opacity:1}}
-
-/* Live response simulation: depth, particle formation, parameter sweep, candidate lock. */
-#s1 .lever-lab{gap:7px;perspective:1000px;max-width:700px}
-.lever-lab-header{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%}
-.lever-live-phase{font:400 10px/1.2 var(--mono);color:#9DAFBE;letter-spacing:.025em}
-.lever-chart-stage{width:100%;perspective:850px;transform-style:preserve-3d}
-#s1 .lever-chart{max-width:none;transform-origin:50% 72%;overflow:visible}
-.lever-vertical{stroke-dasharray:2 5;opacity:.65}
-.lever-probe-label{fill:currentColor;font-size:11px;font-weight:550}
-.lever-readouts{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:65px}
-.lever-readout{display:grid;gap:3px;align-content:center;justify-items:center;text-align:center}
-.lever-readout-name{font-size:11px;color:var(--lc)}
-.lever-readout-number{font:550 clamp(21px,2.9vw,40px)/1 var(--f);font-variant-numeric:tabular-nums;letter-spacing:-.045em;color:#E6EDF3}
-.lever-readout-delta{font-size:10px;color:#A5B3C0;min-height:1.2em}
-#s1 .lever-decisions{display:none}
-#s1 .lever-option strong{font-size:clamp(12px,1.4vw,20px)}
-#s1 .lever-lab.is-locked .lever-readout-number{color:var(--lc)}
-#s1 .lever-lab .lever-curve,#s1.on .lever-lab .lever-curve{animation:none;stroke-dashoffset:0}
-#s1 .lever-lab .lever-candidate,#s1.on .lever-lab .lever-candidate{animation:none;opacity:1}
-#s1 .lever-lab .lever-probe,#s1 .lever-lab .lever-scan{opacity:0}
-#s1 .lever-lab .lever-particle{opacity:0}
-#s1 .lever-lab.is-running .lever-probe,#s1 .lever-lab.is-running .lever-scan{opacity:1}
-#s1 .lever-lab.is-locked .lever-probe,#s1 .lever-lab.is-locked .lever-scan{opacity:0}
-#s1 .lever-lab.is-locked .lever-lock-ring{animation:lever-lock 1.65s ease-out 2}
-@keyframes lever-lock{0%{r:5;opacity:1}100%{r:15;opacity:0}}
-@media(max-width:720px){
- #s1 .lever-lab{top:13%;gap:5px;max-width:none}
- #s1 .lever-chart{max-height:35svh}
- .lever-live-phase{font-size:9px}
- .lever-readouts{min-height:52px;gap:4px}
- .lever-readout-name{font-size:10px}
- .lever-readout-number{font-size:clamp(16px,5vw,24px)}
- .lever-readout-delta{font-size:9px;line-height:1.2}
- #s1 .lever-note{font-size:9px;max-width:95%}
-}
-@media(max-width:720px) and (max-height:650px){#s1 .lever-lab{top:11%;gap:3px}#s1 .lever-chart{max-height:30svh}.lever-readouts{min-height:44px}.lever-readout-number{font-size:17px}.lever-readout-delta{font-size:8px}}
-@media(prefers-reduced-motion:reduce){#s1 .lever-lab.is-locked .lever-lock-ring{animation:none}}
 </style>
 </head>
 <body>
@@ -918,8 +782,8 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
      <div class="behavior-column" style="--segment-color:#B8D8EF;--column-delay:0s">
       <div class="profile-individual">
        <div class="profile-orbit"><div class="profile-metric" style="--orbit-delay:0.0s"><strong>24</strong><span>visits/mo</span></div><div class="profile-metric" style="--orbit-delay:-1.5s"><strong>4</strong><span>use cases</span></div><div class="profile-metric" style="--orbit-delay:-3.0s"><strong>62%</strong><span>conversion</span></div><div class="profile-metric" style="--orbit-delay:-4.5s"><strong>$18</strong><span>avg. order</span></div><div class="profile-metric" style="--orbit-delay:-6.0s"><strong>Weekdays</strong><span>peak activity</span></div><div class="profile-metric" style="--orbit-delay:-7.5s"><strong>1d ago</strong><span>last active</span></div></div>
+       <svg class="profile-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg>
       </div>
-      <svg class="profile-figure profile-anchor" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg>
       <div class="profile-segment">
        <div class="segment-heading"><strong>Segment A</strong><span>Frequent · multi-purpose</span></div>
        <div class="segment-crowd"><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:0;--human-scale:0.88"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:1;--human-scale:0.97"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:2;--human-scale:0.89"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:3;--human-scale:0.95"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:4;--human-scale:1"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:5;--human-scale:0.9"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
@@ -928,8 +792,8 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
      <div class="behavior-column" style="--segment-color:#D4D7DB;--column-delay:0.1s">
       <div class="profile-individual">
        <div class="profile-orbit"><div class="profile-metric" style="--orbit-delay:0.0s"><strong>12</strong><span>visits/mo</span></div><div class="profile-metric" style="--orbit-delay:-1.5s"><strong>1</strong><span>use case</span></div><div class="profile-metric" style="--orbit-delay:-3.0s"><strong>48%</strong><span>conversion</span></div><div class="profile-metric" style="--orbit-delay:-4.5s"><strong>$11</strong><span>avg. order</span></div><div class="profile-metric" style="--orbit-delay:-6.0s"><strong>Weekdays</strong><span>peak activity</span></div><div class="profile-metric" style="--orbit-delay:-7.5s"><strong>2d ago</strong><span>last active</span></div></div>
+       <svg class="profile-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg>
       </div>
-      <svg class="profile-figure profile-anchor" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg>
       <div class="profile-segment">
        <div class="segment-heading"><strong>Segment B</strong><span>Routine · single-purpose</span></div>
        <div class="segment-crowd"><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:0;--human-scale:0.88"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:1;--human-scale:0.97"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:2;--human-scale:0.89"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:3;--human-scale:0.95"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:4;--human-scale:1"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:5;--human-scale:0.9"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
@@ -938,8 +802,8 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
      <div class="behavior-column" style="--segment-color:#9DADC0;--column-delay:0.2s">
       <div class="profile-individual">
        <div class="profile-orbit"><div class="profile-metric" style="--orbit-delay:0.0s"><strong>3</strong><span>visits/mo</span></div><div class="profile-metric" style="--orbit-delay:-1.5s"><strong>2</strong><span>use cases</span></div><div class="profile-metric" style="--orbit-delay:-3.0s"><strong>20%</strong><span>conversion</span></div><div class="profile-metric" style="--orbit-delay:-4.5s"><strong>$25</strong><span>avg. order</span></div><div class="profile-metric" style="--orbit-delay:-6.0s"><strong>Weekends</strong><span>peak activity</span></div><div class="profile-metric" style="--orbit-delay:-7.5s"><strong>12d ago</strong><span>last active</span></div></div>
+       <svg class="profile-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg>
       </div>
-      <svg class="profile-figure profile-anchor" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg>
       <div class="profile-segment">
        <div class="segment-heading"><strong>Segment C</strong><span>Occasional · exploratory</span></div>
        <div class="segment-crowd"><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:0;--human-scale:0.88"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:1;--human-scale:0.97"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:2;--human-scale:0.89"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:3;--human-scale:0.95"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:4;--human-scale:1"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:5;--human-scale:0.9"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
@@ -954,59 +818,8 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
  </section>
 
  <section class="slide" id="s1" aria-label="Find the right lever">
- <div class="in">
-  <div class="lever-scene lever-lab" role="img" aria-label="Illustrative incremental discount response simulation. Relative to current discounts, an additional 5 or 10 percentage points produces conversion rates of 62, 63, 64 percent for segment A, 48, 54, 55 for B, and 20, 24, 31 for C. Proposed test candidates are keep existing for A, add 5 percentage points for B, add 10 percentage points for C. No cost or profit optimum is claimed.">
-   <div class="lever-lab-header"><span class="lever-eyebrow">Same lever, different responses</span><span class="lever-live-phase" id="lever-phase">01 / Establish baseline</span></div>
-   <div class="lever-chart-stage">
-    <svg class="lever-chart" viewBox="0 0 490 272" aria-hidden="true">
-      <g class="lever-coordinate-grid">
-       <path class="lever-grid" d="M78 228H398"/><text class="lever-axis" x="65" y="232" text-anchor="end">0%</text><path class="lever-grid" d="M78 181H398"/><text class="lever-axis" x="65" y="185" text-anchor="end">20%</text><path class="lever-grid" d="M78 134H398"/><text class="lever-axis" x="65" y="138" text-anchor="end">40%</text><path class="lever-grid" d="M78 87H398"/><text class="lever-axis" x="65" y="91" text-anchor="end">60%</text><path class="lever-grid" d="M78 40H398"/><text class="lever-axis" x="65" y="44" text-anchor="end">80%</text>
-       <path class="lever-grid lever-vertical" d="M78 40V228"/><path class="lever-grid lever-vertical" d="M158 40V228"/><path class="lever-grid lever-vertical" d="M238 40V228"/><path class="lever-grid lever-vertical" d="M318 40V228"/><path class="lever-grid lever-vertical" d="M398 40V228"/>
-       <path class="lever-axis-line" d="M78 40V228H398"/>
-       <text x="78" y="23" class="lever-axis-title">Conversion rate</text>
-       <text class="lever-axis" x="78" y="246" text-anchor="middle">Existing</text>
-       <text class="lever-axis" x="238" y="246" text-anchor="middle">+5 pp</text>
-       <text class="lever-axis" x="398" y="246" text-anchor="middle">+10 pp</text>
-       <text class="lever-axis-title" x="238" y="265" text-anchor="middle">Additional discount</text>
-      </g>
-      <g class="lever-depth-grid" opacity=".16"><path d="M71 233H391L398 228M71 233L78 228" fill="none" stroke="#8195AC" stroke-width=".6"/><path d="M64 238H384L398 228M64 238L78 228" fill="none" stroke="#8195AC" stroke-width=".6"/><path d="M57 243H377L398 228M57 243L78 228" fill="none" stroke="#8195AC" stroke-width=".6"/><path d="M50 248H370L398 228M50 248L78 228" fill="none" stroke="#8195AC" stroke-width=".6"/></g>
-      <g class="lever-scan" id="lever-scan"><path d="M0 40V228" stroke="#C4DFF3" stroke-width="1.1" stroke-dasharray="3 4"/><rect x="-25" y="26" width="50" height="16" rx="8" fill="#17232F"/><text id="lever-scan-label" x="0" y="37" fill="#D7EBFA" font-size="10" text-anchor="middle">+0 pp</text></g>
-      <g class="lever-series" style="--lc:#B8D8EF" data-lever-series="0">
-        <path class="lever-response-area" d="M78 228L78 82.29999999999998 L238 79.94999999999999 L398 77.6L398 228Z" fill="currentColor" opacity=".035"/>
-        <path class="lever-curve" pathLength="1" d="M78 82.29999999999998 L238 79.94999999999999 L398 77.6"/>
-        <circle class="lever-trial-point" cx="78" cy="82.29999999999998" r="3" fill="currentColor"/><circle class="lever-trial-point" cx="238" cy="79.94999999999999" r="3" fill="currentColor"/><circle class="lever-trial-point" cx="398" cy="77.6" r="3" fill="currentColor"/>
-        <g class="lever-particle-cloud"><circle class="lever-particle" data-j="0" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="1" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="2" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="3" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="4" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="5" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="6" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="7" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="8" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="9" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="10" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="11" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="12" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="13" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="14" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="15" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="16" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="17" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="18" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="19" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="20" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="21" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="22" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="23" r="1.15" fill="currentColor" opacity=".6"/></g>
-        <g class="lever-probe"><circle r="8" fill="currentColor" opacity=".14"/><circle r="3.6" fill="currentColor"/><text class="lever-probe-label" x="9" y="-9">62%</text></g>
-        <g class="lever-candidate" transform="translate(78 82.29999999999998)"><circle class="lever-lock-ring" r="9" fill="none" stroke="currentColor" stroke-width="1.1"/><circle r="4" fill="currentColor"/><path d="M-3 0L-1 2L3 -2" stroke="#11151A" stroke-width="1" fill="none"/></g>
-        <text class="lever-direct" x="410" y="81.6">Segment A</text>
-       </g><g class="lever-series" style="--lc:#D4D7DB" data-lever-series="1">
-        <path class="lever-response-area" d="M78 228L78 115.19999999999999 L238 101.1 L398 98.75L398 228Z" fill="currentColor" opacity=".035"/>
-        <path class="lever-curve" pathLength="1" d="M78 115.19999999999999 L238 101.1 L398 98.75"/>
-        <circle class="lever-trial-point" cx="78" cy="115.19999999999999" r="3" fill="currentColor"/><circle class="lever-trial-point" cx="238" cy="101.1" r="3" fill="currentColor"/><circle class="lever-trial-point" cx="398" cy="98.75" r="3" fill="currentColor"/>
-        <g class="lever-particle-cloud"><circle class="lever-particle" data-j="0" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="1" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="2" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="3" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="4" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="5" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="6" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="7" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="8" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="9" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="10" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="11" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="12" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="13" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="14" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="15" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="16" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="17" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="18" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="19" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="20" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="21" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="22" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="23" r="1.15" fill="currentColor" opacity=".6"/></g>
-        <g class="lever-probe"><circle r="8" fill="currentColor" opacity=".14"/><circle r="3.6" fill="currentColor"/><text class="lever-probe-label" x="9" y="-9">48%</text></g>
-        <g class="lever-candidate" transform="translate(238 101.1)"><circle class="lever-lock-ring" r="9" fill="none" stroke="currentColor" stroke-width="1.1"/><circle r="4" fill="currentColor"/><path d="M-3 0L-1 2L3 -2" stroke="#11151A" stroke-width="1" fill="none"/></g>
-        <text class="lever-direct" x="410" y="102.75">Segment B</text>
-       </g><g class="lever-series" style="--lc:#9DADC0" data-lever-series="2">
-        <path class="lever-response-area" d="M78 228L78 181 L238 171.6 L398 155.14999999999998L398 228Z" fill="currentColor" opacity=".035"/>
-        <path class="lever-curve" pathLength="1" d="M78 181 L238 171.6 L398 155.14999999999998"/>
-        <circle class="lever-trial-point" cx="78" cy="181" r="3" fill="currentColor"/><circle class="lever-trial-point" cx="238" cy="171.6" r="3" fill="currentColor"/><circle class="lever-trial-point" cx="398" cy="155.14999999999998" r="3" fill="currentColor"/>
-        <g class="lever-particle-cloud"><circle class="lever-particle" data-j="0" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="1" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="2" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="3" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="4" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="5" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="6" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="7" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="8" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="9" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="10" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="11" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="12" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="13" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="14" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="15" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="16" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="17" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="18" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="19" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="20" r="2" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="21" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="22" r="1.15" fill="currentColor" opacity=".6"/><circle class="lever-particle" data-j="23" r="1.15" fill="currentColor" opacity=".6"/></g>
-        <g class="lever-probe"><circle r="8" fill="currentColor" opacity=".14"/><circle r="3.6" fill="currentColor"/><text class="lever-probe-label" x="9" y="-9">20%</text></g>
-        <g class="lever-candidate" transform="translate(398 155.14999999999998)"><circle class="lever-lock-ring" r="9" fill="none" stroke="currentColor" stroke-width="1.1"/><circle r="4" fill="currentColor"/><path d="M-3 0L-1 2L3 -2" stroke="#11151A" stroke-width="1" fill="none"/></g>
-        <text class="lever-direct" x="410" y="159.14999999999998">Segment C</text>
-       </g>
-    </svg>
-   </div>
-   <div class="lever-readouts">
-    <div class="lever-readout" style="--lc:#B8D8EF" data-readout="0"><span class="lever-readout-name">Segment A</span><strong class="lever-readout-number">62%</strong><span class="lever-readout-delta">Baseline</span></div><div class="lever-readout" style="--lc:#D4D7DB" data-readout="1"><span class="lever-readout-name">Segment B</span><strong class="lever-readout-number">48%</strong><span class="lever-readout-delta">Baseline</span></div><div class="lever-readout" style="--lc:#9DADC0" data-readout="2"><span class="lever-readout-name">Segment C</span><strong class="lever-readout-number">20%</strong><span class="lever-readout-delta">Baseline</span></div>
-   </div>
-   <div class="lever-decisions"><div class="lever-decision-label">Candidate experiments</div><div class="lever-options"><div class="lever-option" style="--lc:#B8D8EF"><span>Segment A</span><strong>Keep existing</strong></div><div class="lever-option" style="--lc:#D4D7DB"><span>Segment B</span><strong>Add 5 pp discount</strong></div><div class="lever-option" style="--lc:#9DADC0"><span>Segment C</span><strong>Add 10 pp discount</strong></div></div></div>
-   <div class="lever-note">Illustrative responses · pp = percentage points · test hypotheses, not optima</div>
-  </div>
-  <div class="step fx"><span class="mono">02</span><b>Find the right lever</b><span>I identify which groups respond differently to a change, then decide what to test, for whom, and by how much</span><small class="case-example">Marketplace example: keep or increase existing discounts by segment, then test the incremental impact</small></div>
- </div>
-</section>
+  <div class="in"><span></span><div class="step fx"><span class="mono">02</span><b>Find the right lever</b><span>I identify which groups respond differently to a change, then decide what to test, for whom, and by how much</span><small class="case-example">Marketplace example: segment customers by order value, purchase frequency, and price sensitivity to guide pricing decisions. Illustrative response threshold: a 10% decline across the modeled response range</small></div></div>
+ </section>
 
  <section class="slide" id="s2" aria-label="Test the change">
   <div class="in"><span></span><div class="step a fx"><span class="mono">03</span><b>Test the change</b><span>I use experiments and causal inference methods to estimate the impact of a change and quantify uncertainty</span><small class="case-example">Illustrative A/B test: orders per customer per week. Not actual results</small></div></div>
@@ -1076,46 +889,6 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
   </div>
  </section>
 </main>
-<script>
-(()=> {
- const slide=document.getElementById('s1'),lab=slide?.querySelector('.lever-lab');if(!lab)return;
- const vals=[[62,63,64],[48,54,55],[20,24,31]], picks=[0,5,10], names=['Keep existing','Add 5 pp discount','Add 10 pp discount'];
- const series=[...lab.querySelectorAll('[data-lever-series]')], readouts=[...lab.querySelectorAll('[data-readout]')], chart=lab.querySelector('.lever-chart'), scan=lab.querySelector('#lever-scan'), scanLabel=lab.querySelector('#lever-scan-label'), phase=lab.querySelector('#lever-phase');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)'), clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), mix=(a,b,f)=>a+(b-a)*f,ease=t=>{t=clamp(t);return t*t*(3-2*t)}, x=d=>78+32*d,y=v=>228-2.35*v;
- const rate=(i,d)=>d<=5?mix(vals[i][0],vals[i][1],d/5):mix(vals[i][1],vals[i][2],(d-5)/5);
- let start=0,raf=0,active=false;
- function render(t,final=false){
-  const form=ease((t-.15)/1.35),sweep=ease((t-1.65)/2.65),lock=ease((t-4.45)/.75),d=sweep*10;
-  const locked=final||t>=5.2;
-  lab.classList.toggle('is-running',!final);lab.classList.toggle('is-locked',locked);
-  phase.textContent=t<1.65?'01 / Establish baseline':t<4.45?'02 / Sweep incremental discount':t<5.2?'03 / Select test candidates':'04 / Candidate experiments';
-  if(final)phase.textContent='04 / Candidate experiments';
-  chart.style.transform=final?'none':'rotateX('+((1-form)*12).toFixed(2)+'deg) rotateY('+((1-form)*-8).toFixed(2)+'deg)';
-  scan.setAttribute('transform','translate('+x(d)+' 0)');scan.style.opacity=(!final&&t>1.55&&t<4.65)?String(ease((t-1.55)/.3)*(1-ease((t-4.4)/.25))):'0';scanLabel.textContent='+'+d.toFixed(1)+' pp';
-  series.forEach((g,i)=>{
-   const curve=g.querySelector('.lever-curve'),area=g.querySelector('.lever-response-area'),probe=g.querySelector('.lever-probe'),cand=g.querySelector('.lever-candidate'),trials=[...g.querySelectorAll('.lever-trial-point')];
-   curve.style.strokeDashoffset=final?'0':String(1-form);area.style.opacity=String(.035*form);cand.style.opacity=final?'1':String(lock);
-   trials.forEach((p,k)=>p.style.opacity=String(final?1:ease((t-.45-k*.28)/.6)));
-   const target=locked?picks[i]:d,v=rate(i,target);
-   probe.setAttribute('transform','translate('+x(target)+' '+y(v)+')');probe.querySelector('text').textContent=v.toFixed(1)+'%';probe.style.opacity=final||t<1.3||locked?'0':String(ease((t-1.3)/.35)*(1-lock));
-   const ro=readouts[i],num=ro.querySelector('.lever-readout-number'),delta=ro.querySelector('.lever-readout-delta');
-   num.textContent=locked?names[i]:v.toFixed(1)+'%';num.style.fontSize=locked?'clamp(12px, 1.65vw, 23px)':'';
-   delta.textContent=locked?(i===0?'Existing discount · baseline':('+'+(v-vals[i][0]).toFixed(0)+' pp conversion')):t<1.65?'Existing discount':'+'+(v-vals[i][0]).toFixed(1)+' pp conversion';
-   g.querySelectorAll('.lever-particle').forEach((p,j)=>{
-    if(final){p.style.opacity='0';return;}
-    const theta=j*2.399963+ i*1.1,rad=6+((j*13)%19),dest=j/23*10;
-    const f=ease((t-.12-j*.011)/1.26),arc=Math.sin(f*Math.PI),wave=Math.sin(j*.9+t*4);
-    let px=mix(x(0)+Math.cos(theta)*rad,x(dest),f)+arc*wave*16;
-    let py=mix(y(vals[i][0])+Math.sin(theta)*rad*.7,y(rate(i,dest)),f)-arc*(10+Math.cos(theta)*9);
-    if(t>1.65){const near=Math.exp(-Math.pow((dest-d)*1.1,2));px+=near*Math.cos(theta+t*3)*2;py+=near*Math.sin(theta+t*3)*5;}
-    p.setAttribute('cx',px.toFixed(2));p.setAttribute('cy',py.toFixed(2));p.style.opacity=String((.18+.50*(1-form)+.25*Math.exp(-Math.pow((dest-d)*1.2,2)))*(1-lock));
-   });
-  });
- }
- function tick(now){if(!active)return;const t=(now-start)/1000;render(Math.min(7.8,t),reduced.matches);if(t<7.8&&!reduced.matches)raf=requestAnimationFrame(tick);else raf=0;}
- function update(){const on=slide.classList.contains('on');if(on===active)return;active=on;if(raf)cancelAnimationFrame(raf);raf=0;if(on){start=performance.now();if(reduced.matches)render(7.8,true);else raf=requestAnimationFrame(tick);}else{lab.classList.remove('is-running','is-locked');}}
- render(7.8,true);new MutationObserver(update).observe(slide,{attributes:true,attributeFilter:['class']});update();
-})();
-</script>
+
 </body>
 </html>
