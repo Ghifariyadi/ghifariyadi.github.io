@@ -77,38 +77,19 @@ const put=(st,i,a0,a1,a2,a3,b0,b1,b2)=>{const j=i*4;st.A[j]=a0;st.A[j+1]=a1;st.A
 const LAND=atob('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPj/z////3EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/++f///w8AAPADgAEAAOADAAAAAAAAAAAAAAAg3N4f/v///wcAAB8AAAAAAAA4AAAAAAAAAAAAAAADAOAH/P///wcAAA4AAAAAAAAwAAAAAAAAAAAAAAC8cQwBAP///wcAAAAAAIAHAMD/DwDwAAAAAAAAAOAAAAAAAPz//wMAAAAAAGAAAPz/AQAAAAAAAAAAAOBdc/MDAPj//wEAAAAAABjAwP///z9gAAAAA4AAAED8A/P/AOD//wEAAAAAADjg/v///z//HwCAAPj/A0/8X4PwB/D//wAAAOA/AADh/v///////wM+A/7///8Pw56BB+D/DwAAAPz/Y+zf/f//////////N/D///////+Bf/D/AQAAAP7/x////v//////////GP7//////7/wJ+AfAH4AAD9++P//////////////AOD//////88GH8AfAAwAwJ////////////////9/APz//////wNxDIAPAAAA8M///////////////98/APzf/////wHwAwAGAAAA+M///////////////+ADAPAB+P///wHwMwAAAAAA8A//////////////ZBgAAIACgP///wPgfwAAAAAQAAf///////////8fAA4AACAAAP///z/gfwAAAAAwYMf///////////8PAB8AAAQAAP7////5/wMAAABoQOj///////////8DAA8AAAAAgPz////5/wcAAADs+P////////////9/AAcAAAAAAPj////7/wMAAADg+f////////////9/AAEAAAAAAPj/////zwAAAAAw/v////////////+/AAAAAAAAAPD/////Gw4AAACg//////////////8fAAAAAAAAAOD/////HxAAAADA//////////////8fAAAAAAAAAOD//////wAAAACA//9P/vj///////8PAAAAAAAAAOD/////EwAAAACA//wHfPz////////HAAAAAAAAAOD/////AQAAAAD8g/EH8Pj////////gAAAAAAAAAOD/////AAAAAAD8Aebn+fH//////z8AAAAAAAAAAOD///9/AAAAAAD8AGT8//H//////xpgAAAAAAAAAMD///8/AAAAAAD8AMT8//H/////fzggAAAAAAAAAID///8fAAAAAABwdAD8/////////zE4AAAAAAAAAID///8fAAAAAACwfwBD/////////zA/AAAAAAAAAAD+//8PAAAAAAD4fwAA/////////wAHAAAAAAAAAAD8//8DAAAAAAD8/2OA/////////4EAAAAAAAAAAADo//8DAAAAAAD8/+///////////wEAAAAAAAAAAADo/wkCAAAAAAD+//////z//////wEAAAAAAAAAAADYfwACAAAAAID///8///n//////wEAAAAAAAAAAACgfwAWAAAAAMD///9//+H//////wAAAAAAAAAAAAAgfwAAAAAAAMD///9//jPg////fwAAAAAAAAAAAAAAfgAAAAAAAOD//////H/A////PwEAAAAAAAAAAAAAfAAIAAAAAOD//////f/A/+f/BwAAAAAAAAAAAAAAfDBwAAAAAOD/////+X8A/sN/AAAAAAAAAAAAAAAA+DgAAwAAAOD/////+T8A/oB/AwAAAAAAAAAAAAAA4B8AAAAAAOD/////8x8AfoB/AAMAAAAAAAAAAAAAgPwAAAAAAOD/////8wcAPoD+AAEAAAAAAAAAAAAAAPgBAAAAAOD/////7wEAHAD+AQEAAAAAAAAAAAAAAMAAAAAAAOD/////PwAAHAD8AQQAAAAAAAAAAAAAAICAAgAAAMD/////HwMAGADgAAoAAAAAAAAAAAAAAADBfgAAAID//////wMAGABAAAAAAAAAAAAAAAAAAADy/wAAAID//////wEAIAAGAAwAAAAAAAAAAAAAAADw/wEAAAD//////wEAIAAIAAgAAAAAAAAAAAAAAADw/x8AAAD8+P///wAAAAAZYAAAAAAAAAAAAAAAAADg/z8AAAAAwP///wAAAAAbMAAAAAAAAAAAAAAAAADw/z8AAAAAwP//fwAAAAAWfAAAAAAAAAAAAAAAAAD4/38AAAAAwP//HwAAAAAcficAAAAAAAAAAAAAAAD8//8BAAAAwP//DwAAAAAYPiABAAAAAAAAAAAAAAD8//8DAAAAwP//BwAAAAA4vgEaAAAAAAAAAAAAAAD8//8/AAAAgP//BwAAAABwEBL+AAAAAAAAAAAAAAD8////AAAAAP//AwAAAABgAADwAQAAAAAAAAAAAAD8////AQAAAP//AwAAAADABADyAwEAAAAAAAAAAAD4////AQAAAP7/AwAAAAAAHADwBgQAAAAAAAAAAADw////AAAAAP7/BwAAAAAAAAQADAAAAAAAAAAAAADw//9/AAAAAP7/BwAAAAAAAAAAAAAAAAAAAAAAAADg//9/AAAAAP7/BwAAAAAAAICHAAAAAAAAAAAAAADg//8/AAAAAP//BwEAAAAAANDHAAAAAAAAAAAAAADA//8/AAAAAP//hwMAAAAAAPjHAQAAAAAAAAAAAAAA//8/AAAAAP//4QEAAAAAAPzfAQAAAAAAAAAAAAAA/v8/AAAAAP//4AEAAAAAAP7/AwAAAAAAAAAAAAAA/v8fAAAAAP5/wAAAAAAAgP//ByAAAAAAAAAAAAAA/v8fAAAAAP7/4AAAAAAA4P//D0AAAAAAAAAAAAAA/v8HAAAAAPz/4AAAAAAA8P//HwAAAAAAAAAAAAAA/v8AAAAAAPx/YAAAAAAA8P//PwAAAAAAAAAAAAAA/v8AAAAAAPw/AAAAAAAA8P//PwAAAAAAAAAAAAAA/v8AAAAAAPw/AAAAAAAA8P//PwAAAAAAAAAAAAAA/38AAAAAAPgfAAAAAAAA4P//PwAAAAAAAAAAAAAA/z8AAAAAAPAPAAAAAAAA4P//PwAAAAAAAAAAAAAA/x8AAAAAAPAHAAAAAAAA4B/+PwAAAAAAAAAAAAAA/w8AAAAAAPABAAAAAAAA4Af0HwAAAAAAAAAAAAAA/wMAAAAAAAAAAAAAAAAAAADwDwAIAAAAAAAAAACA/wMAAAAAAAAAAAAAAAAAAADgDwAQAAAAAAAAAACA/wEAAAAAAAAAAAAAAAAAAADAAgBwAAAAAAAAAACAfwAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAACAHwAAAAAAAAAAAAAAAAAAAAAABgAQAAAAAAAAAACAHwAAAAAAAAAAAAAAAAAAAAAABgAMAAAAAAAAAADADwAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAADABwAAAAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAAADADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAgwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAADwAAAR4Pv4HAAAAAAAAAAAAAAAACAAAAAAAAAAA4P8/4P//////BwAAAAAAAAAAAAAAPwAAAAAAAADg//8//P///////wMAAAAAAAAAAACAewAAAADI/v////8///////////8BAAAAAAAAABAAeAAAAID///////////////////8DAAAAAAAe4P//fwAAAMD//////////////////38AAADA////////BwAAAPz//////////////////x8AAEDz//////8/AAAA8P///////////////////x8AABj///////8PAIAH/////////////////////38AAADA//////8/gPAD4P///////////////////wcAAAD+////////P4Dx/////////////////////w8AAAD8//////////////////////////////////8A/wMA/v//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////');
 const isLand=(la,lo)=>{const x=((Math.floor((lo+180)/1.5)%240)+240)%240,y=clamp(Math.floor((90-la)/1.5),0,119),i=y*240+x;return(LAND.charCodeAt(i>>3)>>(i&7))&1};
 
-/* 0 + 1: a city of trips. Streets, moving rides, hexbin demand columns, CGK airport, a ring road */
-function city(){
- const st=mk(),R=rng(11),ord=perm(R);let n=0;
- const segs=[];for(let k=0;k<10;k++)segs.push([-2.2,-1.5+k/9*3,4.4,0]);for(let k=0;k<14;k++)segs.push([-2.2+k/13*4.4,-1.5,0,3]);
- segs.push([-2.2,1.5,4.4,-3],[-2.2,-.45,3.3,1.95],[-.2,-1.5,2.4,3]);
- const dem0=(x,z)=>{const g=(cx,cz,w)=>Math.exp(-((x-cx)**2+(z-cz)**2)/w);return .95*g(.25,.15,.45)+.45*g(1.35,.85,.22)+.32*g(-.6,.9,.25)+.25*g(1.5,-.9,.2)+1.2*g(-1.62,-1.08,.05)};
- const HX=[0,1,2,3,4,5].map(k=>[Math.cos(k*Math.PI/3)*.06,Math.sin(k*Math.PI/3)*.06]),colPts=[];
- for(let r=0;r<11;r++)for(let q=0;q<16;q++){const x=-2.03+q*.27+(r%2)*.135,z=-1.37+r*.274,d=dem0(x,z);if(x>2.15||d<.07)continue;
-  const lv=Math.min(18,Math.ceil(d/.07)+1);for(let l=0;l<lv;l++)for(const h of HX)colPts.push([x,z,l,h[0],h[1]])}
- const nC=Math.min(colPts.length,Math.round(N*.42)),nA=Math.round(N*.05),nR=Math.round(N*.06),rest=N-nC-nA-nR,nS=Math.round(rest*.56),nT=rest-nS;
- for(let k=0;k<nS;k++){const s=segs[Math.floor(R()*segs.length)];put(st,ord[n++],s[0],s[1],s[2],s[3],R(),0,0)}
- for(let k=0;k<nT;k++){const s=segs[Math.floor(R()*segs.length)];put(st,ord[n++],s[0],s[1],s[2],s[3],(.02+.04*R())*(R()<.5?1:-1),R(),1)}
- for(let k=0;k<nC;k++){const c=colPts[Math.floor(k*colPts.length/nC)];put(st,ord[n++],c[0],c[1],c[2],c[3],c[4],0,2)}
- const air=[[-2.12,-1.4,.8,.2],[-2.08,-1.2,.8,.2],[-1.66,-.98,.34,0],[-1.66,-.98,0,.13],[-1.32,-.98,0,.13],[-1.66,-.85,.34,0]];
- for(let k=0;k<nA;k++){const s=air[k%air.length];let u=R();if(k%air.length<2)u=(Math.floor(u*8)*2+R())/16;put(st,ord[n++],s[0]+s[2]*u,s[1]+s[3]*u,0,0,0,0,3)}
- for(let k=0;k<nR;k++){const mov=k%3===0;put(st,ord[n++],.25,.15,.95,0,mov?(.015+.02*R())*(R()<.5?1:-1):0,R(),4)}
- return st}
-
-/* 2: two ribbons over time. Control stays put, treated drops after t0 */
-function ribbon(){
- const st=mk(),R=rng(13),ord=perm(R);let n=0;const nM=Math.round(N*.04);
- for(let k=0;k<N-nM;k++)put(st,ord[n++],R(),R()<.5?0:1,(R()-.5)*.8,gauss(R)*.022,0,0,0);
- for(let k=0;k<nM;k++)put(st,ord[n++],k/nM,0,0,0,1,0,0);
- return st}
-
-/* 3: a response surface. Price and incentive in, completed orders up, one best setting */
-function surface(){
- const st=mk(),R=rng(17),ord=perm(R);let n=0;
- const nAx=Math.round(N*.05),nPk=Math.round(N*.025),nG=N-nAx-nPk,side=Math.floor(Math.sqrt(nG)),a3=Math.ceil(nAx/3),p2=Math.ceil(nPk/2);
- for(let k=0;k<nG;k++){const a=k%side,b=Math.floor(k/side)%side,j=k>=side*side?(R()-.5)*.04:0;put(st,ord[n++],-1.8+3.6*a/(side-1)+j,-1.8+3.6*b/(side-1)+j,0,0,0,0,0)}
- for(let k=0;k<nAx;k++)put(st,ord[n++],(k%a3)/a3,Math.floor(k/a3),1,0,0,0,0);
- for(let k=0;k<nPk;k++)put(st,ord[n++],(k%p2)/p2,k<p2?0:1,2,0,0,0,0);
+/* 0-3 + 6: one set of dots that is always a ball.
+   Everyone sits in one big ball; a random sample flows out into a treated ball and a control ball;
+   the two balls compare; then all the dots spread over a grid of settings, ball size = completed orders.
+   Each point: A = spot in a unit ball + role (0 everyone, 1 treated, 2 control, 3 flows between them),
+               B = phase, which side a flowing dot goes to, grid cell */
+const H16=(i,j)=>clamp((.95*Math.exp(-((i-2)**2+(j-2)**2)/2.4)+.3*Math.exp(-(i*i+(j-.5)**2)/1.2))/.952);
+const GX=i=>-1.5+i,GY=j=>-1.05+j*.7;
+function balls(){
+ const st=mk(),R=rng(11),ord=perm(R),w=[];let tw=0;
+ for(let c=0;c<16;c++){const r=.09+.24*H16(c%4,Math.floor(c/4));w.push(r*r);tw+=r*r}
+ const cell=()=>{let u=R()*tw;for(let c=0;c<16;c++){u-=w[c];if(u<=0)return c}return 15};
+ for(let n=0;n<N;n++){const y=1-2*(n+.5)/N,rr=Math.sqrt(1-y*y),a=n*2.39996323,sh=1-.14*R()**2,q=R();
+  put(st,ord[n],Math.cos(a)*rr*sh,y*sh,Math.sin(a)*rr*sh,q<.62?0:q<.77?1:q<.92?2:3,R(),R(),cell())}
  return st}
 
 /* 4: the globe, Jakarta to Berkeley */
@@ -167,24 +148,21 @@ function glyphs(){
  return st}
 
 /* where each label sits, per slide */
-const hgt=(x,z)=>1.15*Math.exp(-((x-.55)**2+(z+.25)**2)/.55)+.42*Math.exp(-((x+.95)**2+(z-.75)**2)/.45)+.06*Math.sin(x*3.1)*Math.cos(z*2.7);
 const sph=(la,lo,t,r)=>{const a=la*Math.PI/180,o=(lo-175)*Math.PI/180+.3*Math.sin(t*.1);return[Math.cos(a)*Math.sin(o)*r,Math.sin(a)*r,Math.cos(a)*Math.cos(o)*r]};
-const pk=hgt(.55,-.25)-.55;
 const glyphLabels=GLYPH.map((g,i)=>({t:g[0],p:[CELLS[i][0],CELLS[i][1]-.36,0]}));
 const iv=CELLS[5];['Z','X','Y'].forEach((t,i)=>glyphLabels.push({t,p:[iv[0]+[-.38,0,.38][i]*SX,iv[1]+.02,0],c:'k'}));
 const ST=[
- {g:'city',ty:0,cam:{ax:.62,ay:.38,sw:.1,off:[.3,-.08],offP:[0,-.1],k:.95,kP:1.15},
-  L:[{t:'CGK airport',p:[-1.62,.62,-1.08],c:'k pin'},{t:'downtown',p:[.25,.5,.15]}]},
- {g:'city',ty:1,cam:{ax:.68,ay:.3,sw:.06,off:[.22,-.02],offP:[0,-.06],k:1,kP:1.15},
-  L:[{t:'treated zones',p:[-1.2,-.4,.5],c:'a pin'},{t:'control zones',p:[1,-.4,-.6],c:'pin'}]},
- {g:'ribbon',ty:2,cam:{ax:.2,ay:-.42,sw:.06,off:[.2,.06],offP:[0,.08],k:1.05,kP:1.12},
-  L:[{t:'t₀ · drivers go out ahead of the forecast',p:[-.4,1,0],c:'k'},{t:'what would have happened',p:[1.3,.66,0]},{t:'−42%',p:[1.12,-.24,0],c:'big'},{t:'airport pickup wait, CGK',p:[1.12,-.44,0],c:'a'},{t:'with the forecast',p:[1.3,-1.12,0],c:'a'}]},
- {g:'surface',ty:3,cam:{ax:.5,ay:.3,sw:.1,off:[.24,0],offP:[0,.08],k:.86,kP:1.02},
-  L:[{t:'price →',p:[2.02,-.6,-1.85],al:'l'},{t:'incentive →',p:[-1.85,-.6,2.02],al:'r'},{t:'completed orders ↑',p:[-1.85,1.18,-1.85]},{t:'best setting',p:[.55,pk+.92,-.25],c:'a pin'}]},
+ {g:'balls',ty:0,cam:{ax:.12,ay:0,sw:.06,off:[.32,-.04],offP:[0,-.02],k:1.05,kP:1.35},L:[]},
+ {g:'balls',ty:1,cam:{ax:.1,ay:-.12,sw:.05,off:[.26,0],offP:[0,.08],k:1.02,kP:1.15},
+  L:[{t:'treated zones',p:[1.64,.62,0],c:'a pin',al:'l'},{t:'control zones',p:[1.64,-.62,0],c:'pin',al:'l'},{t:'picked at random',p:[.05,1.12,0]}]},
+ {g:'balls',ty:2,cam:{ax:.08,ay:.08,sw:.04,off:[.26,.02],offP:[0,.12],k:1.12,kP:1.35},
+  L:[{t:'what would have happened',p:[-.5,.86,0]},{t:'with the forecast',p:[.75,.72,0],c:'a'},{t:'−42%',p:[.75,-.8,0],c:'big'},{t:'airport pickup wait, CGK',p:[.75,-1.06,0],c:'a'},{t:'circle area = pickup wait',p:[-.5,-.9,0],c:'dimc'}]},
+ {g:'balls',ty:3,cam:{ax:.1,ay:-.06,sw:.04,off:[.27,0],offP:[0,.1],k:1.02,kP:1.12},
+  L:[{t:'best setting',p:[GX(2),GY(2)+.44,0],c:'a pin'},{t:'price →',p:[1.85,-1.48,0],al:'r'},{t:'incentive ↑',p:[-1.85,1.4,0],al:'l'},{t:'circle size = completed orders',p:[-1.85,-1.48,0],c:'dimc',al:'l'}]},
  {g:'globe',ty:4,cam:{ax:.3,ay:0,sw:0,off:[.34,0],offP:[0,.28],k:1.05,kP:1.55},
   L:[{t:'Jakarta · 2020–26',p:t=>sph(-6.2,106.8,t,1.21),c:'k',al:'r'},{t:'Berkeley · now',p:t=>sph(37.87,-122.27,t,1.21),c:'a',al:'l'}]},
  {g:'glyph',ty:5,cam:{ax:.03,ay:0,sw:.03,off:[.34,0],offP:[0,.33],k:.92,kP:1.33},L:glyphLabels},
- {g:'city',ty:0,cam:{ax:.8,ay:.12,sw:.08,off:[.32,-.14],offP:[0,.14],k:1.05,kP:1.2},L:[]}];
+ {g:'balls',ty:0,cam:{ax:.2,ay:.1,sw:.06,off:[.36,0],offP:[0,.5],k:.9,kP:.8},L:[]}];
 
 const VS=`precision highp float;
 attribute vec4 a0;attribute vec4 b0;attribute vec4 a1;attribute vec4 b1;
@@ -196,48 +174,35 @@ const vec3 BL=vec3(.33,.45,1.);
 const vec3 WH=vec3(.9,.91,.95);
 float eo(float x){x=clamp(x,0.,1.);return 1.-(1.-x)*(1.-x)*(1.-x);}
 float s5(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
-float g2(float x,float y,float cx,float cy,float s){float dx=x-cx;float dy=y-cy;return exp(-(dx*dx+dy*dy)/s);}
-float dem(vec2 c){
- float d=.95*g2(c.x,c.y,.25,.15,.45)+.45*g2(c.x,c.y,1.35,.85,.22)+.32*g2(c.x,c.y,-.6,.9,.25)+.25*g2(c.x,c.y,1.5,-.9,.2);
- float ap=1.2*g2(c.x,c.y,-1.62,-1.08,.05)*(.8+.2*sin(uTime*.8));
- return d*(.82+.18*sin(uTime*1.2+c.x*2.+c.y))+ap;
-}
-float zone(vec2 p){return mod(floor((p.x+2.2)/.88)+floor((p.y+1.6)/.8),2.);}
-float hgt(vec2 g){return 1.15*g2(g.x,g.y,.55,-.25,.55)+.42*g2(g.x,g.y,-.95,.75,.45)+.06*sin(g.x*3.1)*cos(g.y*2.7);}
+const vec3 GC=vec3(.62,.63,.68);
+const vec3 PC=vec3(.78,.8,.86);
+vec3 rY(vec3 d,float a){float c=cos(a);float s=sin(a);return vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);}
+float h16(float i,float j){return clamp((.95*exp(-((i-2.)*(i-2.)+(j-2.)*(j-2.))/2.4)+.3*exp(-(i*i+(j-.5)*(j-.5))/1.2))/.952,0.,1.);}
 vec3 sph(float la,float lo){float a=radians(la);float o=radians(lo-175.)+.3*sin(uTime*.1);return vec3(cos(a)*sin(o),sin(a),cos(a)*cos(o))*1.2;}
 vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
  c=vec4(WH,.5);s=1.;
- if(ty<1.5){
-  float k=B.z;float Y=-.55;vec3 p=vec3(0.);
-  if(k<.5){p=vec3(A.x+A.z*B.x,Y,A.y+A.w*B.x);c=vec4(GR,.2);s=.8;}
-  else if(k<1.5){float u=fract(B.y+uTime*B.x);p=vec3(A.x+A.z*u,Y+.01,A.y+A.w*u);c=vec4(WH,.85);s=1.15;}
-  else if(k<2.5){float H=dem(A.xy);float lv=A.z*.07;p=vec3(A.x+A.w,Y+lv,A.y+B.x);float f=lv/max(H,.01);
-   c=vec4(mix(vec3(.26,.36,.95),vec3(.82,.87,1.),clamp(f,0.,1.)),.9*clamp((H-lv)/.07,0.,1.));s=1.2;}
-  else if(k<3.5){p=vec3(A.x,Y,A.y);c=vec4(WH,.5);s=.9;}
-  else{float a=(B.y+uTime*B.x)*6.2832;bool mv=abs(B.x)>.0001;p=vec3(A.x+A.z*cos(a),Y,A.y+A.z*.75*sin(a));c=mv?vec4(WH,.8):vec4(GR,.22);s=mv?1.1:.8;}
-  if(ty>.5){float l=clamp(dot(c.rgb,vec3(.33)),0.,1.);vec3 zc=zone(p.xz)>.5?BL:vec3(.62,.63,.68);c.rgb=zc*(.45+.85*l);}
-  return p;
- }
- if(ty<2.5){
-  if(B.x<.5){float u=fract(A.x+uTime*.012);float yb=.35+.06*sin(u*11.+.4)+.035*sin(u*23.+1.7);
-   c=A.y>.5?vec4(BL,.72):vec4(vec3(.78,.79,.84),.5);s=.95;
-   return vec3(-2.+4.*u,yb-A.y*1.25*eo((u-.4)/.28)+A.w,A.z);}
-  c=vec4(WH,.32*step(.5,fract(A.x*28.)));s=.9;
-  return vec3(-.4,mix(-1.1,.85,A.x),0.);
- }
  if(ty<3.5){
-  float k=A.z;
-  if(k<.5){float h=hgt(A.xy);float f=clamp(h/1.2,0.,1.);
-   c=vec4(mix(GR*.85,BL,smoothstep(.25,.9,f)),.58);c.rgb=mix(c.rgb,vec3(.85,.9,1.),smoothstep(.9,1.,f));s=1.05;
-   return vec3(A.x,h-.55+.015*sin(uTime*1.4+A.x*4.+A.y*3.),A.y);}
-  if(k<1.5){c=vec4(WH,.42);s=.8;
-   if(A.y<.5)return vec3(mix(-1.85,1.9,A.x),-.6,-1.85);
-   if(A.y<1.5)return vec3(-1.85,-.6,mix(-1.85,1.9,A.x));
-   return vec3(-1.85,mix(-.6,1.05,A.x),-1.85);}
-  float h=hgt(vec2(.55,-.25))-.55;s=1.1;
-  if(A.y<.5){c=vec4(WH,.8*step(.45,fract(A.x*18.)));return vec3(.55,h+A.x*.75,-.25);}
-  float a=A.x*6.2832;float r=.13+.04*sin(uTime*3.);c=vec4(vec3(.8,.86,1.),.9);
-  return vec3(.55+r*cos(a),h+.02,-.25+r*sin(a));
+  float ro=A.w;vec3 d=rY(A.xyz,uTime*.06);float dep=.3+.7*smoothstep(-1.,1.,d.z);
+  float side=step(.5,B.y);
+  bool tr=(ro>.5&&ro<1.5)||(ro>2.5&&side<.5);
+  vec3 T1=vec3(1.15,.62,0.);vec3 C1=vec3(1.15,-.62,0.);vec3 E1=vec3(-1.,0.,-.3);
+  if(ty<.5){c=vec4(PC,(.42+.2*step(.97,fract(B.x*7.+uTime*.05)))*dep);return d*1.3;}
+  if(ty<1.5){
+   if(ro<.5){c=vec4(PC,.3*dep);s=.9;return E1+d;}
+   if(ro>2.5){float u=fract(B.x+uTime*.11);float w=s5(u);float b=sin(u*3.14159);
+    vec3 p=mix(E1+d,(side<.5?T1:C1)+d*.42,w);p.z+=b*.35;p.y+=b*.14*(side<.5?1.:-1.);
+    c=vec4(mix(PC,side<.5?BL:GC,w),.8*b);return p;}
+   if(tr){c=vec4(BL,.85*dep);return T1+d*.42;}
+   c=vec4(GC,.7*dep);return C1+d*.42;
+  }
+  if(ty<2.5){
+   if(ro<.5){c=vec4(PC,.08*dep);s=.85;return vec3(-1.9,.25,-1.6)+d*.8;}
+   if(tr){c=vec4(BL,.85*dep);return vec3(.75,0.,0.)+d*.503;}
+   c=vec4(GC,.62*dep);return vec3(-.5,0.,0.)+d*.66;
+  }
+  float i=mod(B.z,4.);float j=floor(B.z/4.+.01);float h=h16(i,j);
+  c=vec4(mix(GC*.9,BL,smoothstep(.2,.85,h)),(.4+.45*h)*dep);if(h>.99)c.rgb=mix(BL,WH,.45);
+  return vec3(-1.5+i,-1.05+j*.7,0.)+d*(.09+.24*h);
  }
  if(ty<4.5){
   float k=A.z;
@@ -290,7 +255,7 @@ try{
  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
  const GEO={};
  const up=st=>{const mkb=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b};return{A:mkb(st.A),B:mkb(st.B)}};
- GEO.city=up(city());GEO.ribbon=up(ribbon());GEO.surface=up(surface());GEO.globe=up(globe());GEO.glyph=up(glyphs());
+ GEO.balls=up(balls());GEO.globe=up(globe());GEO.glyph=up(glyphs());
  const AL={a0:gl.getAttribLocation(pr,'a0'),b0:gl.getAttribLocation(pr,'b0'),a1:gl.getAttribLocation(pr,'a1'),b1:gl.getAttribLocation(pr,'b1')};
  for(const k in AL)gl.enableVertexAttribArray(AL[k]);
  const U={};['uTy0','uTy1','uMix','uTime','uIntro','uRot','uK','uAsp','uOff','uPx','uSz','uMs'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));

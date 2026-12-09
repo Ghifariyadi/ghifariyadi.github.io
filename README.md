@@ -2,10 +2,10 @@
 
 Personal site of Muhammad Ghifariyadi. Seven slides over one live 3D scene that changes shape as you scroll:
 
-1. A city of trips with demand columns and CGK airport
-2. The same city split into treated and control zones
-3. Two ribbons over time: the −42% airport pickup wait
-4. A response surface: price and incentive in, completed orders up
+1. Everyone: one big ball of dots
+2. A random sample flows out of it into a treated ball and a control ball
+3. The two balls compared: circle area = airport pickup wait, −42% at CGK
+4. A grid of price × incentive settings, circle size = completed orders, one best setting
 5. A globe, Jakarta to Berkeley, with the experience list
 6. A drawer of small method glyphs, with the skills list
 7. Contact
