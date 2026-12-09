@@ -39,7 +39,7 @@ window.addEventListener('load',function(){
 });
 </script>
 <script src="assets/allocation-solver.js?v=editorial-final-20" defer></script>
-<script src="assets/app.js?v=separate-intro-47" defer></script>
+<script src="assets/app.js?v=chapter-transition-49" defer></script>
 <!-- Portfolio editorial refresh -->
 
 <style id="reading-refinement">
@@ -586,6 +586,26 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 #s-understand .step .mono{letter-spacing:.035em;color:#A4B7C8}
 @media(max-width:720px){#s0 .hint{left:var(--pad);right:var(--pad);text-align:center;bottom:calc(18px + env(safe-area-inset-bottom))}#s0 .workflow-entry{justify-content:center;font-size:13px}}
 @media print{#s0 .hint{display:none}}
+
+/* Cinematic chapter break, authored for this deck; the scroll spring fades the WebGL
+   scene down to black, then the type arrives with a two-line masked reveal. */
+#s-approach .chapter-in{justify-content:center;align-items:center;text-align:center}
+.chapter-title-wrap{width:100%;max-width:1000px}
+.chapter-title{font:500 clamp(44px,8.6vw,120px)/1.02 var(--f);letter-spacing:-.065em;margin:0;color:#F2F2EF}
+.chapter-title em{font-style:normal;color:#B2D7F5}
+.chapter-line{display:block;overflow:hidden;padding:0 .08em .11em}
+.chapter-line>span{display:block}
+.js #s-approach .chapter-line>span{opacity:0;transform:translateY(112%);transition:transform .46s cubic-bezier(.6,0,.8,.25),opacity .25s}
+.js #s-approach.past .chapter-line>span{transform:translateY(-112%)}
+.js #s-approach.on .chapter-line>span{opacity:1;transform:translateY(0);transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .65s ease;transition-delay:.23s}
+.js #s-approach.on .chapter-line:nth-child(2)>span{transition-delay:.40s}
+.chapter-next{position:absolute;bottom:calc(clamp(24px,5svh,56px) + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #303034;text-decoration:none;color:#C2C2C4;transition:background .2s,color .2s}
+.chapter-next:hover{background:#252527;color:white}
+.js #s-approach .chapter-next{opacity:0;transition:opacity .25s ease,background .2s,color .2s}
+.js #s-approach.on .chapter-next{opacity:1;transition-delay:.8s,0s,0s}
+@media(max-width:720px){.chapter-title{font-size:clamp(38px,10.5vw,62px);letter-spacing:-.055em}}
+@media(prefers-reduced-motion:reduce){.js #s-approach .chapter-line>span,.js #s-approach.on .chapter-line>span,.js #s-approach.past .chapter-line>span{opacity:1;transform:none;transition:none}.js #s-approach .chapter-next{opacity:1;transition:none}}
+@media print{.js #s-approach .chapter-line>span{opacity:1;transform:none}.chapter-next{display:none}}
 </style>
 </head>
 <body>
@@ -617,12 +637,21 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
     <p class="who">Five years in strategy &amp; analytics across tech and marketplaces, now deepening my understanding of causal inference at UC Berkeley as a master’s student in Computational Social Science (applied stats.)</p>
    </div>
    
-   <p class="hint mono fx"><a class="workflow-entry" href="#s-understand">How I approach problems <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v12m-5-5 5 5 5-5"/></svg></a></p>
+   <p class="hint mono fx"><a class="workflow-entry" href="#s-approach">How I approach problems <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v12m-5-5 5 5 5-5"/></svg></a></p>
+  </div>
+ </section>
+
+ <section class="slide chapter-slide" id="s-approach" aria-labelledby="approach-title">
+  <div class="in chapter-in">
+   <div class="chapter-title-wrap">
+    <h2 id="approach-title" class="chapter-title"><span class="chapter-line"><span>How I</span></span><span class="chapter-line"><span>approach <em>problems</em></span></span></h2>
+   </div>
+   <a class="chapter-next" href="#s-understand" aria-label="Continue to the first step"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
   </div>
  </section>
 
  <section class="slide" id="s-understand" aria-label="Understand user behavior">
-  <div class="in"><span></span><div class="step fx"><span class="mono">01 / How I approach problems</span><b>Understand user behavior</b><span>I start with the business problem: what changed, which users were affected, and what might be driving the change</span></div></div>
+  <div class="in"><span></span><div class="step fx"><span class="mono">01</span><b>Understand user behavior</b><span>I start with the business problem: what changed, which users were affected, and what might be driving the change</span></div></div>
  </section>
 
  <section class="slide" id="s1" aria-label="Find the right lever">
