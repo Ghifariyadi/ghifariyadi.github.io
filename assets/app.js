@@ -212,12 +212,13 @@ const ST=[
    {t:'response',p:[-1.62,1.13,0],al:'l',window:[6.65,9.65]},
    {t:'price change →',p:[0,-1.32,0],window:[6.65,9.65]},
    {t:'inflection point',p:[.27,.04,0],c:'a pin',al:'l',window:[7.85,9.65]}]},
- {g:'balls',ty:2,cam:{ax:.08,ay:0,sw:.025,off:[.27,.06],offP:[0,.16],k:1.1,kP:1.3},
-  L:[{t:'control',p:[-.95,-1.02,0],c:'pin'},{t:'treatment',p:[.95,-1.02,0],c:'a pin'},
-  {t:'random assignment',p:[0,1.35,0],window:[0,3.6]},
-  {t:'compare outcomes',p:[0,1.35,0],window:[3.6,12]},
-  {t:'illustrative lift',p:[.95,.98,0],c:'a',window:[5,12]},
-  {t:'illustration · not observed data',p:[0,-1.5,0],c:'dimc'}]},
+ {g:'balls',ty:2,cam:{ax:.04,ay:0,sw:.012,off:[.27,.06],offP:[0,.23],k:1.1,kP:1.12,capP:.62},
+  L:[{t:'control',p:[-.95,-.89,0],c:'pin',window:[1.5,12]},{t:'treatment',p:[.95,-.89,0],c:'a pin',window:[1.5,12]},
+  {t:'random assignment',p:[0,1.48,0],window:[0,2.25]},
+  {t:'orders per user / week',p:[0,1.48,0],c:'k',window:[2.25,12]},
+  {t:'3.5',p:[-.95,.96,0],c:'exp-number',metric:'control',window:[2.25,12]},
+  {t:'3.5',p:[.95,.96,0],c:'exp-number a',metric:'treatment',window:[2.25,12]},
+  {t:'+1.2 orders / week',p:[0,-1.24,0],c:'a',window:[3.9,12]}]},
  {g:'search',ty:3,cam:{ax:.14,ay:0,sw:.07,off:[.32,.01],offP:[0,.22],k:1.08,kP:1.18,capP:.68},L:[]},
  {g:'globe',ty:4,cam:{ax:.3,ay:0,sw:0,off:[.34,0],offP:[0,.28],k:1.05,kP:1.55},
   L:[{t:'Jakarta · 2020–26',p:t=>sph(-6.2,106.8,t,1.21),c:'k',al:'r'},{t:'Berkeley · now',p:t=>sph(37.87,-122.27,t,1.21),c:'a',al:'l'}]},
@@ -321,9 +322,9 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
   }
   if(ty<2.5){
    // Assign a synthetic population at random; then illustrate a change in the treated outcome.
-   float split=s5((uExp-.1)/2.6),effect=s5((uExp-3.8)/2.5);
+   float split=s5((uExp-.1)/1.65),effect=s5((uExp-2.65)/1.1);
    bool treated=B.w<.5;vec3 center=vec3(treated?.95:-.95,0.,0.);
-   float radius=.64+(treated?.19*effect:0.);
+   float radius=.64*sqrt(treated?(3.5+1.2*effect)/3.5:1.);
    vec3 p=mix(d*1.05,center+d*radius,split);p.z+=sin(split*3.14159265)*.31*sin(B.x*6.28318);p.y+=sin(split*3.14159265)*(treated?.16:-.16);
    c=shade(mix(spectral(d,uTime),treated?vec3(.25,.65,1.):GC,split),.95,d);
    return p;
@@ -448,7 +449,7 @@ try{
  const size=()=>{W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight;dpr=Math.min(small?1.75:2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);asp=W/H};
  size();if(typeof ResizeObserver!=='undefined')new ResizeObserver(size).observe(cv);else addEventListener('resize',size,{passive:true});
 
- ST.forEach((s,si)=>s.L.forEach(l=>{const e=document.createElement('span');e.className='lbl '+(l.c||'')+(l.al?' '+l.al:'');e.textContent=l.t;lab.appendChild(e);LBL.push({e,si,j:LBL.filter(q=>q.si===si).length,p:l.p,window:l.window,al:l.al||'c',on:false,w:0})}));
+ ST.forEach((s,si)=>s.L.forEach(l=>{const e=document.createElement('span');e.className='lbl '+(l.c||'')+(l.al?' '+l.al:'');e.textContent=l.t;lab.appendChild(e);LBL.push({e,si,j:LBL.filter(q=>q.si===si).length,p:l.p,window:l.window,metric:l.metric,al:l.al||'c',on:false,w:0})}));
 
  const rot=(ax,ay)=>{const cx=Math.cos(ax),sx=Math.sin(ax),cy=Math.cos(ay),sy=Math.sin(ay);return new Float32Array([cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy])};
  const camOf=(c,t,port)=>({ax:c.ax,ay:c.ay+c.sw*Math.sin(t*.11),ox:(port?c.offP:c.off)[0],oy:(port?c.offP:c.off)[1],k:port?asp*Math.min(c.kP,c.capP?c.capP/asp:Infinity):c.k});
@@ -457,8 +458,9 @@ try{
  let stageIndex=-1,segTime=0,expTime=0;
  const paintLabels=()=>{for(const L of LBL){const w=clamp(1-Math.abs(sC-L.si));let o=clamp((w-.77-Math.min(L.j,10)*.006)/.1)*clamp(intro*1.4-.4);if(L.window){const t=L.si===1?segTime:expTime;const a=L.window[0],b=L.window[1];o*=Math.min(clamp((t-a+.12)/.38),clamp((b-t)/.38));}
   if(o<=0){if(L.on){L.e.style.opacity='0';L.on=false}continue}
+  if(L.metric){const v=(L.metric==='control'?3.5:3.5+1.2*s5((expTime-2.65)/1.1)).toFixed(1);if(L.e.textContent!==v){L.e.textContent=v;L.w=0;}}
   if(!L.on||!L.w)L.w=L.e.offsetWidth;const q=proj(typeof L.p==='function'?L.p(T):L.p),lw=L.w,m=8;
-  if(asp<1&&L.si===1){const maxY=H*.57;q[1]=Math.min(q[1],maxY);}
+  if(asp<1&&(L.si===1||L.si===2)){const maxY=H*.57;q[1]=Math.min(q[1],maxY);}
   const x=L.al==='l'?clamp(q[0],m,W-lw-m):L.al==='r'?clamp(q[0]-lw,m,W-lw-m):clamp(q[0]-lw/2,m,W-lw-m);
   L.e.style.opacity=o.toFixed(3);L.e.style.transform=`translate3d(${x.toFixed(1)}px,${(q[1]+(RM?0:(1-o)*8)).toFixed(1)}px,0) translateY(-50%)`;L.on=true}};
 
