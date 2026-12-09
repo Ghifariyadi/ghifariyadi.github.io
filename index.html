@@ -767,6 +767,15 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 #s0 .hero-copy .metric-reel>span{white-space:nowrap}
 @media(min-width:721px){#s0 .hero-copy{font-size:clamp(22px,2.65vw,43px)}}
 @media(max-width:720px){#s0 .hero-copy{font-size:clamp(15px,4.65vw,21px)}#s0 .hero-copy .metric-line{font-size:inherit}}
+
+/* Explicit headline rows; the moving verb and metric reel share one grid row. */
+#s0 .hero-copy .hero-opening{display:block!important}
+#s0 .hero-copy .hero-lead,#s0 .hero-copy .hero-tail{display:block!important}
+#s0 .hero-copy .metric-line{display:grid!important;grid-template-columns:max-content max-content;grid-template-rows:1.34em;column-gap:.30em;align-items:center;justify-content:start;width:max-content;position:relative;white-space:nowrap!important}
+#s0 .hero-copy .metric-line .move-word{grid-column:1;grid-row:1;display:inline-block;white-space:nowrap}
+#s0 .hero-copy .metric-window{grid-column:2;grid-row:1;display:block!important;width:max-content;min-width:0;max-width:none;white-space:nowrap!important}
+#s0 .hero-copy .metric-toggle{position:absolute;left:100%;top:50%;transform:translateY(-50%);grid-column:auto;grid-row:auto}
+@media(max-width:720px){#s0 .hero-copy{font-size:clamp(14px,4.45vw,20px);width:100%;max-width:100%}}
 </style>
 </head>
 <body>
@@ -786,8 +795,8 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
     <p class="hero-greeting">Hi, I’m Ghif <span class="hero-wave" aria-hidden="true">👋</span></p>
     <h1 class="l1 hero-copy">
      <span class="sr-only">I figure out which levers move business metrics, then test whether they actually did</span>
-     <span class="hero-opening"><span class="hero-line hero-lead" aria-hidden="true">I figure out which levers</span>
-     <span class="metric-line">
+     <span class="hero-opening" style="display:block!important;white-space:normal!important"><span class="hero-line hero-lead" aria-hidden="true">I figure out which levers</span>
+     <span class="metric-line" style="display:grid!important;grid-template-columns:max-content max-content;align-items:center;justify-content:start;white-space:nowrap!important">
       <span class="move-word" aria-hidden="true">move</span>
       <span class="metric-window" aria-hidden="true"><span class="metric-reel"><span>GMV,</span><span>completed orders,</span><span>conversion rate,</span><span>churn rate,</span><span>profit,</span><span>GMV,</span></span></span>
       <button class="metric-toggle" type="button" aria-label="Pause metric rotation" aria-pressed="false"><i class="pause-icon" aria-hidden="true"></i></button>
