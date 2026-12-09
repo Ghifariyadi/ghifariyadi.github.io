@@ -471,6 +471,22 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
  #s0 .step b{font-size:24px}
  #s0 .step>span:not(.mono){font-size:13px;line-height:1.35}
 }
+
+/* Keep the verb with its clause, while the metric remains the sole animated focus. */
+#s0 .hero-lead .move-word{display:inline;animation:none;transform:none}
+#s0 .hero-copy .metric-line{display:inline-flex;vertical-align:bottom}
+#s0 .hero-copy .hero-tail{display:inline}
+#s0 .who .school{display:block;white-space:normal;font-weight:400;color:var(--mute);max-width:48ch}
+@media(max-width:720px){
+ #s0 .hero-copy{font-size:clamp(15px,4.25vw,19px);line-height:1.35;letter-spacing:-.025em}
+ #s0 .hero-copy .hero-lead{display:block;white-space:nowrap}
+ #s0 .hero-copy .metric-line{display:flex;width:max-content;max-width:100%;min-height:1.34em;gap:0}
+ #s0 .hero-copy .hero-tail{display:block;margin-top:0}
+ #s0 .hero-copy .metric-window{font-size:1em}
+ #s0 .who{margin-top:10px;font-size:12px;line-height:1.4}
+ #s0 .who .experience-line{margin-bottom:3px}
+}
+@media(max-width:360px){#s0 .hero-copy{font-size:15px;letter-spacing:-.035em}}
 </style>
 </head>
 <body>
@@ -490,15 +506,14 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
     <h1 class="name">Ghifariyadi&nbsp;M.</h1>
     <p class="l1 hero-copy">
      <span class="sr-only">I figure out which levers move business metrics, then test which changes work.</span>
-     <span class="hero-line" aria-hidden="true">I figure out which levers</span>
+     <span class="hero-line hero-lead" aria-hidden="true">I figure out which levers <span class="move-word">move</span></span>
      <span class="metric-line">
-      <span class="move-word" aria-hidden="true">move</span>
       <span class="metric-window" aria-hidden="true"><span class="metric-reel"><span>GMV,</span><span>completed orders,</span><span>conversion rate,</span><span>churn rate,</span><span>profit,</span><span>GMV,</span></span></span>
       <button class="metric-toggle" type="button" aria-label="Pause metric rotation" aria-pressed="false"><i class="pause-icon" aria-hidden="true"></i></button>
      </span>
      <span class="hero-line hero-tail" aria-hidden="true">then test which changes work.</span>
     </p>
-    <p class="who"><span class="experience-line">Five years in strategy &amp; analytics across tech companies and marketplaces.</span><span class="school">Computational Social Science (applied stats.)</span><span class="focus-line">Master’s student at UC Berkeley.</span></p>
+    <p class="who"><span class="experience-line">Five years in strategy &amp; analytics across tech and marketplaces.</span><span class="school">Master’s student in Computational Social Science (applied stats.) at UC Berkeley.</span></p>
    </div>
    <div class="step fx"><span class="mono">00</span><b>Understand user behavior.</b><span>I define the business problem, study user behavior, and identify what might explain changes in performance.</span></div>
    <p class="hint mono fx">Scroll ↓</p>
