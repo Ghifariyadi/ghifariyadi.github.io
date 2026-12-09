@@ -550,6 +550,17 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
  #s0 .hero-copy{font-size:clamp(20px,5.7vw,25px);margin-top:8px}
  #s0 .who{font-size:11px;line-height:1.35;margin-top:9px}
 }
+
+/* A deliberate three-line headline; keep the verb and rotating metric together. */
+#s0 .hero-copy .metric-line{display:flex;align-items:center;gap:.28em;white-space:nowrap;width:max-content;max-width:100%}
+#s0 .hero-copy .move-word{flex:none}
+#s0 .hero-copy .metric-window{flex:0 1 auto;min-width:0}
+@media(max-width:720px){
+ #s0 .hero-copy{font-size:clamp(16px,4.8vw,21px);line-height:1.24;letter-spacing:-.035em;margin-top:11px}
+ #s0 .hero-copy .hero-lead,#s0 .hero-copy .hero-tail{display:block;white-space:nowrap}
+ #s0 .hero-copy .metric-window{font-size:1em}
+}
+@media(max-width:360px){#s0 .hero-copy{font-size:clamp(14px,4.65vw,17px)}}
 </style>
 </head>
 <body>
@@ -569,8 +580,9 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
     <p class="hero-greeting">Hi, I’m Ghif <span class="hero-wave" aria-hidden="true">👋</span></p>
     <h1 class="l1 hero-copy">
      <span class="sr-only">I figure out which levers move business metrics, then test whether they actually did</span>
-     <span class="hero-opening"><span class="hero-line hero-lead" aria-hidden="true">I figure out which levers <span class="move-word">move</span></span>
+     <span class="hero-opening"><span class="hero-line hero-lead" aria-hidden="true">I figure out which levers</span>
      <span class="metric-line">
+      <span class="move-word" aria-hidden="true">move</span>
       <span class="metric-window" aria-hidden="true"><span class="metric-reel"><span>GMV,</span><span>completed orders,</span><span>conversion rate,</span><span>churn rate,</span><span>profit,</span><span>GMV,</span></span></span>
       <button class="metric-toggle" type="button" aria-label="Pause metric rotation" aria-pressed="false"><i class="pause-icon" aria-hidden="true"></i></button>
      </span>
