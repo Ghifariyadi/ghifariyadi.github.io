@@ -234,22 +234,12 @@ button{font:inherit;color:inherit}
 @media(max-width:720px){.solver{inset:calc(var(--hh) + env(safe-area-inset-top) + 12px) var(--pad) auto;max-width:none}.sol-end{top:57svh;bottom:auto;left:var(--pad);right:var(--pad);width:auto;text-align:center}.sol-statusline{justify-content:flex-start}.sol-note{font-size:9px}}
 @media(max-width:720px) and (max-height:650px){.sol-end{top:53svh}.sol-checklist{gap:3px 8px}}
 
-/* Hero: the actual statement never changes. Examples are a quieter, cool-blue reel. */
-.hero-copy{max-width:min(34ch,42vw);line-height:1.24}
-.hero-copy>.hero-line{display:block;text-wrap:pretty}
-.hero-copy .metric-line{font-size:.78em;line-height:1.34;margin-top:.45em;gap:.42em}
-.metric-prefix{color:var(--dim);font-weight:400}
-.hero-copy .metric-reel>span{color:#B2D7F5;text-shadow:0 1px 5px rgba(27,90,139,.25);letter-spacing:-.025em}
-.hero-copy .metric-window{font-size:inherit}
-.hero-copy .metric-toggle{opacity:.42}
-.js #s0.on .hero-copy:has(.metric-line.is-paused) .move-word{animation-play-state:paused}
+/* Subtle blue distinction for rotating metrics. */
+.hero-copy .metric-reel>span{color:#B2D7F5;text-shadow:0 1px 5px rgba(27,90,139,.25)}
 /* A mobile slide is a full-height composition: status above the object, story below it. */
 #s3 .in{justify-content:flex-end}
 #s3 .sol-note{color:rgba(237,237,234,.56)}
 @media(max-width:720px){
- .hero-copy{max-width:100%;width:min(100%,350px);font-size:clamp(17px,4.8vw,19px)}
- .hero-copy .metric-line{font-size:.85em;margin-top:.35em;gap:.35em}
- .hero-copy .metric-window{font-size:inherit}
  .step .case-example{color:rgba(237,237,234,.57);line-height:1.35}
  #s3 .in{padding-bottom:calc(clamp(24px,4vh,38px) + env(safe-area-inset-bottom));justify-content:flex-end}
  #s3 .solver,#s3.on .solver{inset:0 var(--pad);width:auto;max-width:none;transform:none;display:block}
