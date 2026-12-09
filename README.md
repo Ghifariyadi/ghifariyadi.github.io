@@ -1,8 +1,20 @@
 # ghifariyadi.github.io
 
-Personal site of Muhammad Ghifariyadi, built as a ride-hailing style map of where I've studied and worked.
+Personal site of Muhammad Ghifariyadi. Seven slides over one live 3D scene that changes shape as you scroll:
+
+1. Everyone: one big lit ball of dots, turning slowly
+2. A random sample keeps flowing out of it into a treated ball and a control ball
+3. What would have happened vs with the forecast: two balls side by side (an illustration, not real data)
+4. Two sliders, price and incentive: the knobs search, the completed-orders ball grows, and they settle on the best setting
+5. A globe, Jakarta to Berkeley, with the experience list
+6. A drawer of small method glyphs, with the skills list
+7. Contact
 
 Live at **https://ghifariyadi.github.io**
 
-- Single self-contained `index.html`, no build step
+- `index.html` for the content, `assets/style.css` and `assets/app.js` for the look and the scene
+- Plain WebGL, no libraries, no build step, no tracking
+- Land outlines come from Natural Earth (public domain), packed into `app.js` as a 1.5° land mask
+- Respects `prefers-reduced-motion`; without WebGL the slides still read as text
+- `cv.html` and the PDF resume sit alongside; `ocean.html` and `safari.html` are older versions
 - Hosted on GitHub Pages from the `main` branch
