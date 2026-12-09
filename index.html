@@ -776,6 +776,15 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 #s0 .hero-copy .metric-window{grid-column:2;grid-row:1;display:block!important;width:max-content;min-width:0;max-width:none;white-space:nowrap!important}
 #s0 .hero-copy .metric-toggle{position:absolute;left:100%;top:50%;transform:translateY(-50%);grid-column:auto;grid-row:auto}
 @media(max-width:720px){#s0 .hero-copy{font-size:clamp(14px,4.45vw,20px);width:100%;max-width:100%}}
+
+/* Entire opening sentence is a single row, including the animated metric. */
+#s0 .hero-copy{width:100%;max-width:none;font-size:clamp(16px,1.85vw,29px);line-height:1.38}
+#s0 .hero-copy .hero-opening{display:flex!important;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:.27em;white-space:nowrap!important;width:max-content;max-width:none}
+#s0 .hero-copy .hero-lead{display:inline-block!important;flex:none;white-space:nowrap!important}
+#s0 .hero-copy .metric-line{display:inline-flex!important;flex:0 0 auto;flex-flow:row nowrap!important;align-items:center;gap:.27em;width:max-content;max-width:none;padding:0;white-space:nowrap!important;min-height:1.34em}
+#s0 .hero-copy .metric-window{flex:none;width:max-content;max-width:none}
+#s0 .hero-copy .hero-tail{display:block!important;white-space:nowrap}
+@media(max-width:720px){#s0 .hero-copy{font-size:clamp(9px,3.05vw,16px);letter-spacing:-.045em;width:100%;max-width:none;line-height:1.42}#s0 .hero-copy .hero-opening{gap:.24em}#s0 .hero-copy .metric-line{gap:.24em}}
 </style>
 </head>
 <body>
@@ -795,8 +804,8 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
     <p class="hero-greeting">Hi, I’m Ghif <span class="hero-wave" aria-hidden="true">👋</span></p>
     <h1 class="l1 hero-copy">
      <span class="sr-only">I figure out which levers move business metrics, then test whether they actually did</span>
-     <span class="hero-opening" style="display:block!important;white-space:normal!important"><span class="hero-line hero-lead" aria-hidden="true">I figure out which levers</span>
-     <span class="metric-line" style="display:grid!important;grid-template-columns:max-content max-content;align-items:center;justify-content:start;white-space:nowrap!important">
+     <span class="hero-opening"><span class="hero-line hero-lead" aria-hidden="true">I figure out which levers</span>
+     <span class="metric-line">
       <span class="move-word" aria-hidden="true">move</span>
       <span class="metric-window" aria-hidden="true"><span class="metric-reel"><span>GMV,</span><span>completed orders,</span><span>conversion rate,</span><span>churn rate,</span><span>profit,</span><span>GMV,</span></span></span>
       <button class="metric-toggle" type="button" aria-label="Pause metric rotation" aria-pressed="false"><i class="pause-icon" aria-hidden="true"></i></button>
