@@ -220,8 +220,8 @@ const ST=[
   {t:'3.5',p:[.95,.96,0],c:'exp-number a',metric:'treatment',window:[2.25,12]},
   {t:'+1.2 orders / user / week',p:[0,-1.24,0],c:'a',window:[3.9,12]}]},
  {g:'search',ty:3,cam:{ax:.14,ay:0,sw:.07,off:[.32,.01],offP:[0,.22],k:1.08,kP:1.18,capP:.68},L:[]},
- {g:'globe',ty:4,cam:{ax:.3,ay:0,sw:0,off:[.34,0],offP:[0,.28],k:1.05,kP:1.55},
-  L:[{t:'Jakarta · 2020–26',p:t=>sph(-6.2,106.8,t,1.21),c:'k',al:'r'},{t:'Berkeley · now',p:t=>sph(37.87,-122.27,t,1.21),c:'a',al:'l'}]},
+ {g:'globe',ty:4,cam:{ax:.3,ay:0,sw:0,off:[.34,0],offP:[0,.43],k:1.05,kP:1.23,capP:.64},
+  L:[{t:'CGK',p:t=>sph(-6.12556,106.65583,t,1.21),c:'k',al:'r'},{t:'SFO',p:t=>sph(37.61889,-122.375,t,1.21),c:'a',al:'l'}]},
  {g:'glyph',ty:5,cam:{ax:.03,ay:0,sw:.03,off:[.34,0],offP:[0,.33],k:.92,kP:1.33},L:glyphLabels},
  {g:'balls',ty:0,cam:{ax:.2,ay:.1,sw:.06,off:[.36,0],offP:[0,.5],k:.9,kP:.8},L:[]}];
 
@@ -366,7 +366,7 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
   float k=A.z;
   if(k<.5){vec3 p=sph(A.x,A.y);c=vec4(vec3(.52,.69,.86),.85*(.18+.82*smoothstep(-.3,.7,p.z/1.2)));s=1.05;return p;}
   if(k<1.5){vec3 p=sph(A.x,A.y);c=vec4(GR,.07*(.3+.7*smoothstep(-.3,.7,p.z/1.2)));s=.7;return p;}
-  vec3 J=sph(-6.2,106.8);vec3 K=sph(37.87,-122.27);
+  vec3 J=sph(-6.12556,106.65583);vec3 K=sph(37.61889,-122.375);
   if(k<2.5){vec3 v0=normalize(J);vec3 v1=normalize(K);float om=acos(clamp(dot(v0,v1),-1.,1.));float u=A.x;
    vec3 d=(sin((1.-u)*om)*v0+sin(u*om)*v1)/sin(om);float pu=fract(uTime*.16);float gw=exp(-(u-pu)*(u-pu)*120.);
    c=vec4(mix(BL,WH,gw),.35+.65*gw);s=1.+gw;return d*1.2*(1.+.3*sin(3.14159*u));}
@@ -456,6 +456,25 @@ try{
  let Rm=rot(0,0),K=1,OX=0,OY=0;
  const proj=p=>{const x=Rm[0]*p[0]+Rm[3]*p[1]+Rm[6]*p[2],y=Rm[1]*p[0]+Rm[4]*p[1]+Rm[7]*p[2],z=6-(Rm[2]*p[0]+Rm[5]*p[1]+Rm[8]*p[2]),cx=x*2.2/z*K/asp+OX,cy=y*2.2/z*K+OY;return[(cx+1)/2*W,(1-cy)/2*H]};
  let stageIndex=-1,segTime=0,expTime=0;
+ const plane=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ plane.setAttribute('viewBox','0 0 24 24');plane.setAttribute('width','20');plane.setAttribute('height','20');plane.setAttribute('aria-hidden','true');
+ plane.style.cssText='position:absolute;left:0;top:0;pointer-events:none;opacity:0;overflow:visible;filter:drop-shadow(0 0 4px rgba(130,201,255,.7));will-change:transform,opacity';
+ const planeShape=document.createElementNS('http://www.w3.org/2000/svg','path');planeShape.setAttribute('d','M12 1.5c1 0 1.7 1.1 1.7 2.3v5.3l7.8 5.2v2l-7.8-2.4v5l2.7 2v1.5L12 21l-4.4 1.4v-1.5l2.7-2v-5l-7.8 2.4v-2l7.8-5.2V3.8c0-1.2.7-2.3 1.7-2.3Z');planeShape.setAttribute('fill','#E3F4FF');plane.appendChild(planeShape);lab.appendChild(plane);
+ const flightPoint=(u,t)=>{
+  const a=sph(-6.12556,106.65583,t,1),b=sph(37.61889,-122.375,t,1);
+  const om=Math.acos(Math.max(-1,Math.min(1,a.reduce((v,x,i)=>v+x*b[i],0))));
+  const h=1.2*(1+.3*Math.sin(Math.PI*u));
+  return a.map((x,i)=>(Math.sin((1-u)*om)*x+Math.sin(u*om)*b[i])/Math.sin(om)*h);
+ };
+ const paintPlane=()=>{
+  const vis=clamp((1-Math.abs(sC-4)-.78)/.12);
+  if(vis<=0||RM){plane.style.opacity='0';return;}
+  const u=(T*.16)%1,fade=Math.min(clamp(u/.045),clamp((1-u)/.045));
+  const p=proj(flightPoint(u,T)),q=proj(flightPoint(Math.min(1,u+.004),T)),r=proj(flightPoint(Math.max(0,u-.004),T));
+  const angle=Math.atan2(q[1]-r[1],q[0]-r[0])*180/Math.PI+90;
+  plane.style.transform='translate3d('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px,0) translate(-50%,-50%) rotate('+angle.toFixed(1)+'deg)';
+  plane.style.opacity=(vis*fade).toFixed(3);
+ };
  const paintLabels=()=>{for(const L of LBL){const w=clamp(1-Math.abs(sC-L.si));let o=clamp((w-.77-Math.min(L.j,10)*.006)/.1)*clamp(intro*1.4-.4);if(L.window){const t=L.si===1?segTime:expTime;const a=L.window[0],b=L.window[1];o*=Math.min(clamp((t-a+.12)/.38),clamp((b-t)/.38));}
   if(o<=0){if(L.on){L.e.style.opacity='0';L.on=false}continue}
   if(L.metric){const v=(L.metric==='control'?3.5:3.5+1.2*s5((expTime-2.65)/1.1)).toFixed(1);if(L.e.textContent!==v){L.e.textContent=v;L.w=0;}}
@@ -478,7 +497,7 @@ try{
   gl.uniform1f(U.uTy0,ST[i].ty);gl.uniform1f(U.uTy1,ST[i+1].ty);gl.uniform1f(U.uMix,f);gl.uniform1f(U.uTime,T);gl.uniform1f(U.uIntro,intro);gl.uniform1f(U.uSeg,segTime);gl.uniform1f(U.uExp,expTime);gl.uniform1f(U.uSolve,window.allocationPhase||0);
   gl.uniformMatrix3fv(U.uRot,false,Rm);gl.uniform1f(U.uK,K);gl.uniform1f(U.uAsp,asp);gl.uniform2f(U.uOff,OX,OY);gl.uniform1f(U.uPx,dpr);gl.uniform1f(U.uSz,port?2.25:2.7);gl.uniform2f(U.uMs,ms[0],ms[1]);
   gl.drawArrays(gl.POINTS,0,N);
-  paintLabels();paintText(now);
+  paintLabels();paintPlane();paintText(now);
   html.dataset.deckLive='1';
   requestAnimationFrame(safeFrame);
  };
