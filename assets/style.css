@@ -272,3 +272,18 @@ button{font:inherit;color:inherit}
 @keyframes metric-impact{0%,65%,100%{transform:translate3d(0,0,0)}77%{transform:translate3d(.20em,0,0)}89%{transform:translate3d(.04em,0,0)}}
 @media(prefers-reduced-motion:reduce){.js .metric-window{animation:none!important}}
 @media print{.js .metric-window,.js .move-word{animation:none!important}}
+
+/* Keep the canvas and the text deck on the same mobile viewport height. */
+@media(max-width:720px){
+ #gl,.labels{height:100svh}
+ #s1 .in{padding-bottom:calc(clamp(24px,4vh,38px) + env(safe-area-inset-bottom));justify-content:space-between}
+ #s1 .step{max-width:100%;gap:5px}
+ #s1 .step b{font-size:clamp(26px,7.5vw,32px)}
+ #s1 .step>span:not(.mono){font-size:14px;line-height:1.35}
+ #s1 .case-example{font-size:10px;line-height:1.4}
+}
+@media(max-width:720px) and (max-height:650px){
+ #s1 .step{gap:3px}
+ #s1 .step>span:not(.mono){font-size:13px}
+ #s1 .case-example{font-size:9px}
+}
