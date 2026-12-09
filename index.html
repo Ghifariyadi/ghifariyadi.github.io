@@ -758,6 +758,15 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 @media(max-width:720px){.journey-title{font-size:clamp(44px,12.2vw,72px);letter-spacing:-.062em}.journey-kicker{font-size:9px;margin-bottom:21px}.journey-route{margin-top:22px;gap:10px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.js #s-journey .journey-line>span,.js #s-journey.on .journey-line>span,.js #s-journey.past .journey-line>span{transform:none;opacity:1;transition:none}.js #s-journey .journey-kicker,.js #s-journey .journey-route,.js #s-journey .journey-next{opacity:1;transition:none}.js #s-journey.on .journey-arc{animation:none}.js #s-journey.on .journey-flight{animation:none;opacity:0}}
 @media print{.js #s-journey .journey-line>span,.js #s-journey .journey-kicker,.js #s-journey .journey-route{opacity:1;transform:none}.journey-next{display:none}}
+
+/* Keep the animated verb and the longest metric together without shrinking or clipping the reel. */
+#s0 .hero-copy .metric-line{display:inline-flex!important;flex-flow:row nowrap!important;align-items:center;justify-content:flex-start;gap:.30em;width:max-content;max-width:none;white-space:nowrap;padding-inline-end:.32em}
+#s0 .hero-copy .metric-line .move-word,#s0 .hero-copy .metric-window{flex:0 0 auto;white-space:nowrap}
+#s0 .hero-copy .metric-window{display:block;width:max-content;max-width:none;font-size:inherit}
+#s0 .hero-copy .metric-reel{width:max-content}
+#s0 .hero-copy .metric-reel>span{white-space:nowrap}
+@media(min-width:721px){#s0 .hero-copy{font-size:clamp(22px,2.65vw,43px)}}
+@media(max-width:720px){#s0 .hero-copy{font-size:clamp(15px,4.65vw,21px)}#s0 .hero-copy .metric-line{font-size:inherit}}
 </style>
 </head>
 <body>
