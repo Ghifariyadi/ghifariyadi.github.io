@@ -67,7 +67,7 @@ document.addEventListener('focusin',e=>{const i=slides.findIndex(s=>s.contains(e
 
 /* ---------- the scene ---------- */
 const small=Math.min(innerWidth,innerHeight)<700;
-const N=small?9000:15000;
+const N=small?14000:17000;
 const RP=new Float32Array(N);{const r=rng(1);for(let i=0;i<N;i++)RP[i]=r()}
 const perm=R=>{const a=new Uint32Array(N);for(let i=0;i<N;i++)a[i]=i;for(let i=N-1;i>0;i--){const j=Math.floor(R()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
 const mk=()=>({A:new Float32Array(N*4),B:new Float32Array(N*4)});
@@ -79,17 +79,14 @@ const isLand=(la,lo)=>{const x=((Math.floor((lo+180)/1.5)%240)+240)%240,y=clamp(
 
 /* 0-3 + 6: one set of dots that is always a ball.
    Everyone sits in one big ball; a random sample flows out into a treated ball and a control ball;
-   the two balls compare; then all the dots spread over a grid of settings, ball size = completed orders.
-   Each point: A = spot in a unit ball + role (0 everyone, 1 treated, 2 control, 3 flows between them),
-               B = phase, which side a flowing dot goes to, grid cell */
-const H16=(i,j)=>clamp((.95*Math.exp(-((i-2)**2+(j-2)**2)/2.4)+.3*Math.exp(-(i*i+(j-.5)**2)/1.2))/.952);
-const GX=i=>-1.5+i,GY=j=>-1.05+j*.7;
+   the two balls compare; then the dots become two sliders (price, incentive) whose knobs search for the setting
+   that makes the completed-orders ball biggest, settle there, and start again.
+   Each point: A = spot on a unit ball + role (0 everyone, 1 treated, 2 control, 3 flows between them),
+               B = phase (also picks its part on the lever slide), which side a flowing dot goes to */
 function balls(){
- const st=mk(),R=rng(11),ord=perm(R),w=[];let tw=0;
- for(let c=0;c<16;c++){const r=.09+.24*H16(c%4,Math.floor(c/4));w.push(r*r);tw+=r*r}
- const cell=()=>{let u=R()*tw;for(let c=0;c<16;c++){u-=w[c];if(u<=0)return c}return 15};
- for(let n=0;n<N;n++){const y=1-2*(n+.5)/N,rr=Math.sqrt(1-y*y),a=n*2.39996323,sh=1-.14*R()**2,q=R();
-  put(st,ord[n],Math.cos(a)*rr*sh,y*sh,Math.sin(a)*rr*sh,q<.62?0:q<.77?1:q<.92?2:3,R(),R(),cell())}
+ const st=mk(),R=rng(11),ord=perm(R);
+ for(let n=0;n<N;n++){const y=1-2*(n+.5)/N,rr=Math.sqrt(1-y*y),a=n*2.39996323,sh=1-.035*R()**2,q=R();
+  put(st,ord[n],Math.cos(a)*rr*sh,y*sh,Math.sin(a)*rr*sh,q<.62?0:q<.77?1:q<.92?2:3,R(),R(),0)}
  return st}
 
 /* 4: the globe, Jakarta to Berkeley */
@@ -153,12 +150,12 @@ const glyphLabels=GLYPH.map((g,i)=>({t:g[0],p:[CELLS[i][0],CELLS[i][1]-.36,0]}))
 const iv=CELLS[5];['Z','X','Y'].forEach((t,i)=>glyphLabels.push({t,p:[iv[0]+[-.38,0,.38][i]*SX,iv[1]+.02,0],c:'k'}));
 const ST=[
  {g:'balls',ty:0,cam:{ax:.12,ay:0,sw:.06,off:[.32,-.04],offP:[0,-.02],k:1.05,kP:1.35},L:[]},
- {g:'balls',ty:1,cam:{ax:.1,ay:-.12,sw:.05,off:[.26,0],offP:[0,.08],k:1.02,kP:1.15},
+ {g:'balls',ty:1,cam:{ax:.1,ay:-.12,sw:.05,off:[.26,0],offP:[-.1,.08],k:1.02,kP:.92},
   L:[{t:'treated zones',p:[1.64,.62,0],c:'a pin',al:'l'},{t:'control zones',p:[1.64,-.62,0],c:'pin',al:'l'},{t:'picked at random',p:[.05,1.12,0]}]},
  {g:'balls',ty:2,cam:{ax:.08,ay:.08,sw:.04,off:[.26,.02],offP:[0,.12],k:1.12,kP:1.35},
   L:[{t:'what would have happened',p:[-.5,.86,0]},{t:'with the forecast',p:[.75,.72,0],c:'a'},{t:'−42%',p:[.75,-.8,0],c:'big'},{t:'airport pickup wait, CGK',p:[.75,-1.06,0],c:'a'},{t:'circle area = pickup wait',p:[-.5,-.9,0],c:'dimc'}]},
  {g:'balls',ty:3,cam:{ax:.1,ay:-.06,sw:.04,off:[.27,0],offP:[0,.1],k:1.02,kP:1.12},
-  L:[{t:'best setting',p:[GX(2),GY(2)+.44,0],c:'a pin'},{t:'price →',p:[1.85,-1.48,0],al:'r'},{t:'incentive ↑',p:[-1.85,1.4,0],al:'l'},{t:'circle size = completed orders',p:[-1.85,-1.48,0],c:'dimc',al:'l'}]},
+  L:[{t:'price',p:[-1.66,.55,0],c:'k',al:'r'},{t:'incentive',p:[-1.66,-.3,0],c:'k',al:'r'},{t:'best setting',p:[-1.6+.62*2.2,.82,0],c:'a'},{t:'completed orders',p:[1.3,-.82,0]},{t:'ball size = orders',p:[1.3,-1.02,0],c:'dimc'}]},
  {g:'globe',ty:4,cam:{ax:.3,ay:0,sw:0,off:[.34,0],offP:[0,.28],k:1.05,kP:1.55},
   L:[{t:'Jakarta · 2020–26',p:t=>sph(-6.2,106.8,t,1.21),c:'k',al:'r'},{t:'Berkeley · now',p:t=>sph(37.87,-122.27,t,1.21),c:'a',al:'l'}]},
  {g:'glyph',ty:5,cam:{ax:.03,ay:0,sw:.03,off:[.34,0],offP:[0,.33],k:.92,kP:1.33},L:glyphLabels},
@@ -174,35 +171,45 @@ const vec3 BL=vec3(.33,.45,1.);
 const vec3 WH=vec3(.9,.91,.95);
 float eo(float x){x=clamp(x,0.,1.);return 1.-(1.-x)*(1.-x)*(1.-x);}
 float s5(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
+const vec3 PALE=vec3(.82,.87,1.);
 const vec3 GC=vec3(.62,.63,.68);
 const vec3 PC=vec3(.78,.8,.86);
 vec3 rY(vec3 d,float a){float c=cos(a);float s=sin(a);return vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);}
-float h16(float i,float j){return clamp((.95*exp(-((i-2.)*(i-2.)+(j-2.)*(j-2.))/2.4)+.3*exp(-(i*i+(j-.5)*(j-.5))/1.2))/.952,0.,1.);}
+const vec3 LD=vec3(-.46,.56,.69);
+float lt(vec3 d){return max(dot(normalize(d),LD),0.);}
+vec4 shade(vec3 col,float a,vec3 d){float l=lt(d);float f=smoothstep(-.4,1.,d.z);return vec4(mix(col*.55,mix(col,vec3(1.),.5),l*l),a*(.12+.55*l+.33*f));}
 vec3 sph(float la,float lo){float a=radians(la);float o=radians(lo-175.)+.3*sin(uTime*.1);return vec3(cos(a)*sin(o),sin(a),cos(a)*cos(o))*1.2;}
 vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
  c=vec4(WH,.5);s=1.;
  if(ty<3.5){
-  float ro=A.w;vec3 d=rY(A.xyz,uTime*.06);float dep=.3+.7*smoothstep(-1.,1.,d.z);
+  float ro=A.w;vec3 d=rY(A.xyz,uTime*.08);s=.78+.42*smoothstep(-1.,1.,d.z);
   float side=step(.5,B.y);
   bool tr=(ro>.5&&ro<1.5)||(ro>2.5&&side<.5);
   vec3 T1=vec3(1.15,.62,0.);vec3 C1=vec3(1.15,-.62,0.);vec3 E1=vec3(-1.,0.,-.3);
-  if(ty<.5){c=vec4(PC,(.42+.2*step(.97,fract(B.x*7.+uTime*.05)))*dep);return d*1.3;}
+  if(ty<.5){c=shade(PC,.95,d);return d*1.3;}
   if(ty<1.5){
-   if(ro<.5){c=vec4(PC,.3*dep);s=.9;return E1+d;}
+   if(ro<.5){c=shade(PC,.55,d);return E1+d;}
    if(ro>2.5){float u=fract(B.x+uTime*.11);float w=s5(u);float b=sin(u*3.14159);
     vec3 p=mix(E1+d,(side<.5?T1:C1)+d*.42,w);p.z+=b*.35;p.y+=b*.14*(side<.5?1.:-1.);
     c=vec4(mix(PC,side<.5?BL:GC,w),.8*b);return p;}
-   if(tr){c=vec4(BL,.85*dep);return T1+d*.42;}
-   c=vec4(GC,.7*dep);return C1+d*.42;
+   if(tr){c=shade(BL,1.,d);return T1+d*.42;}
+   c=shade(GC,.9,d);return C1+d*.42;
   }
   if(ty<2.5){
-   if(ro<.5){c=vec4(PC,.08*dep);s=.85;return vec3(-1.9,.25,-1.6)+d*.8;}
-   if(tr){c=vec4(BL,.85*dep);return vec3(.75,0.,0.)+d*.503;}
-   c=vec4(GC,.62*dep);return vec3(-.5,0.,0.)+d*.66;
+   if(ro<.5){c=shade(PC,.14,d);return vec3(-1.9,.25,-1.6)+d*.8;}
+   if(tr){c=shade(BL,1.,d);return vec3(.75,0.,0.)+d*.503;}
+   c=shade(GC,.85,d);return vec3(-.5,0.,0.)+d*.66;
   }
-  float i=mod(B.z,4.);float j=floor(B.z/4.+.01);float h=h16(i,j);
-  c=vec4(mix(GC*.9,BL,smoothstep(.2,.85,h)),(.4+.45*h)*dep);if(h>.99)c.rgb=mix(BL,WH,.45);
-  return vec3(-1.5+i,-1.05+j*.7,0.)+d*(.09+.24*h);
+  float g=B.x;float ph=fract(uTime/9.);float am=1.-s5(ph/.62);
+  float kp=clamp(.62+am*.34*sin(ph*23.),0.,1.);float ki=clamp(.4+am*.3*sin(ph*17.),0.,1.);
+  float v=exp(-((kp-.62)*(kp-.62)/.06+(ki-.4)*(ki-.4)/.08));
+  vec3 P0=vec3(-1.6,.55,0.);vec3 I0=vec3(-1.6,-.3,0.);float TW=2.2;
+  if(g<.28){bool ip=g>=.14;float u=fract(g/.14);float bu=ip?.4:.62;float nt=1.-step(.014,abs(u-bu));
+   c=nt>.5?vec4(BL,.6):vec4(GC,.42);s=nt>.5?.9:.8;
+   return (ip?I0:P0)+vec3((nt>.5?bu:u)*TW,(fract(g*977.)-.5)*(nt>.5?.18:.014),0.);}
+  if(g<.44){bool ip=g>=.36;vec3 cn=(ip?I0:P0)+vec3((ip?ki:kp)*TW,0.,.05);c=shade(mix(WH,PALE,v),.42,d);return cn+d*.12;}
+  vec3 col=mix(GC,BL,smoothstep(.15,.8,v));col=mix(col,PALE,smoothstep(.9,1.,v)*.6);
+  float rr=.2+.38*v;c=shade(col,clamp(rr*rr/.34,.14,1.),d);return vec3(1.3,.12,0.)+d*rr;
  }
  if(ty<4.5){
   float k=A.z;
@@ -261,7 +268,7 @@ try{
  const U={};['uTy0','uTy1','uMix','uTime','uIntro','uRot','uK','uAsp','uOff','uPx','uSz','uMs'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
  const bind=(slot,g)=>{gl.bindBuffer(gl.ARRAY_BUFFER,g.A);gl.vertexAttribPointer(slot?AL.a1:AL.a0,4,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,g.B);gl.vertexAttribPointer(slot?AL.b1:AL.b0,4,gl.FLOAT,false,0,0)};
  gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.clearColor(.039,.039,.043,1);
- const size=()=>{W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight;dpr=Math.min(small?1.75:2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);asp=W/H};
+ const size=()=>{W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight;dpr=Math.min(3,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);asp=W/H};
  size();new ResizeObserver(size).observe(cv);
 
  ST.forEach((s,si)=>s.L.forEach(l=>{const e=document.createElement('span');e.className='lbl '+(l.c||'')+(l.al?' '+l.al:'');e.textContent=l.t;lab.appendChild(e);LBL.push({e,si,j:LBL.filter(q=>q.si===si).length,p:l.p,al:l.al||'c',on:false,w:0})}));
@@ -284,7 +291,7 @@ try{
   Rm=rot(lerp(A.ax,B.ax,f)+my*.1,lerp(A.ay,B.ay,f)+mx*.24);K=lerp(A.k,B.k,f);OX=lerp(A.ox,B.ox,f);OY=lerp(A.oy,B.oy,f);
   gl.clear(gl.COLOR_BUFFER_BIT);bind(0,GEO[ST[i].g]);bind(1,GEO[ST[i+1].g]);
   gl.uniform1f(U.uTy0,ST[i].ty);gl.uniform1f(U.uTy1,ST[i+1].ty);gl.uniform1f(U.uMix,f);gl.uniform1f(U.uTime,T);gl.uniform1f(U.uIntro,intro);
-  gl.uniformMatrix3fv(U.uRot,false,Rm);gl.uniform1f(U.uK,K);gl.uniform1f(U.uAsp,asp);gl.uniform2f(U.uOff,OX,OY);gl.uniform1f(U.uPx,dpr);gl.uniform1f(U.uSz,port?2.05:2.35);gl.uniform2f(U.uMs,ms[0],ms[1]);
+  gl.uniformMatrix3fv(U.uRot,false,Rm);gl.uniform1f(U.uK,K);gl.uniform1f(U.uAsp,asp);gl.uniform2f(U.uOff,OX,OY);gl.uniform1f(U.uPx,dpr);gl.uniform1f(U.uSz,port?1.75:2.2);gl.uniform2f(U.uMs,ms[0],ms[1]);
   gl.drawArrays(gl.POINTS,0,N);
   paintLabels();paintText(now);
   requestAnimationFrame(frame);
