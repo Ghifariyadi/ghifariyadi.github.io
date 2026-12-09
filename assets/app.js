@@ -38,6 +38,7 @@ $$('.copy').forEach(b=>b.addEventListener('click',async()=>{const st=$('.st',b);
 
 const slides=$$('.slide'),NS=slides.length,ins=slides.map(s=>$('.in',s)),tk=$('#ticks');
 const go=i=>slides[i].scrollIntoView({behavior:RM?'auto':'smooth'});
+const slideIndex=id=>slides.findIndex(el=>el.id===id),SEG=slideIndex('s1'),EXP=slideIndex('s2'),SOLVE=slideIndex('s3'),GLOBE=slideIndex('s4');
 slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';
  b.setAttribute('aria-label',(s.getAttribute('aria-label')||($('h1,h2',s)||{}).textContent||'Slide '+(i+1)).trim());
  b.dataset.index=String(i).padStart(2,'0');b.addEventListener('click',()=>go(i));tk.appendChild(b)});
@@ -93,7 +94,7 @@ const paintText=now=>{
  const dt=lastTxt?Math.min(.1,(now-lastTxt)/1000):0;lastTxt=now;
  const c=Math.round(sT);if(c!==cand){cand=c;candAt=now}
  if(now>=textGate&&cand!==cur&&(RM||now-candAt>STAGGER_HOLD))setCur(cand);
- if(window.paintAllocationSolver){try{window.paintAllocationSolver(now,cur===3)}catch(err){console.warn('Solver error:',err);window.paintAllocationSolver=null;}}
+ if(window.paintAllocationSolver){try{window.paintAllocationSolver(now,cur===SOLVE)}catch(err){console.warn('Solver error:',err);window.paintAllocationSolver=null;}}
  for(let i=0;i<NS;i++){let o,y=0;
   if(i===cur){if(!arrived&&Math.abs(sT-i)<.02)arrived=true;
    if(arrived){const d=sT-i;o=clamp(1-Math.abs(d)*TEXT_FADE);y=RM?0:-d*TEXT_DRIFT}else o=1}
@@ -213,6 +214,7 @@ const glyphLabels=GLYPH.map((g,i)=>({t:g[0],p:[CELLS[i][0],CELLS[i][1]-.36,0]}))
 const iv=CELLS[5];['Z','X','Y'].forEach((t,i)=>glyphLabels.push({t,p:[iv[0]+[-.38,0,.38][i]*SX,iv[1]+.02,0],c:'k'}));
 const ST=[
  {g:'world',ty:6,cam:{ax:.13,ay:0,sw:.03,off:[.32,-.04],offP:[0,-.09],k:1.05,kP:1.12},L:[]},
+ {g:'balls',ty:0,cam:{ax:.12,ay:0,sw:.06,off:[.32,-.04],offP:[0,.24],k:1.05,kP:1.12,capP:.65},L:[]},
  {g:'balls',ty:1,cam:{ax:0,ay:0,sw:0,off:[.30,.06],offP:[0,.26],k:1.06,kP:.94,capP:.57},
   L:[
    {t:'01 / order value',p:[0,1.55,0],c:'k',window:[0,2.15]},
@@ -479,13 +481,13 @@ try{
 
  const rot=(ax,ay)=>{const cx=Math.cos(ax),sx=Math.sin(ax),cy=Math.cos(ay),sy=Math.sin(ay);return new Float32Array([cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy])};
  // Fit the world between the actual bio and the section-00 copy on portrait screens.
- const heroTop=$('#s0 .in > .fx'),heroBottom=$('#s0 .step');
+ const heroTop=$('#s0 .in > .fx'),heroBottom=$('#s0 .hint');
  let heroFit=null;
  function fitHero(){
-  if(!heroTop||!heroBottom||!H||!W)return;
-  const top=heroTop.getBoundingClientRect(),bottom=heroBottom.getBoundingClientRect();
-  const start=top.bottom+Math.max(14,H*.021),end=bottom.top-Math.max(17,H*.024);
-  const diameter=Math.max(50,Math.min(W*.61,end-start));
+  if(!heroTop||!H||!W)return;
+  const top=heroTop.getBoundingClientRect(),bottom=heroBottom?.getBoundingClientRect();
+  const start=top.bottom+Math.max(14,H*.021),end=(bottom&&bottom.height>0?bottom.top:H*.91)-Math.max(17,H*.024);
+  const diameter=Math.max(50,Math.min(W*.83,end-start));
   const projectedRadius=2.2*1.32/Math.sqrt(36-1.32*1.32);
   heroFit={k:diameter/(H*projectedRadius),oy:1-2*((start+end)/2)/H};
  }
@@ -574,7 +576,7 @@ try{
   }
  };
  const paintPlane=()=>{
-  const vis=clamp((1-Math.abs(sC-4)-.78)/.12);
+  const vis=clamp((1-Math.abs(sC-GLOBE)-.78)/.12);
   if(vis<=0||RM||!pc){plane.style.opacity='0';return;}
   const u=(T*.16)%1,fade=Math.min(clamp(u/.045),clamp((1-u)/.045));
   const p=proj(flightPoint(u,T)),q=proj(flightPoint(Math.min(1,u+.004),T)),r=proj(flightPoint(Math.max(0,u-.004),T));
@@ -583,11 +585,11 @@ try{
   plane.style.transform='translate3d('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px,0) translate(-50%,-50%) rotate('+angle.toFixed(1)+'deg)';
   plane.style.opacity=(vis*fade).toFixed(3);
  };
- const paintLabels=()=>{for(const L of LBL){const w=clamp(1-Math.abs(sC-L.si));let o=clamp((w-.77-Math.min(L.j,10)*.006)/.1)*clamp(intro*1.4-.4);if(L.window){const t=L.si===1?segTime:expTime;const a=L.window[0],b=L.window[1];o*=Math.min(clamp((t-a+.12)/.38),clamp((b-t)/.38));}
+ const paintLabels=()=>{for(const L of LBL){const w=clamp(1-Math.abs(sC-L.si));let o=clamp((w-.77-Math.min(L.j,10)*.006)/.1)*clamp(intro*1.4-.4);if(L.window){const t=L.si===SEG?segTime:expTime;const a=L.window[0],b=L.window[1];o*=Math.min(clamp((t-a+.12)/.38),clamp((b-t)/.38));}
   if(o<=0){if(L.on){L.e.style.opacity='0';L.on=false}continue}
   if(L.metric){const v=(L.metric==='control'?3.5:3.5+1.2*s5((expTime-2.65)/1.1)).toFixed(1);if(L.e.textContent!==v){L.e.textContent=v;L.w=0;}}
   if(!L.on||!L.w)L.w=L.e.offsetWidth;const q=proj(typeof L.p==='function'?L.p(T):L.p),lw=L.w,m=8;
-  if(asp<1&&(L.si===1||L.si===2)){const maxY=H*.57;q[1]=Math.min(q[1],maxY);}
+  if(asp<1&&(L.si===SEG||L.si===EXP)){const maxY=H*.57;q[1]=Math.min(q[1],maxY);}
   const x=L.al==='l'?clamp(q[0],m,W-lw-m):L.al==='r'?clamp(q[0]-lw,m,W-lw-m):clamp(q[0]-lw/2,m,W-lw-m);
   L.e.style.opacity=o.toFixed(3);L.e.style.transform=`translate3d(${x.toFixed(1)}px,${(q[1]+(RM?0:(1-o)*8)).toFixed(1)}px,0) translateY(-50%)`;L.on=true}};
 
@@ -595,13 +597,13 @@ try{
   const dt=Math.min(.08,last?(now-last)/1000:0);last=now;if(!RM)T+=dt;
   spring(dt);
   if(Math.abs(sT)<.01&&(!heroFit||stageIndex!==0))measureHero();
-  const si=Math.round(sT);if(si!==stageIndex){stageIndex=si;if(si===1)segTime=RM?8.8:0;if(si===2)expTime=RM?7:0;}
-  if(!RM&&Math.abs(sT-si)<.15){if(si===1)segTime=(segTime+dt)%10.9;if(si===2)expTime=Math.min(9.5,expTime+dt);}
-  if(si===4){if(!drag&&!RM){globeIdle+=dt;globeYaw+=globeVelocity*dt;globeVelocity*=Math.exp(-dt*3.8);if(globeIdle>2.2)globeYaw+=dt*.045;}}else if(drag){drag=null;globeDrag?.classList.remove('dragging');}
+  const si=Math.round(sT);if(si!==stageIndex){stageIndex=si;if(si===SEG)segTime=RM?8.8:0;if(si===EXP)expTime=RM?7:0;}
+  if(!RM&&Math.abs(sT-si)<.15){if(si===SEG)segTime=(segTime+dt)%10.9;if(si===EXP)expTime=Math.min(9.5,expTime+dt);}
+  if(si===GLOBE){if(!drag&&!RM){globeIdle+=dt;globeYaw+=globeVelocity*dt;globeVelocity*=Math.exp(-dt*3.8);if(globeIdle>2.2)globeYaw+=dt*.045;}}else if(drag){drag=null;globeDrag?.classList.remove('dragging');}
   const pk=1-Math.exp(-dt*PARALLAX);mx+=(tmx-mx)*pk;my+=(tmy-my)*pk;
   const i=Math.min(NS-2,Math.floor(sC)),f=clamp(sC-i),port=asp<1,A=camOf(ST[i].cam,T,port),B=camOf(ST[i+1].cam,T,port);
   const cf=s5(f),sweep=RM?0:Math.sin(Math.PI*cf);
-  const globeWeight=1-s5(Math.abs(sC-4));
+  const globeWeight=1-s5(Math.abs(sC-GLOBE));
   Rm=rot(lerp(A.ax,B.ax,cf)+my*.065+sweep*.045,lerp(A.ay,B.ay,cf)+mx*.16+sweep*.10+globeYaw*globeWeight);
   K=lerp(A.k,B.k,cf)*(1.-.035*sweep);OX=lerp(A.ox,B.ox,cf);OY=lerp(A.oy,B.oy,cf);
   gl.clear(gl.COLOR_BUFFER_BIT);bind(0,GEO[ST[i].g]);bind(1,GEO[ST[i+1].g]);
