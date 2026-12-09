@@ -303,7 +303,7 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
     target=role>.905?vec3(mix(-1.62,1.62,B.x),-1.09,-.03):vec3(-1.62,mix(-1.09,1.12,B.x),-.03);
     cc=vec3(.38,.48,.60);ca=.31;pointSize=.63;
    }else{
-    float flash=exp(-pow((xx-scan)*11.,2.))*(1.-locked);
+    float scanDist=(xx-scan)*11.;float flash=exp(-scanDist*scanDist)*(1.-locked);
     cc=mix(cc,vec3(.95,.98,1.),flash*.8);
     ca=min(1.,ca+flash*.30);
     pointSize+=flash*.42;
@@ -464,6 +464,7 @@ try{
  const paintLabels=()=>{for(const L of LBL){const w=clamp(1-Math.abs(sC-L.si));let o=clamp((w-.77-Math.min(L.j,10)*.006)/.1)*clamp(intro*1.4-.4);if(L.window){const t=L.si===1?segTime:expTime;const a=L.window[0],b=L.window[1];o*=Math.min(clamp((t-a+.12)/.38),clamp((b-t)/.38));}
   if(o<=0){if(L.on){L.e.style.opacity='0';L.on=false}continue}
   if(!L.on||!L.w)L.w=L.e.offsetWidth;const q=proj(typeof L.p==='function'?L.p(T):L.p),lw=L.w,m=8;
+  if(asp<1&&L.si===1){const maxY=H*.57;q[1]=Math.min(q[1],maxY);}
   const x=L.al==='l'?clamp(q[0],m,W-lw-m):L.al==='r'?clamp(q[0]-lw,m,W-lw-m):clamp(q[0]-lw/2,m,W-lw-m);
   L.e.style.opacity=o.toFixed(3);L.e.style.transform=`translate3d(${x.toFixed(1)}px,${(q[1]+(RM?0:(1-o)*8)).toFixed(1)}px,0) translateY(-50%)`;L.on=true}};
 
