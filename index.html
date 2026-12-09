@@ -23,7 +23,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=search-field-7">
+<link rel="stylesheet" href="assets/style.css?v=metric-type-8">
 
 <script>
 document.documentElement.classList.add('js');
@@ -38,8 +38,8 @@ window.addEventListener('load',function(){
  },1800);
 });
 </script>
-<script src="assets/allocation-solver.js?v=search-field-7" defer></script>
-<script src="assets/app.js?v=search-field-7" defer></script>
+<script src="assets/allocation-solver.js?v=metric-type-8" defer></script>
+<script src="assets/app.js?v=metric-type-8" defer></script>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -56,7 +56,16 @@ window.addEventListener('load',function(){
   <div class="in">
    <div class="fx">
     <h1 class="name">Ghifariyadi&nbsp;M.</h1>
-    <p class="l1">I figure out which levers move a metric, then test whether they actually did.</p>
+    <p class="l1 hero-copy">
+     <span class="sr-only">I figure out which levers move a metric, then test whether they actually did.</span>
+     <span class="hero-line" aria-hidden="true">I figure out which levers</span>
+     <span class="metric-line">
+      <span class="move-word" aria-hidden="true">move</span>
+      <span class="metric-window" aria-hidden="true"><span class="metric-reel"><span>GMV,</span><span>completed orders,</span><span>booking conversion rate,</span><span>churn rate,</span><span>profit,</span><span>GMV,</span></span></span>
+      <button class="metric-toggle" type="button" aria-label="Pause metric rotation" aria-pressed="false"><i class="pause-icon" aria-hidden="true"></i></button>
+     </span>
+     <span class="hero-line hero-tail" aria-hidden="true">then test whether they actually did.</span>
+    </p>
     <p class="who mono">Computational social science (applied stats.) at UC Berkeley</p>
    </div>
    <div class="step fx"><span class="mono">00</span><b>Understand user behavior.</b><span>I start with the problem and use data to understand the behaviors driving the metric.</span></div>
