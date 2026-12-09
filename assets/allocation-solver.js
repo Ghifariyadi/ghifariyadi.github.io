@@ -35,19 +35,19 @@ function show(q,elapsed,label,complete){
  checks.forEach((e,i)=>e.classList.toggle('passed',flags[i]));
  root.classList.toggle('sol-complete',complete);
 }
-function restart(now){started=now;finished=false;show(base,0,'SAMPLING CANDIDATES',false);}
+function restart(now){started=now;finished=false;show(base,0,'EVALUATING CANDIDATES',false);}
 get('sol-replay').addEventListener('click',()=>restart(performance.now()));
-show(base,0,'SAMPLING CANDIDATES',false);
+show(base,0,'EVALUATING CANDIDATES',false);
 window.paintAllocationSolver=(now,on)=>{
  if(!on){active=false;return;}
  if(!active){active=true;restart(now);}
  if(finished)return;
- if(rm){show(final,5.6,'OPTIMIZED',true);finished=true;return;}
+ if(rm){show(final,5.6,'BEST FEASIBLE',true);finished=true;return;}
  const t=Math.max(0,(now-started)/1000);
- if(t<1.6)show(blend(base,extreme,t/1.6),t,'SAMPLING CANDIDATES',false);
+ if(t<1.6)show(blend(base,extreme,t/1.6),t,'EVALUATING CANDIDATES',false);
  else if(t<2.5)show(blend(extreme,volume,(t-1.6)/.9),t,'EVALUATING TRADE-OFFS',false);
  else if(t<3.5)show(volume,t,'REJECTING INFEASIBLE OPTIONS',false);
  else if(t<5.6)show(blend(volume,final,(t-3.5)/2.1),t,'REFINING THE INTERVENTION',false);
- else{show(final,5.6,'OPTIMIZED',true);finished=true;}
+ else{show(final,5.6,'BEST FEASIBLE',true);finished=true;}
 };
 })();
