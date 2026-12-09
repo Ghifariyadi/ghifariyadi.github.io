@@ -261,31 +261,24 @@ body{font-optical-sizing:auto}
 @media(max-width:360px){.hd .home-action{font-size:18px;gap:3px}.hd .home-action svg{width:13px;height:13px}.motion-hud{left:36%}}
 @media print{#s6 .back-home{display:none}}
 
-/* A three-dimensional word cloud on an invisible sphere. */
+/* Seamless, understated horizontal marquees inspired by editorial client strips. */
 #s5 .in{justify-content:center}
 #s5 .skill-panel{max-width:42vw}
 #s5 .skill-panel .ttl{margin-bottom:27px}
 .skill-stack{display:grid;gap:7px;color:var(--mute);font-size:clamp(15px,1.25vw,18px);line-height:1.42}
 .stack-label{display:block;color:var(--ink);font-size:12px;letter-spacing:.045em;font-weight:500;margin-bottom:4px}
-.skill-theatre{position:absolute;left:45%;right:5%;top:50%;height:clamp(290px,56vh,540px);transform:translateY(-50%);display:flex;align-items:center;justify-content:center;pointer-events:none}
-.skill-reel{--orb-radius:min(16vw,22vh,195px);position:relative;width:100%;height:100%;perspective:1250px;perspective-origin:50% 50%;transform-style:preserve-3d}
-.skill-face{position:absolute;left:50%;top:50%;width:max-content;max-width:145px;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;transform-origin:center;opacity:0;will-change:transform,opacity;pointer-events:none}
-.skill-face strong{font:500 clamp(13px,1.3vw,19px)/1.24 var(--f);letter-spacing:-.018em;color:#E0E8EF;text-wrap:balance}
-.skill-face small{font:400 10px/1.35 var(--f);color:#A1B1C2;max-width:22ch;text-wrap:balance}
-.js .skill-face{animation:cloud-spin 20s linear infinite both;animation-delay:var(--orb-delay);animation-play-state:paused}
-.js #s5.on .skill-reel:not(.paused) .skill-face{animation-play-state:running}
-@keyframes cloud-spin{
- 0%{transform:translate(-50%,-50%) rotateY(0deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(0deg);opacity:1}
- 12.5%{transform:translate(-50%,-50%) rotateY(45deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-45deg);opacity:0.72}
- 25%{transform:translate(-50%,-50%) rotateY(90deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-90deg);opacity:0.32}
- 37.5%{transform:translate(-50%,-50%) rotateY(135deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-135deg);opacity:0.14}
- 50%{transform:translate(-50%,-50%) rotateY(180deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-180deg);opacity:0.09}
- 62.5%{transform:translate(-50%,-50%) rotateY(225deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-225deg);opacity:0.14}
- 75%{transform:translate(-50%,-50%) rotateY(270deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-270deg);opacity:0.32}
- 87.5%{transform:translate(-50%,-50%) rotateY(315deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-315deg);opacity:0.72}
- 100%{transform:translate(-50%,-50%) rotateY(360deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-360deg);opacity:1}
-}
-.skill-pause{position:absolute;bottom:0;right:0;background:none;border:0;color:var(--dim);font:400 12px/1 var(--f);min-height:44px;padding:0 8px;cursor:pointer;pointer-events:auto}
+.skill-theatre{position:absolute;left:44%;right:0;top:50%;height:180px;transform:translateY(-50%);display:flex;flex-direction:column;align-items:stretch;justify-content:center;pointer-events:none}
+.skill-reel{display:flex;flex-direction:column;gap:24px;width:100%;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee-lane{overflow:hidden;width:100%}
+.marquee-track{display:flex;width:max-content;will-change:transform}
+.marquee-group{display:flex;align-items:center;flex-shrink:0;gap:48px;padding-right:48px}
+.marquee-group span{white-space:nowrap;font:500 clamp(16px,1.65vw,24px)/1.3 var(--f);letter-spacing:-.025em;color:#D1D1D1}
+.lane-1 .marquee-group span{font-weight:450;color:#88898B}
+.js .marquee-track{animation:marquee-loop 32s linear infinite;animation-play-state:paused}
+.js .lane-1 .marquee-track{animation-direction:reverse;animation-duration:27s}
+.js #s5.on .skill-reel:not(.paused) .marquee-track{animation-play-state:running}
+@keyframes marquee-loop{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.skill-pause{position:absolute;bottom:0;right:var(--pad);background:none;border:0;color:var(--dim);font:400 12px/1 var(--f);min-height:44px;padding:0 8px;cursor:pointer;pointer-events:auto}
 .skill-pause:hover{color:var(--ink)}
 /* Globe hit area only covers the visual, leaving the timeline and vertical scroll alone. */
 .globe-drag{position:absolute;left:47%;right:7%;top:18%;bottom:18%;z-index:1;pointer-events:none;touch-action:pan-y;cursor:grab;outline-offset:4px}
@@ -334,24 +327,32 @@ html:not(.js) #s5 .skill-face,.nogl #s5 .skill-face{position:static;animation:no
 html:not(.js) #s5 .skill-face strong,.nogl #s5 .skill-face strong{font-size:14px}
 html:not(.js) #s5 .skill-face small,.nogl #s5 .skill-face small,html:not(.js) #s5 .skill-pause,.nogl #s5 .skill-pause{display:none}
 
-/* Compact labels at multiple latitudes; no literal sphere or background disc. */
+/* Compact, two-line marquee on mobile; static accessible layout when motion is disabled. */
+#s5 .skill-reel{height:auto}
 @media(max-width:720px){
- .skill-theatre{top:12%;height:44%;left:8px;right:8px}
- .skill-reel{--orb-radius:min(30vw,16svh,136px);perspective:1000px}
- .skill-face{max-width:110px;gap:3px}
- .skill-face strong{font-size:clamp(12px,3.5vw,16px)}
- .skill-face small{font-size:9px;line-height:1.25}
- .skill-pause{bottom:-8px;right:var(--pad)}
+ #s5 .skill-theatre{top:17%;height:30%;left:0;right:0}
+ #s5 .skill-reel{gap:20px}
+ .marquee-group{gap:30px;padding-right:30px}
+ .marquee-group span{font-size:17px}
+ .lane-1 .marquee-group span{font-size:16px}
+ .js .marquee-track{animation-duration:26s}
+ .js .lane-1 .marquee-track{animation-duration:22s}
 }
-@media(max-width:720px) and (max-height:650px){
- .skill-theatre{top:14%;height:36%}
- .skill-reel{--orb-radius:min(28vw,15svh,116px)}
- .skill-face strong{font-size:12px}
- .skill-face small{font-size:9px}
+@media(max-width:720px) and (max-height:650px){#s5 .skill-theatre{top:15%;height:29%}}
+@media(prefers-reduced-motion:reduce){
+ #s5 .skill-reel{display:block;mask-image:none;-webkit-mask-image:none}
+ #s5 .marquee-track{animation:none;width:auto}
+ #s5 .marquee-group{flex-wrap:wrap;gap:6px 16px;padding:0}
+ #s5 .marquee-group span{font-size:13px}
+ #s5 .marquee-group[aria-hidden]{display:none}
+ #s5 .lane-1{margin-top:10px}
 }
-@media(prefers-reduced-motion:reduce){.skill-face{width:auto;max-width:none;will-change:auto}}
-html:not(.js) #s5 .skill-face,.nogl #s5 .skill-face{width:auto;max-width:none}
-@media print{.skill-face{width:auto;max-width:none}}
+html:not(.js) #s5 .skill-reel,.nogl #s5 .skill-reel{display:block;mask-image:none;-webkit-mask-image:none}
+html:not(.js) #s5 .marquee-track,.nogl #s5 .marquee-track{animation:none;width:auto}
+html:not(.js) #s5 .marquee-group,.nogl #s5 .marquee-group{flex-wrap:wrap;gap:6px 16px;padding:0}
+html:not(.js) #s5 .marquee-group span,.nogl #s5 .marquee-group span{font-size:13px}
+html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidden]{display:none}
+@media print{#s5 .skill-reel{display:block;mask-image:none;-webkit-mask-image:none}#s5 .marquee-track{animation:none;width:auto}#s5 .marquee-group{flex-wrap:wrap;gap:6px 16px;padding:0}#s5 .marquee-group[aria-hidden]{display:none}#s5 .marquee-group span{font-size:12px}}
 </style>
 </head>
 <body>
@@ -432,15 +433,9 @@ html:not(.js) #s5 .skill-face,.nogl #s5 .skill-face{width:auto;max-width:none}
  <section class="slide s-list" id="s5" aria-labelledby="sk">
  <div class="in">
   <div class="skill-theatre">
-   <div class="skill-reel" id="skill-reel" aria-label="Areas of work">
-    <div class="skill-face" style="--latitude:28deg;--orb-delay:0s"><strong>ETL &amp; automation</strong><small>Data pipelines · workflow orchestration</small></div>
-    <div class="skill-face" style="--latitude:-28deg;--orb-delay:-2.5s"><strong>Dashboards &amp; monitoring</strong><small>Business metrics · performance tracking</small></div>
-    <div class="skill-face" style="--latitude:28deg;--orb-delay:-5s"><strong>Behavioral analysis</strong><small>User segmentation · price sensitivity</small></div>
-    <div class="skill-face" style="--latitude:-28deg;--orb-delay:-7.5s"><strong>Forecasting</strong><small>LightGBM · XGBoost</small></div>
-    <div class="skill-face" style="--latitude:28deg;--orb-delay:-10s"><strong>Experimentation</strong><small>A/B tests · effect estimation</small></div>
-    <div class="skill-face" style="--latitude:-28deg;--orb-delay:-12.5s"><strong>Causal inference</strong><small>DiD · RDD · IV · matching · synthetic control</small></div>
-    <div class="skill-face" style="--latitude:28deg;--orb-delay:-15s"><strong>Text analytics</strong><small>LLM labeling</small></div>
-    <div class="skill-face" style="--latitude:-28deg;--orb-delay:-17.5s"><strong>Optimization</strong><small>Constrained allocation · decision support</small></div>
+   <div class="skill-reel" id="skill-reel" aria-label="Areas of work and tools">
+    <div class="marquee-lane lane-0"><div class="marquee-track"><div class="marquee-group"><span>ETL &amp; automation</span><span>Dashboards &amp; monitoring</span><span>Behavioral analysis</span><span>Forecasting</span><span>Experimentation</span><span>Causal inference</span><span>Text analytics</span><span>Optimization</span></div><div class="marquee-group" aria-hidden="true"><span>ETL &amp; automation</span><span>Dashboards &amp; monitoring</span><span>Behavioral analysis</span><span>Forecasting</span><span>Experimentation</span><span>Causal inference</span><span>Text analytics</span><span>Optimization</span></div></div></div>
+    <div class="marquee-lane lane-1"><div class="marquee-track"><div class="marquee-group"><span>SQL</span><span>Python</span><span>R</span><span>BigQuery</span><span>MaxCompute</span><span>Airflow</span><span>Looker Studio</span><span>Tableau</span><span>LightGBM</span><span>XGBoost</span></div><div class="marquee-group" aria-hidden="true"><span>SQL</span><span>Python</span><span>R</span><span>BigQuery</span><span>MaxCompute</span><span>Airflow</span><span>Looker Studio</span><span>Tableau</span><span>LightGBM</span><span>XGBoost</span></div></div></div>
    </div>
    <button type="button" class="skill-pause" id="skill-pause" aria-pressed="false">Pause</button>
   </div>
