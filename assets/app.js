@@ -12,12 +12,12 @@ const gauss=r=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos
 const html=document.documentElement;
 
 /* ---------- motion, all in one place ---------- */
-const SMOOTH=.65;      // seconds for the scroll spring to land (critically damped). Bigger is heavier.
-const INTRO=4.2;       // seconds for the particles to gather on first load
+const SMOOTH=.45;      // seconds for the scroll spring to land (critically damped). Bigger is heavier.
+const INTRO=3;       // seconds for the particles to gather on first load
 const PARALLAX=1.1;    // how quickly the scene follows the mouse, per second
 const TEXT_FADE=2.4;   // outgoing text is gone after 1/TEXT_FADE of a slide of raw scroll
 const TEXT_DRIFT=34;   // px the outgoing text drifts per slide of raw scroll
-const STAGGER_HOLD=110;// ms the scroll must sit on a new slide before its text starts to reveal
+const STAGGER_HOLD=60;// ms the scroll must sit on a new slide before its text starts to reveal
 
 /* ---------- page bits that work without WebGL ---------- */
 if(location.hash==='#skim'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
@@ -77,16 +77,16 @@ const put=(st,i,a0,a1,a2,a3,b0,b1,b2)=>{const j=i*4;st.A[j]=a0;st.A[j+1]=a1;st.A
 const LAND=atob('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPj/z////3EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/++f///w8AAPADgAEAAOADAAAAAAAAAAAAAAAg3N4f/v///wcAAB8AAAAAAAA4AAAAAAAAAAAAAAADAOAH/P///wcAAA4AAAAAAAAwAAAAAAAAAAAAAAC8cQwBAP///wcAAAAAAIAHAMD/DwDwAAAAAAAAAOAAAAAAAPz//wMAAAAAAGAAAPz/AQAAAAAAAAAAAOBdc/MDAPj//wEAAAAAABjAwP///z9gAAAAA4AAAED8A/P/AOD//wEAAAAAADjg/v///z//HwCAAPj/A0/8X4PwB/D//wAAAOA/AADh/v///////wM+A/7///8Pw56BB+D/DwAAAPz/Y+zf/f//////////N/D///////+Bf/D/AQAAAP7/x////v//////////GP7//////7/wJ+AfAH4AAD9++P//////////////AOD//////88GH8AfAAwAwJ////////////////9/APz//////wNxDIAPAAAA8M///////////////98/APzf/////wHwAwAGAAAA+M///////////////+ADAPAB+P///wHwMwAAAAAA8A//////////////ZBgAAIACgP///wPgfwAAAAAQAAf///////////8fAA4AACAAAP///z/gfwAAAAAwYMf///////////8PAB8AAAQAAP7////5/wMAAABoQOj///////////8DAA8AAAAAgPz////5/wcAAADs+P////////////9/AAcAAAAAAPj////7/wMAAADg+f////////////9/AAEAAAAAAPj/////zwAAAAAw/v////////////+/AAAAAAAAAPD/////Gw4AAACg//////////////8fAAAAAAAAAOD/////HxAAAADA//////////////8fAAAAAAAAAOD//////wAAAACA//9P/vj///////8PAAAAAAAAAOD/////EwAAAACA//wHfPz////////HAAAAAAAAAOD/////AQAAAAD8g/EH8Pj////////gAAAAAAAAAOD/////AAAAAAD8Aebn+fH//////z8AAAAAAAAAAOD///9/AAAAAAD8AGT8//H//////xpgAAAAAAAAAMD///8/AAAAAAD8AMT8//H/////fzggAAAAAAAAAID///8fAAAAAABwdAD8/////////zE4AAAAAAAAAID///8fAAAAAACwfwBD/////////zA/AAAAAAAAAAD+//8PAAAAAAD4fwAA/////////wAHAAAAAAAAAAD8//8DAAAAAAD8/2OA/////////4EAAAAAAAAAAADo//8DAAAAAAD8/+///////////wEAAAAAAAAAAADo/wkCAAAAAAD+//////z//////wEAAAAAAAAAAADYfwACAAAAAID///8///n//////wEAAAAAAAAAAACgfwAWAAAAAMD///9//+H//////wAAAAAAAAAAAAAgfwAAAAAAAMD///9//jPg////fwAAAAAAAAAAAAAAfgAAAAAAAOD//////H/A////PwEAAAAAAAAAAAAAfAAIAAAAAOD//////f/A/+f/BwAAAAAAAAAAAAAAfDBwAAAAAOD/////+X8A/sN/AAAAAAAAAAAAAAAA+DgAAwAAAOD/////+T8A/oB/AwAAAAAAAAAAAAAA4B8AAAAAAOD/////8x8AfoB/AAMAAAAAAAAAAAAAgPwAAAAAAOD/////8wcAPoD+AAEAAAAAAAAAAAAAAPgBAAAAAOD/////7wEAHAD+AQEAAAAAAAAAAAAAAMAAAAAAAOD/////PwAAHAD8AQQAAAAAAAAAAAAAAICAAgAAAMD/////HwMAGADgAAoAAAAAAAAAAAAAAADBfgAAAID//////wMAGABAAAAAAAAAAAAAAAAAAADy/wAAAID//////wEAIAAGAAwAAAAAAAAAAAAAAADw/wEAAAD//////wEAIAAIAAgAAAAAAAAAAAAAAADw/x8AAAD8+P///wAAAAAZYAAAAAAAAAAAAAAAAADg/z8AAAAAwP///wAAAAAbMAAAAAAAAAAAAAAAAADw/z8AAAAAwP//fwAAAAAWfAAAAAAAAAAAAAAAAAD4/38AAAAAwP//HwAAAAAcficAAAAAAAAAAAAAAAD8//8BAAAAwP//DwAAAAAYPiABAAAAAAAAAAAAAAD8//8DAAAAwP//BwAAAAA4vgEaAAAAAAAAAAAAAAD8//8/AAAAgP//BwAAAABwEBL+AAAAAAAAAAAAAAD8////AAAAAP//AwAAAABgAADwAQAAAAAAAAAAAAD8////AQAAAP//AwAAAADABADyAwEAAAAAAAAAAAD4////AQAAAP7/AwAAAAAAHADwBgQAAAAAAAAAAADw////AAAAAP7/BwAAAAAAAAQADAAAAAAAAAAAAADw//9/AAAAAP7/BwAAAAAAAAAAAAAAAAAAAAAAAADg//9/AAAAAP7/BwAAAAAAAICHAAAAAAAAAAAAAADg//8/AAAAAP//BwEAAAAAANDHAAAAAAAAAAAAAADA//8/AAAAAP//hwMAAAAAAPjHAQAAAAAAAAAAAAAA//8/AAAAAP//4QEAAAAAAPzfAQAAAAAAAAAAAAAA/v8/AAAAAP//4AEAAAAAAP7/AwAAAAAAAAAAAAAA/v8fAAAAAP5/wAAAAAAAgP//ByAAAAAAAAAAAAAA/v8fAAAAAP7/4AAAAAAA4P//D0AAAAAAAAAAAAAA/v8HAAAAAPz/4AAAAAAA8P//HwAAAAAAAAAAAAAA/v8AAAAAAPx/YAAAAAAA8P//PwAAAAAAAAAAAAAA/v8AAAAAAPw/AAAAAAAA8P//PwAAAAAAAAAAAAAA/v8AAAAAAPw/AAAAAAAA8P//PwAAAAAAAAAAAAAA/38AAAAAAPgfAAAAAAAA4P//PwAAAAAAAAAAAAAA/z8AAAAAAPAPAAAAAAAA4P//PwAAAAAAAAAAAAAA/x8AAAAAAPAHAAAAAAAA4B/+PwAAAAAAAAAAAAAA/w8AAAAAAPABAAAAAAAA4Af0HwAAAAAAAAAAAAAA/wMAAAAAAAAAAAAAAAAAAADwDwAIAAAAAAAAAACA/wMAAAAAAAAAAAAAAAAAAADgDwAQAAAAAAAAAACA/wEAAAAAAAAAAAAAAAAAAADAAgBwAAAAAAAAAACAfwAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAACAHwAAAAAAAAAAAAAAAAAAAAAABgAQAAAAAAAAAACAHwAAAAAAAAAAAAAAAAAAAAAABgAMAAAAAAAAAADADwAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAADABwAAAAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAAADADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAgwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAADwAAAR4Pv4HAAAAAAAAAAAAAAAACAAAAAAAAAAA4P8/4P//////BwAAAAAAAAAAAAAAPwAAAAAAAADg//8//P///////wMAAAAAAAAAAACAewAAAADI/v////8///////////8BAAAAAAAAABAAeAAAAID///////////////////8DAAAAAAAe4P//fwAAAMD//////////////////38AAADA////////BwAAAPz//////////////////x8AAEDz//////8/AAAA8P///////////////////x8AABj///////8PAIAH/////////////////////38AAADA//////8/gPAD4P///////////////////wcAAAD+////////P4Dx/////////////////////w8AAAD8//////////////////////////////////8A/wMA/v//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////');
 const isLand=(la,lo)=>{const x=((Math.floor((lo+180)/1.5)%240)+240)%240,y=clamp(Math.floor((90-la)/1.5),0,119),i=y*240+x;return(LAND.charCodeAt(i>>3)>>(i&7))&1};
 
-/* 0-3 + 6: one set of dots that is always a ball.
-   Everyone sits in one big ball; a random sample flows out into a treated ball and a control ball;
-   the two balls compare; then the dots become two sliders (price, incentive) whose knobs search for the setting
-   that makes the completed-orders ball biggest, settle there, and start again.
-   Each point: A = spot on a unit ball + role (0 everyone, 1 treated, 2 control, 3 flows between them),
+/* 0-3 + 6: one set of dots drawn as jittered strips, like a strip plot.
+   Everyone is one wide strip; a random sample flows out into a treated strip and a control strip;
+   the two strips compare on a shared baseline (an illustration, not real data); then the dots become two sliders
+   (price, incentive) whose knobs search for the setting that makes the completed-orders strip tallest.
+   Each point: A = spot in a unit strip (dense core, sparse tails) + role (0 everyone, 1 treated, 2 control, 3 flows),
                B = phase (also picks its part on the lever slide), which side a flowing dot goes to */
 function balls(){
  const st=mk(),R=rng(11),ord=perm(R);
- for(let n=0;n<N;n++){const y=1-2*(n+.5)/N,rr=Math.sqrt(1-y*y),a=n*2.39996323,sh=1-.035*R()**2,q=R();
-  put(st,ord[n],Math.cos(a)*rr*sh,y*sh,Math.sin(a)*rr*sh,q<.62?0:q<.77?1:q<.92?2:3,R(),R(),0)}
+ for(let n=0;n<N;n++){const t=R(),x=R()-.5,y=t<.91?R()-.5:t<.97?.5+R()*.2:-.5-R()*.1,q=R();
+  put(st,ord[n],x,y,(R()-.5)*.14,q<.62?0:q<.77?1:q<.92?2:3,R(),R(),0)}
  return st}
 
 /* 4: the globe, Jakarta to Berkeley */
@@ -149,17 +149,17 @@ const sph=(la,lo,t,r)=>{const a=la*Math.PI/180,o=(lo-175)*Math.PI/180+.3*Math.si
 const glyphLabels=GLYPH.map((g,i)=>({t:g[0],p:[CELLS[i][0],CELLS[i][1]-.36,0]}));
 const iv=CELLS[5];['Z','X','Y'].forEach((t,i)=>glyphLabels.push({t,p:[iv[0]+[-.38,0,.38][i]*SX,iv[1]+.02,0],c:'k'}));
 const ST=[
- {g:'balls',ty:0,cam:{ax:.12,ay:0,sw:.06,off:[.32,-.04],offP:[0,-.02],k:1.05,kP:1.35},L:[]},
- {g:'balls',ty:1,cam:{ax:.1,ay:-.12,sw:.05,off:[.26,0],offP:[-.1,.08],k:1.02,kP:.92},
-  L:[{t:'treated zones',p:[1.64,.62,0],c:'a pin',al:'l'},{t:'control zones',p:[1.64,-.62,0],c:'pin',al:'l'},{t:'picked at random',p:[.05,1.12,0]}]},
- {g:'balls',ty:2,cam:{ax:.08,ay:.08,sw:.04,off:[.26,.02],offP:[0,.12],k:1.12,kP:1.35},
-  L:[{t:'what would have happened',p:[-.5,.86,0]},{t:'with the forecast',p:[.75,.72,0],c:'a'},{t:'−42%',p:[.75,-.8,0],c:'big'},{t:'airport pickup wait, CGK',p:[.75,-1.06,0],c:'a'},{t:'circle area = pickup wait',p:[-.5,-.9,0],c:'dimc'}]},
- {g:'balls',ty:3,cam:{ax:.1,ay:-.06,sw:.04,off:[.27,0],offP:[0,.1],k:1.02,kP:1.12},
-  L:[{t:'price',p:[-1.66,.55,0],c:'k',al:'r'},{t:'incentive',p:[-1.66,-.3,0],c:'k',al:'r'},{t:'best setting',p:[-1.6+.62*2.2,.82,0],c:'a'},{t:'completed orders',p:[1.3,-.82,0]},{t:'ball size = orders',p:[1.3,-1.02,0],c:'dimc'}]},
+ {g:'balls',ty:0,cam:{ax:.1,ay:-.18,sw:.08,off:[.3,-.04],offP:[0,-.13],k:1.05,kP:1.05},L:[]},
+ {g:'balls',ty:1,cam:{ax:.08,ay:-.14,sw:.06,off:[.26,0],offP:[-.02,.06],k:1.02,kP:1.12},
+  L:[{t:'treated zones',p:[.4,-.98,0],c:'a'},{t:'control zones',p:[1.55,-.98,0]},{t:'picked at random',p:[-.3,1.52,0]}]},
+ {g:'balls',ty:2,cam:{ax:.06,ay:.1,sw:.05,off:[.26,.02],offP:[0,.1],k:1.1,kP:1.3},
+  L:[{t:'what would have happened',p:[-.45,1.44,0]},{t:'with the forecast',p:[.55,.5,0],c:'a'},{t:'pickup wait ↑',p:[-1.0,-.95,0],c:'dimc',al:'l'},{t:'illustration',p:[1.05,-1.36,0],c:'dimc',al:'r'}]},
+ {g:'balls',ty:3,cam:{ax:.08,ay:-.08,sw:.05,off:[.27,0],offP:[0,.08],k:1.02,kP:1.12},
+  L:[{t:'price',p:[-1.66,.55,0],c:'k',al:'r'},{t:'incentive',p:[-1.66,-.3,0],c:'k',al:'r'},{t:'best setting',p:[-1.6+.62*2.2,.82,0],c:'a'},{t:'completed orders',p:[1.3,-1.06,0]},{t:'bar height = orders',p:[1.3,-1.26,0],c:'dimc'}]},
  {g:'globe',ty:4,cam:{ax:.3,ay:0,sw:0,off:[.34,0],offP:[0,.28],k:1.05,kP:1.55},
   L:[{t:'Jakarta · 2020–26',p:t=>sph(-6.2,106.8,t,1.21),c:'k',al:'r'},{t:'Berkeley · now',p:t=>sph(37.87,-122.27,t,1.21),c:'a',al:'l'}]},
  {g:'glyph',ty:5,cam:{ax:.03,ay:0,sw:.03,off:[.34,0],offP:[0,.33],k:.92,kP:1.33},L:glyphLabels},
- {g:'balls',ty:0,cam:{ax:.2,ay:.1,sw:.06,off:[.36,0],offP:[0,.5],k:.9,kP:.8},L:[]}];
+ {g:'balls',ty:0,cam:{ax:.14,ay:.16,sw:.06,off:[.36,0],offP:[0,.5],k:.9,kP:.8},L:[]}];
 
 const VS=`precision highp float;
 attribute vec4 a0;attribute vec4 b0;attribute vec4 a1;attribute vec4 b1;
@@ -175,41 +175,39 @@ const vec3 PALE=vec3(.82,.87,1.);
 const vec3 GC=vec3(.62,.63,.68);
 const vec3 PC=vec3(.78,.8,.86);
 vec3 rY(vec3 d,float a){float c=cos(a);float s=sin(a);return vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);}
-const vec3 LD=vec3(-.46,.56,.69);
-float lt(vec3 d){return max(dot(normalize(d),LD),0.);}
-vec4 shade(vec3 col,float a,vec3 d){float l=lt(d);float f=smoothstep(-.4,1.,d.z);return vec4(mix(col*.55,mix(col,vec3(1.),.5),l*l),a*(.12+.55*l+.33*f));}
 vec3 sph(float la,float lo){float a=radians(la);float o=radians(lo-175.)+.3*sin(uTime*.1);return vec3(cos(a)*sin(o),sin(a),cos(a)*cos(o))*1.2;}
 vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
  c=vec4(WH,.5);s=1.;
  if(ty<3.5){
-  float ro=A.w;vec3 d=rY(A.xyz,uTime*.08);s=.78+.42*smoothstep(-1.,1.,d.z);
+  float ro=A.w;vec3 q=A.xyz;q.x+=.01*sin(uTime*.8+B.w*50.);q.y+=.008*cos(uTime*.6+B.w*37.);
   float side=step(.5,B.y);
   bool tr=(ro>.5&&ro<1.5)||(ro>2.5&&side<.5);
-  vec3 T1=vec3(1.15,.62,0.);vec3 C1=vec3(1.15,-.62,0.);vec3 E1=vec3(-1.,0.,-.3);
-  if(ty<.5){c=shade(PC,.95,d);return d*1.3;}
+  vec3 E1=vec3(-1.15,0.,-.3);vec3 T1=vec3(.4,0.,0.);vec3 C1=vec3(1.55,0.,0.);vec3 sE=vec3(1.,2.,1.);vec3 sS=vec3(.55,1.3,1.);
+  if(ty<.5){c=vec4(PC,.48);return q*vec3(1.9,2.3,1.);}
   if(ty<1.5){
-   if(ro<.5){c=shade(PC,.55,d);return E1+d;}
-   if(ro>2.5){float u=fract(B.x+uTime*.11);float w=s5(u);float b=sin(u*3.14159);
-    vec3 p=mix(E1+d,(side<.5?T1:C1)+d*.42,w);p.z+=b*.35;p.y+=b*.14*(side<.5?1.:-1.);
-    c=vec4(mix(PC,side<.5?BL:GC,w),.8*b);return p;}
-   if(tr){c=shade(BL,1.,d);return T1+d*.42;}
-   c=shade(GC,.9,d);return C1+d*.42;
+   if(ro<.5){c=vec4(PC,.3);return E1+q*sE;}
+   if(ro>2.5){float u=fract(B.x+uTime*.16);float w=s5(u);float b=sin(u*3.14159);
+    vec3 p=mix(E1+q*sE,(side<.5?T1:C1)+q*sS,w);p.y+=b*.38;p.z+=b*.2;
+    c=vec4(mix(PC,side<.5?BL:GC,w),.75*b);return p;}
+   if(tr){c=vec4(BL,.75);return T1+q*sS;}
+   c=vec4(GC,.6);return C1+q*sS;
   }
   if(ty<2.5){
-   if(ro<.5){c=shade(PC,.14,d);return vec3(-1.9,.25,-1.6)+d*.8;}
-   if(tr){c=shade(BL,1.,d);return vec3(.75,0.,0.)+d*.503;}
-   c=shade(GC,.85,d);return vec3(-.5,0.,0.)+d*.66;
+   float y0=-1.15;
+   if(ro<.5){if(B.x<.12){c=vec4(WH,.32);s=.8;return vec3(-1.+2.1*fract(B.x*8.33),y0,0.);}c=vec4(PC,0.);return E1+q*sE;}
+   if(tr){c=vec4(BL,.8);return vec3(.55,y0+.58*1.7,0.)+q*vec3(.62,.58,1.);}
+   c=vec4(GC,.6);return vec3(-.45,y0+1.7,0.)+q*vec3(.62,1.,1.);
   }
-  float g=B.x;float ph=fract(uTime/9.);float am=1.-s5(ph/.62);
+  float g=B.x;float ph=fract(uTime/7.);float am=1.-s5(ph/.62);
   float kp=clamp(.62+am*.34*sin(ph*23.),0.,1.);float ki=clamp(.4+am*.3*sin(ph*17.),0.,1.);
   float v=exp(-((kp-.62)*(kp-.62)/.06+(ki-.4)*(ki-.4)/.08));
   vec3 P0=vec3(-1.6,.55,0.);vec3 I0=vec3(-1.6,-.3,0.);float TW=2.2;
   if(g<.28){bool ip=g>=.14;float u=fract(g/.14);float bu=ip?.4:.62;float nt=1.-step(.014,abs(u-bu));
    c=nt>.5?vec4(BL,.6):vec4(GC,.42);s=nt>.5?.9:.8;
    return (ip?I0:P0)+vec3((nt>.5?bu:u)*TW,(fract(g*977.)-.5)*(nt>.5?.18:.014),0.);}
-  if(g<.44){bool ip=g>=.36;vec3 cn=(ip?I0:P0)+vec3((ip?ki:kp)*TW,0.,.05);c=shade(mix(WH,PALE,v),.42,d);return cn+d*.12;}
-  vec3 col=mix(GC,BL,smoothstep(.15,.8,v));col=mix(col,PALE,smoothstep(.9,1.,v)*.6);
-  float rr=.2+.38*v;c=shade(col,clamp(rr*rr/.34,.14,1.),d);return vec3(1.3,.12,0.)+d*rr;
+  if(g<.44){bool ip=g>=.36;vec3 cn=(ip?I0:P0)+vec3((ip?ki:kp)*TW,0.,.05);c=vec4(mix(WH,PALE,v),.4);return cn+q*vec3(.1,.24,1.);}
+  float hh=.3+1.5*v;vec3 col=mix(GC,BL,smoothstep(.15,.8,v));col=mix(col,PALE,smoothstep(.9,1.,v)*.5);
+  c=vec4(col,clamp(hh/1.5,.3,1.)*.7);return vec3(1.3,-.85+hh*.5,0.)+q*vec3(.5,hh,1.);
  }
  if(ty<4.5){
   float k=A.z;
