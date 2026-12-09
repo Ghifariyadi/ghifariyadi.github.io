@@ -33,7 +33,7 @@ const go=i=>slides[i].scrollIntoView({behavior:RM?'auto':'smooth'});
 slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';
  b.setAttribute('aria-label',(s.getAttribute('aria-label')||($('h1,h2',s)||{}).textContent||'Slide '+(i+1)).trim());
  b.dataset.index=String(i).padStart(2,'0');b.addEventListener('click',()=>go(i));tk.appendChild(b)});
-const tks=$('button',tk);
+const tks=$$('button',tk);
 // A real chapter counter, not a simulated business KPI.
 const hud=document.createElement('div');hud.className='motion-hud';hud.setAttribute('aria-hidden','true');
 hud.innerHTML='<span class="mh-k">INDEX</span><span class="mh-count"><span>0</span><span class="mh-window"><span class="mh-reel">'+Array.from({length:NS},(_,i)=>'<span>'+i+'</span>').join('')+'</span></span></span><span class="mh-total"> / '+String(NS-1).padStart(2,'0')+'</span>';
@@ -63,7 +63,7 @@ const spring=dt=>{
 const RV=slides.map(s=>$$('.name,.l1,.who,.step>*,.ttl,.rows>div,.copy,.links,.foot,.hint',s));
 RV.forEach(l=>l.forEach((e,j)=>{e.classList.add('rv');e.style.setProperty('--i',j)}));
 // Reveal words as a typographic cascade; preserve text, spaces, and accessible headings.
-if(!RM)$('.name,.ttl,.step>b,.l1').forEach(el=>{
+if(!RM)$$('.name,.ttl,.step>b,.l1').forEach(el=>{
  if(el.childElementCount)return;
  const raw=el.textContent,parts=raw.split(/( +)/);
  if(parts.length<2)return;
@@ -84,7 +84,7 @@ const paintText=now=>{
  const dt=lastTxt?Math.min(.1,(now-lastTxt)/1000):0;lastTxt=now;
  const c=Math.round(sT);if(c!==cand){cand=c;candAt=now}
  if(now>=textGate&&cand!==cur&&(RM||now-candAt>STAGGER_HOLD))setCur(cand);
- if(window.paintAllocationSolver)window.paintAllocationSolver(now,cur===3);
+ if(window.paintAllocationSolver){try{window.paintAllocationSolver(now,cur===3)}catch(err){console.warn('Solver error:',err);window.paintAllocationSolver=null;}}
  for(let i=0;i<NS;i++){let o,y=0;
   if(i===cur){if(!arrived&&Math.abs(sT-i)<.02)arrived=true;
    if(arrived){const d=sT-i;o=clamp(1-Math.abs(d)*TEXT_FADE);y=RM?0:-d*TEXT_DRIFT}else o=1}
@@ -401,14 +401,17 @@ try{
   gl.uniformMatrix3fv(U.uRot,false,Rm);gl.uniform1f(U.uK,K);gl.uniform1f(U.uAsp,asp);gl.uniform2f(U.uOff,OX,OY);gl.uniform1f(U.uPx,dpr);gl.uniform1f(U.uSz,port?2.25:2.7);gl.uniform2f(U.uMs,ms[0],ms[1]);
   gl.drawArrays(gl.POINTS,0,N);
   paintLabels();paintText(now);
-  requestAnimationFrame(frame);
+  html.dataset.deckLive='1';
+  requestAnimationFrame(safeFrame);
  };
+ const safeFrame=now=>{try{frame(now)}catch(err){console.warn('WebGL frame failed:',err);html.classList.add('nogl');requestAnimationFrame(textOnly);}};
+ const textOnly=now=>{sC=sT;paintText(now);html.dataset.deckLive='1';requestAnimationFrame(textOnly)};
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1;ms=[tmx,-tmy]});
  document.addEventListener('pointerleave',()=>{tmx=tmy=0;ms=[9,9]});
  ok=true;html.classList.add('ready');
  textGate=performance.now()+(RM?0:900);
  if(!RM){const t0=performance.now(),run=now=>{intro=clamp((now-t0)/(INTRO*1000));if(intro<1)requestAnimationFrame(run)};requestAnimationFrame(run)}
- requestAnimationFrame(frame);
+ requestAnimationFrame(safeFrame);
 }catch(err){html.classList.add('nogl');console.warn('WebGL off, showing text only:',err.message)}
-if(!ok){const loop=now=>{sC=sT;paintText(now);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+if(!ok){const loop=now=>{sC=sT;paintText(now);html.dataset.deckLive='1';requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 })();
