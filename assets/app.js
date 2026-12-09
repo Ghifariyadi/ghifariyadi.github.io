@@ -218,7 +218,7 @@ const ST=[
   {t:'compare outcomes',p:[0,1.35,0],window:[3.6,12]},
   {t:'illustrative lift',p:[.95,.98,0],c:'a',window:[5,12]},
   {t:'illustration · not observed data',p:[0,-1.5,0],c:'dimc'}]},
- {g:'search',ty:3,cam:{ax:.14,ay:0,sw:.07,off:[.32,.01],offP:[0,.10],k:1.08,kP:1.05},L:[]},
+ {g:'search',ty:3,cam:{ax:.14,ay:0,sw:.07,off:[.32,.01],offP:[0,.22],k:1.08,kP:1.18,capP:.68},L:[]},
  {g:'globe',ty:4,cam:{ax:.3,ay:0,sw:0,off:[.34,0],offP:[0,.28],k:1.05,kP:1.55},
   L:[{t:'Jakarta · 2020–26',p:t=>sph(-6.2,106.8,t,1.21),c:'k',al:'r'},{t:'Berkeley · now',p:t=>sph(37.87,-122.27,t,1.21),c:'a',al:'l'}]},
  {g:'glyph',ty:5,cam:{ax:.03,ay:0,sw:.03,off:[.34,0],offP:[0,.33],k:.92,kP:1.33},L:glyphLabels},
@@ -428,7 +428,7 @@ try{
  ST.forEach((s,si)=>s.L.forEach(l=>{const e=document.createElement('span');e.className='lbl '+(l.c||'')+(l.al?' '+l.al:'');e.textContent=l.t;lab.appendChild(e);LBL.push({e,si,j:LBL.filter(q=>q.si===si).length,p:l.p,window:l.window,al:l.al||'c',on:false,w:0})}));
 
  const rot=(ax,ay)=>{const cx=Math.cos(ax),sx=Math.sin(ax),cy=Math.cos(ay),sy=Math.sin(ay);return new Float32Array([cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy])};
- const camOf=(c,t,port)=>({ax:c.ax,ay:c.ay+c.sw*Math.sin(t*.11),ox:(port?c.offP:c.off)[0],oy:(port?c.offP:c.off)[1],k:port?asp*c.kP:c.k});
+ const camOf=(c,t,port)=>({ax:c.ax,ay:c.ay+c.sw*Math.sin(t*.11),ox:(port?c.offP:c.off)[0],oy:(port?c.offP:c.off)[1],k:port?asp*Math.min(c.kP,c.capP?c.capP/asp:Infinity):c.k});
  let Rm=rot(0,0),K=1,OX=0,OY=0;
  const proj=p=>{const x=Rm[0]*p[0]+Rm[3]*p[1]+Rm[6]*p[2],y=Rm[1]*p[0]+Rm[4]*p[1]+Rm[7]*p[2],z=6-(Rm[2]*p[0]+Rm[5]*p[1]+Rm[8]*p[2]),cx=x*2.2/z*K/asp+OX,cy=y*2.2/z*K+OY;return[(cx+1)/2*W,(1-cy)/2*H]};
  let stageIndex=-1,segTime=0,expTime=0;
