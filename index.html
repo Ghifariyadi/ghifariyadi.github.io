@@ -642,17 +642,17 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 
 /* Three representative users, rotating behavioral metrics, then three segments. */
 #s-understand .in{justify-content:flex-end}
-#s-understand .behavior-scene{--cycle:14s;--metric-h:62px;position:absolute;top:50%;left:42%;right:4%;height:clamp(280px,53vh,430px);transform:translateY(-50%);pointer-events:none;isolation:isolate}
+#s-understand .behavior-scene{--cycle:7.2s;--orbit-rx:clamp(38px,4.2vw,66px);--orbit-ry:clamp(49px,5vw,70px);position:absolute;top:50%;left:42%;right:4%;height:clamp(280px,53vh,430px);transform:translateY(-50%);pointer-events:none;isolation:isolate}
 .behavior-stage{position:absolute;inset:10% 0 13%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,18px)}
 .behavior-column{position:relative;color:var(--segment-color);min-width:0}
 .profile-individual,.profile-segment{position:absolute;inset:0;display:flex;align-items:center;flex-direction:column}
-.profile-individual{opacity:0;justify-content:center;gap:16px}
-.profile-metric-window{height:var(--metric-h);width:100%;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent)}
-.profile-metric-track{width:100%;transform:translate3d(0,0,0)}
-.profile-metric{height:var(--metric-h);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;text-align:center}
-.profile-metric strong{font:550 clamp(17px,2.05vw,31px)/1.1 var(--f);letter-spacing:-.045em;color:#EDF1F5;font-variant-numeric:tabular-nums;white-space:nowrap}
-.profile-metric span{font:400 clamp(10px,.93vw,13px)/1.2 var(--f);color:#A4ADB8;text-wrap:balance}
-.profile-figure{display:block;width:clamp(48px,6.5vw,91px);height:auto;overflow:visible}
+.profile-individual{opacity:0;justify-content:center;gap:5px}
+.profile-orbit{position:relative;width:100%;height:calc(2 * var(--orbit-ry) + 28px);flex:none}
+.orbit-guide{position:absolute;left:50%;top:50%;width:calc(2 * var(--orbit-rx));height:calc(2 * var(--orbit-ry));border:1px solid rgba(160,185,205,.12);border-radius:50%;transform:translate(-50%,-50%)}
+.profile-metric{position:absolute;left:50%;top:50%;width:60px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;white-space:nowrap;transform:translate(-50%,-50%);will-change:transform}
+.profile-metric strong{font:550 clamp(10px,1.13vw,16px)/1.1 var(--f);letter-spacing:-.035em;color:#EDF1F5;font-variant-numeric:tabular-nums}
+.profile-metric span{font:400 clamp(8px,.7vw,10px)/1.1 var(--f);color:#A4ADB8;letter-spacing:-.025em}
+.profile-figure{display:block;width:clamp(42px,5.2vw,74px);height:auto;overflow:visible}
 .profile-segment{opacity:1;justify-content:center;gap:19px}
 .segment-heading{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
 .segment-heading strong{font:550 clamp(17px,1.7vw,25px)/1.2 var(--f);letter-spacing:-.035em;color:var(--segment-color)}
@@ -665,7 +665,7 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 .behavior-note{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:11px;color:#929290}
 .js #s-understand .profile-segment,.js #s-understand .phase-segment{opacity:0}
 .js #s-understand.on .profile-individual{animation:individual-phase var(--cycle) ease both infinite}
-.js #s-understand.on .profile-metric-track{animation:metric-profile-roll var(--cycle) cubic-bezier(.3,.75,.3,1) both infinite}
+.js #s-understand.on .profile-metric{animation:metric-orbit 3.6s linear infinite;animation-delay:var(--orbit-delay)}
 .js #s-understand.on .profile-segment{animation:segment-phase var(--cycle) ease both infinite}
 .js #s-understand.on .segment-figure{animation:crowd-appear var(--cycle) cubic-bezier(.2,.8,.2,1) both infinite;animation-delay:calc(var(--j)*.08s)}
 .js #s-understand.on .phase-profile{animation:phase-one var(--cycle) ease both infinite}
@@ -676,13 +676,19 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
  64%{opacity:0;transform:translateY(9px) scale(.68)}
  100%{opacity:0;transform:translateY(9px) scale(.68)}
 }
-@keyframes metric-profile-roll{
- 0%,10%{transform:translateY(0)}
- 13%,19%{transform:translateY(calc(-1 * var(--metric-h)))}
- 22%,28%{transform:translateY(calc(-2 * var(--metric-h)))}
- 31%,37%{transform:translateY(calc(-3 * var(--metric-h)))}
- 40%,46%{transform:translateY(calc(-4 * var(--metric-h)))}
- 49%,64%,100%{transform:translateY(calc(-5 * var(--metric-h)))}
+@keyframes metric-orbit{
+ 0%,100%{transform:translate(-50%,-50%) translate(0,calc(-1 * var(--orbit-ry)))}
+ 8.333%{transform:translate(-50%,-50%) translate(calc(.5 * var(--orbit-rx)),calc(-.866 * var(--orbit-ry)))}
+ 16.667%{transform:translate(-50%,-50%) translate(calc(.866 * var(--orbit-rx)),calc(-.5 * var(--orbit-ry)))}
+ 25%{transform:translate(-50%,-50%) translate(var(--orbit-rx),0)}
+ 33.333%{transform:translate(-50%,-50%) translate(calc(.866 * var(--orbit-rx)),calc(.5 * var(--orbit-ry)))}
+ 41.667%{transform:translate(-50%,-50%) translate(calc(.5 * var(--orbit-rx)),calc(.866 * var(--orbit-ry)))}
+ 50%{transform:translate(-50%,-50%) translate(0,var(--orbit-ry))}
+ 58.333%{transform:translate(-50%,-50%) translate(calc(-.5 * var(--orbit-rx)),calc(.866 * var(--orbit-ry)))}
+ 66.667%{transform:translate(-50%,-50%) translate(calc(-.866 * var(--orbit-rx)),calc(.5 * var(--orbit-ry)))}
+ 75%{transform:translate(-50%,-50%) translate(calc(-1 * var(--orbit-rx)),0)}
+ 83.333%{transform:translate(-50%,-50%) translate(calc(-.866 * var(--orbit-rx)),calc(-.5 * var(--orbit-ry)))}
+ 91.667%{transform:translate(-50%,-50%) translate(calc(-.5 * var(--orbit-rx)),calc(-.866 * var(--orbit-ry)))}
 }
 @keyframes segment-phase{
  0%,60%{opacity:0;transform:translateY(7px) scale(.97)}
@@ -697,12 +703,13 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 @keyframes phase-one{0%{opacity:0}5%,57%{opacity:1}64%,100%{opacity:0}}
 @keyframes phase-two{0%,61%{opacity:0}70%,94%{opacity:1}100%{opacity:0}}
 @media(max-width:720px){
- #s-understand .behavior-scene{--metric-h:54px;left:var(--pad);right:var(--pad);top:15%;height:46%;transform:none}
+ #s-understand .behavior-scene{--orbit-rx:clamp(24px,8.1vw,43px);--orbit-ry:clamp(36px,11vw,52px);left:var(--pad);right:var(--pad);top:15%;height:46%;transform:none}
  .behavior-stage{inset:10% 0 12%;gap:6px}
- .profile-individual{gap:12px}
- .profile-metric strong{font-size:clamp(16px,4.3vw,23px)}
- .profile-metric span{font-size:10px}
- .profile-figure{width:clamp(44px,13vw,59px)}
+ .profile-individual{gap:2px}
+ .profile-metric{width:43px}
+ .profile-metric strong{font-size:clamp(9px,2.6vw,12px)}
+ .profile-metric span{font-size:8px}
+ .profile-figure{width:clamp(34px,10vw,48px)}
  .profile-segment{gap:13px}
  .segment-heading strong{font-size:16px}
  .segment-heading span{font-size:10px;max-width:13ch}
@@ -712,13 +719,14 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
  #s-understand .step{margin-top:auto}
 }
 @media(max-width:720px) and (max-height:650px){
- #s-understand .behavior-scene{top:13%;height:43%;--metric-h:48px}
- .profile-figure{width:40px}
+ #s-understand .behavior-scene{top:13%;height:43%;--orbit-ry:34px;--orbit-rx:28px}
+ .profile-figure{width:30px}
  .segment-figure{width:19px}
- .profile-individual,.profile-segment{gap:8px}
+ .profile-individual{gap:0}.profile-segment{gap:8px}
  .segment-heading span{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){
+ .js #s-understand.on .profile-metric{animation:none}
  .js #s-understand .profile-individual,.js #s-understand.on .profile-individual,.js #s-understand .phase-profile,.js #s-understand.on .phase-profile{animation:none;opacity:0}
  .js #s-understand .profile-segment,.js #s-understand.on .profile-segment,.js #s-understand .phase-segment,.js #s-understand.on .phase-segment,.js #s-understand.on .segment-figure{animation:none;opacity:1;transform:none}
 }
@@ -769,11 +777,11 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 
  <section class="slide" id="s-understand" aria-label="Understand user behavior">
   <div class="in">
-   <div class="behavior-scene" role="img" aria-label="Illustrative app user profiling: three representative users have different monthly visits, use-case diversity, order conversion, order value, peak activity, and recency. Similar users are grouped into segments A, B, and C: frequent multi-purpose, routine single-purpose, and occasional exploratory.">
+   <div class="behavior-scene" role="img" aria-label="Illustrative app user profiling: three representative users have six simultaneous clockwise-orbiting metrics: monthly visits, use-case diversity, order conversion, order value, peak activity, and recency. Similar users are grouped into segments A, B, and C: frequent multi-purpose, routine single-purpose, and occasional exploratory.">
     <div class="behavior-stage">
      <div class="behavior-column" style="--segment-color:#B8D8EF;--column-delay:0s">
       <div class="profile-individual">
-       <div class="profile-metric-window"><div class="profile-metric-track"><div class="profile-metric"><strong>24</strong><span>visits / month</span></div><div class="profile-metric"><strong>4</strong><span>use cases</span></div><div class="profile-metric"><strong>62%</strong><span>sessions with orders</span></div><div class="profile-metric"><strong>$18</strong><span>average order value</span></div><div class="profile-metric"><strong>Weekdays</strong><span>peak activity</span></div><div class="profile-metric"><strong>1 day ago</strong><span>last active</span></div></div></div>
+       <div class="profile-orbit"><div class="orbit-guide" aria-hidden="true"></div><div class="profile-metric" style="--orbit-delay:0.0s"><strong>24</strong><span>visits/mo</span></div><div class="profile-metric" style="--orbit-delay:-0.6s"><strong>4</strong><span>use cases</span></div><div class="profile-metric" style="--orbit-delay:-1.2s"><strong>62%</strong><span>conversion</span></div><div class="profile-metric" style="--orbit-delay:-1.8s"><strong>$18</strong><span>avg. order</span></div><div class="profile-metric" style="--orbit-delay:-2.4s"><strong>Weekdays</strong><span>peak activity</span></div><div class="profile-metric" style="--orbit-delay:-3.0s"><strong>1d ago</strong><span>last active</span></div></div>
        <svg class="profile-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg>
       </div>
       <div class="profile-segment">
@@ -783,7 +791,7 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
      </div>
      <div class="behavior-column" style="--segment-color:#D4D7DB;--column-delay:0.1s">
       <div class="profile-individual">
-       <div class="profile-metric-window"><div class="profile-metric-track"><div class="profile-metric"><strong>12</strong><span>visits / month</span></div><div class="profile-metric"><strong>1</strong><span>use case</span></div><div class="profile-metric"><strong>48%</strong><span>sessions with orders</span></div><div class="profile-metric"><strong>$11</strong><span>average order value</span></div><div class="profile-metric"><strong>Weekdays</strong><span>peak activity</span></div><div class="profile-metric"><strong>2 days ago</strong><span>last active</span></div></div></div>
+       <div class="profile-orbit"><div class="orbit-guide" aria-hidden="true"></div><div class="profile-metric" style="--orbit-delay:0.0s"><strong>12</strong><span>visits/mo</span></div><div class="profile-metric" style="--orbit-delay:-0.6s"><strong>1</strong><span>use case</span></div><div class="profile-metric" style="--orbit-delay:-1.2s"><strong>48%</strong><span>conversion</span></div><div class="profile-metric" style="--orbit-delay:-1.8s"><strong>$11</strong><span>avg. order</span></div><div class="profile-metric" style="--orbit-delay:-2.4s"><strong>Weekdays</strong><span>peak activity</span></div><div class="profile-metric" style="--orbit-delay:-3.0s"><strong>2d ago</strong><span>last active</span></div></div>
        <svg class="profile-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg>
       </div>
       <div class="profile-segment">
@@ -793,7 +801,7 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
      </div>
      <div class="behavior-column" style="--segment-color:#9DADC0;--column-delay:0.2s">
       <div class="profile-individual">
-       <div class="profile-metric-window"><div class="profile-metric-track"><div class="profile-metric"><strong>3</strong><span>visits / month</span></div><div class="profile-metric"><strong>2</strong><span>use cases</span></div><div class="profile-metric"><strong>20%</strong><span>sessions with orders</span></div><div class="profile-metric"><strong>$25</strong><span>average order value</span></div><div class="profile-metric"><strong>Weekends</strong><span>peak activity</span></div><div class="profile-metric"><strong>12 days ago</strong><span>last active</span></div></div></div>
+       <div class="profile-orbit"><div class="orbit-guide" aria-hidden="true"></div><div class="profile-metric" style="--orbit-delay:0.0s"><strong>3</strong><span>visits/mo</span></div><div class="profile-metric" style="--orbit-delay:-0.6s"><strong>2</strong><span>use cases</span></div><div class="profile-metric" style="--orbit-delay:-1.2s"><strong>20%</strong><span>conversion</span></div><div class="profile-metric" style="--orbit-delay:-1.8s"><strong>$25</strong><span>avg. order</span></div><div class="profile-metric" style="--orbit-delay:-2.4s"><strong>Weekends</strong><span>peak activity</span></div><div class="profile-metric" style="--orbit-delay:-3.0s"><strong>12d ago</strong><span>last active</span></div></div>
        <svg class="profile-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg>
       </div>
       <div class="profile-segment">
