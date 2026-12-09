@@ -68,7 +68,8 @@ const spring=dt=>{
  sC=o;if(Math.abs(sC-sT)<1e-4&&Math.abs(sV)<1e-3){sC=sT;sV=0}};
 
 /* text: fixed layers. The one you leave fades and drifts with raw scroll; the one you reach reveals line by line */
-const RV=slides.map(s=>$$('.name,.l1,.who,.step>*,.ttl,.rows>div,.copy,.links,.foot,.hint',s));
+const RV=slides.map(s=>$$('.name,.l1,.who,.step>*,.ttl,.rows>div,.copy,.links,.foot,.hint,.skill-stack,.skill-theatre,.globe-hint',s));
+const skillPause=$('#skill-pause');if(skillPause)skillPause.addEventListener('click',()=>{const paused=skillPause.getAttribute('aria-pressed')!=='true';skillPause.setAttribute('aria-pressed',String(paused));skillPause.textContent=paused?'Play':'Pause';$('#skill-reel').classList.toggle('paused',paused);});
 RV.forEach(l=>l.forEach((e,j)=>{e.classList.add('rv');e.style.setProperty('--i',j)}));
 // Reveal words as a typographic cascade; preserve text, spaces, and accessible headings.
 if(!RM)$$('.name,.ttl,.step>b,.l1').forEach(el=>{
@@ -195,7 +196,7 @@ function glyphs(){
  return st}
 
 /* where each label sits, per slide */
-const sph=(la,lo,t,r)=>{const a=la*Math.PI/180,o=(lo-175)*Math.PI/180+.3*Math.sin(t*.1);return[Math.cos(a)*Math.sin(o)*r,Math.sin(a)*r,Math.cos(a)*Math.cos(o)*r]};
+const sph=(la,lo,t,r)=>{const a=la*Math.PI/180,o=(lo-175)*Math.PI/180;return[Math.cos(a)*Math.sin(o)*r,Math.sin(a)*r,Math.cos(a)*Math.cos(o)*r]};
 const glyphLabels=GLYPH.map((g,i)=>({t:g[0],p:[CELLS[i][0],CELLS[i][1]-.36,0]}));
 const iv=CELLS[5];['Z','X','Y'].forEach((t,i)=>glyphLabels.push({t,p:[iv[0]+[-.38,0,.38][i]*SX,iv[1]+.02,0],c:'k'}));
 const ST=[
@@ -222,7 +223,7 @@ const ST=[
  {g:'search',ty:3,cam:{ax:.14,ay:0,sw:.07,off:[.32,.01],offP:[0,.22],k:1.08,kP:1.18,capP:.68},L:[]},
  {g:'globe',ty:4,cam:{ax:.3,ay:0,sw:0,off:[.34,0],offP:[0,.43],k:1.05,kP:1.23,capP:.64},
   L:[{t:'CGK',p:t=>sph(-6.12556,106.65583,t,1.21),c:'k',al:'r'},{t:'SFO',p:t=>sph(37.61889,-122.375,t,1.21),c:'a',al:'l'}]},
- {g:'glyph',ty:5,cam:{ax:.03,ay:0,sw:.03,off:[.34,0],offP:[0,.33],k:.92,kP:1.33},L:glyphLabels},
+ {g:'balls',ty:5,cam:{ax:.03,ay:0,sw:.03,off:[.34,0],offP:[0,.22],k:.92,kP:1.1},L:[]},
  {g:'balls',ty:0,cam:{ax:.2,ay:.1,sw:.06,off:[.36,0],offP:[0,.5],k:.9,kP:.8},L:[]}];
 
 const VS=`precision highp float;
@@ -254,7 +255,7 @@ vec4 shade(vec3 col,float a,vec3 d){
  light=mix(light,vec3(.92,.97,1.),spec*.48);
  return vec4(min(light,vec3(1.)),a*(.14+.48*key+.29*front+.09*rim));
 }
-vec3 sph(float la,float lo){float a=radians(la);float o=radians(lo-175.)+.3*sin(uTime*.1);return vec3(cos(a)*sin(o),sin(a),cos(a)*cos(o))*1.2;}
+vec3 sph(float la,float lo){float a=radians(la);float o=radians(lo-175.);return vec3(cos(a)*sin(o),sin(a),cos(a)*cos(o))*1.2;}
 vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
  c=vec4(WH,.5);s=1.;
  if(ty<3.5){
@@ -373,6 +374,7 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
   float ph=fract(uTime*.5+A.y*.5);float a=A.x*6.2832;float r=.045+.06*ph;c=vec4(A.y<.5?WH:BL,.95*(1.-ph*.7));s=1.;
   return cen*1.01+(t1*cos(a)+t2*sin(a))*r;
  }
+ if(ty<5.5){vec3 p=rY(A.xyz,uTime*.12)*1.5;c=vec4(vec3(.25,.43,.62),.12);s=.62;return p;}
  float cc=A.w;s=.95;
  if(cc<.5)c=vec4(GR,.55);else if(cc<1.5)c=vec4(BL,.85);else if(cc<2.5)c=vec4(WH,.72);else if(cc<3.5)c=vec4(GR,0.);else if(cc<4.5)c=vec4(GR,.2);else c=vec4(BL,.3);
  return A.xyz;
@@ -455,6 +457,15 @@ try{
  let Rm=rot(0,0),K=1,OX=0,OY=0;
  const proj=p=>{const x=Rm[0]*p[0]+Rm[3]*p[1]+Rm[6]*p[2],y=Rm[1]*p[0]+Rm[4]*p[1]+Rm[7]*p[2],z=6-(Rm[2]*p[0]+Rm[5]*p[1]+Rm[8]*p[2]),cx=x*2.2/z*K/asp+OX,cy=y*2.2/z*K+OY;return[(cx+1)/2*W,(1-cy)/2*H]};
  let stageIndex=-1,segTime=0,expTime=0;
+ let globeYaw=0,globeVelocity=0,globeIdle=0,drag=null;
+ const globeDrag=$('#globe-drag');
+ if(globeDrag){
+  globeDrag.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,time:e.timeStamp,active:false};globeVelocity=0;globeIdle=0;});
+  globeDrag.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.active){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){drag=null;return;}if(Math.abs(dx)<7)return;drag.active=true;globeDrag.setPointerCapture(e.pointerId);globeDrag.classList.add('dragging');}const delta=e.clientX-drag.last,dt=Math.max(10,e.timeStamp-drag.time);globeYaw+=delta*.009;globeVelocity=clamp(delta*.009*1000/dt,-2.2,2.2);drag.last=e.clientX;drag.time=e.timeStamp;});
+  const endDrag=e=>{if(!drag||e.pointerId!==drag.id)return;if(e.type==='pointercancel'||e.timeStamp-drag.time>100)globeVelocity=0;drag=null;globeIdle=0;globeDrag.classList.remove('dragging');};
+  for(const type of ['pointerup','pointercancel','lostpointercapture','pointerleave'])globeDrag.addEventListener(type,endDrag);
+  globeDrag.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();globeYaw+=(e.key==='ArrowLeft'?-.3:.3);globeVelocity=0;globeIdle=0;}});
+ }
  // Lightweight solid aircraft mesh, projected and shaded in a high-DPI 2D canvas.
  const plane=document.createElement('canvas');
  const planeSize=72,planeDpr=Math.min(3,Math.max(2,devicePixelRatio||1));
@@ -541,10 +552,12 @@ try{
   spring(dt);
   const si=Math.round(sT);if(si!==stageIndex){stageIndex=si;if(si===1)segTime=RM?8.8:0;if(si===2)expTime=RM?7:0;}
   if(!RM&&Math.abs(sT-si)<.15){if(si===1)segTime=(segTime+dt)%10.9;if(si===2)expTime=Math.min(9.5,expTime+dt);}
+  if(si===4){if(!drag&&!RM){globeIdle+=dt;globeYaw+=globeVelocity*dt;globeVelocity*=Math.exp(-dt*3.8);if(globeIdle>2.2)globeYaw+=dt*.045;}}else if(drag){drag=null;globeDrag?.classList.remove('dragging');}
   const pk=1-Math.exp(-dt*PARALLAX);mx+=(tmx-mx)*pk;my+=(tmy-my)*pk;
   const i=Math.min(NS-2,Math.floor(sC)),f=clamp(sC-i),port=asp<1,A=camOf(ST[i].cam,T,port),B=camOf(ST[i+1].cam,T,port);
   const cf=s5(f),sweep=RM?0:Math.sin(Math.PI*cf);
-  Rm=rot(lerp(A.ax,B.ax,cf)+my*.065+sweep*.045,lerp(A.ay,B.ay,cf)+mx*.16+sweep*.10);
+  const globeWeight=1-s5(Math.abs(sC-4));
+  Rm=rot(lerp(A.ax,B.ax,cf)+my*.065+sweep*.045,lerp(A.ay,B.ay,cf)+mx*.16+sweep*.10+globeYaw*globeWeight);
   K=lerp(A.k,B.k,cf)*(1.-.035*sweep);OX=lerp(A.ox,B.ox,cf);OY=lerp(A.oy,B.oy,cf);
   gl.clear(gl.COLOR_BUFFER_BIT);bind(0,GEO[ST[i].g]);bind(1,GEO[ST[i+1].g]);
   gl.uniform1f(U.uTy0,ST[i].ty);gl.uniform1f(U.uTy1,ST[i+1].ty);gl.uniform1f(U.uMix,f);gl.uniform1f(U.uTime,T);gl.uniform1f(U.uIntro,intro);gl.uniform1f(U.uSeg,segTime);gl.uniform1f(U.uExp,expTime);gl.uniform1f(U.uSolve,window.allocationPhase||0);
