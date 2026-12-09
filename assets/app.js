@@ -200,18 +200,18 @@ const glyphLabels=GLYPH.map((g,i)=>({t:g[0],p:[CELLS[i][0],CELLS[i][1]-.36,0]}))
 const iv=CELLS[5];['Z','X','Y'].forEach((t,i)=>glyphLabels.push({t,p:[iv[0]+[-.38,0,.38][i]*SX,iv[1]+.02,0],c:'k'}));
 const ST=[
  {g:'balls',ty:0,cam:{ax:.12,ay:0,sw:.06,off:[.32,-.04],offP:[0,-.09],k:1.05,kP:1.12},L:[]},
- {g:'balls',ty:1,cam:{ax:.06,ay:0,sw:.018,off:[.30,.06],offP:[0,.20],k:1.06,kP:1.35},
+ {g:'balls',ty:1,cam:{ax:0,ay:0,sw:0,off:[.30,.06],offP:[0,.26],k:1.06,kP:.94,capP:.57},
   L:[
-   {t:'01 / trip distance',p:[0,1.65,0],c:'k',window:[0,3.2]},
-   {t:'short',p:[-1.45,-.91,0],window:[0,6.4]},{t:'medium',p:[0,-.91,0],window:[0,6.4]},{t:'long',p:[1.45,-.91,0],window:[0,6.4]},
-   {t:'02 / use case',p:[0,1.65,0],c:'k',window:[3.2,6.4]},
-   {t:'commuter',p:[-1.94,.79,0],al:'r',window:[3.2,9.6]},{t:'airport',p:[-1.94,0,0],al:'r',window:[3.2,9.6]},{t:'leisure',p:[-1.94,-.79,0],al:'r',window:[3.2,9.6]},
-   {t:'03 / price sensitivity',p:[0,1.65,0],c:'k',window:[6.4,9.6]},
-   {t:'low · medium · high',p:[0,-1.3,0],c:'a',window:[6.4,9.6]},
-   {t:'04 / response to price',p:[0,1.65,0],c:'k',window:[9.6,17]},
-   {t:'illustrative breakpoint',p:[.30,.17,0],c:'a pin',al:'l',window:[9.6,17]},
-   {t:'price change →',p:[0,-1.4,0],window:[9.6,17]},
-   {t:'illustrative · not observed data',p:[0,-1.82,0],c:'dimc'}]},
+   {t:'01 / trip distance',p:[0,1.55,0],c:'k',window:[0,2.15]},
+   {t:'short',p:[-1.35,-.83,0],window:[.75,2.15]},{t:'medium',p:[0,-.83,0],window:[.75,2.15]},{t:'long',p:[1.35,-.83,0],window:[.75,2.15]},
+   {t:'02 / use case',p:[0,1.55,0],c:'k',window:[2.15,4.1]},
+   {t:'commuter',p:[-1.83,.72,0],al:'r',window:[2.85,4.1]},{t:'airport',p:[-1.83,0,0],al:'r',window:[2.85,4.1]},{t:'leisure',p:[-1.83,-.72,0],al:'r',window:[2.85,4.1]},
+   {t:'03 / price sensitivity',p:[0,1.55,0],c:'k',window:[4.1,5.85]},
+   {t:'low · medium · high',p:[0,-1.12,0],c:'a',window:[4.75,5.85]},
+   {t:'04 / response to price',p:[0,1.55,0],c:'k',window:[5.85,9.65]},
+   {t:'response',p:[-1.62,1.13,0],al:'l',window:[6.65,9.65]},
+   {t:'price change →',p:[0,-1.32,0],window:[6.65,9.65]},
+   {t:'inflection point',p:[.27,.04,0],c:'a pin',al:'l',window:[7.85,9.65]}]},
  {g:'balls',ty:2,cam:{ax:.08,ay:0,sw:.025,off:[.27,.06],offP:[0,.16],k:1.1,kP:1.3},
   L:[{t:'control',p:[-.95,-1.02,0],c:'pin'},{t:'treatment',p:[.95,-1.02,0],c:'a pin'},
   {t:'random assignment',p:[0,1.35,0],window:[0,3.6]},
@@ -263,32 +263,61 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
   vec3 T1=vec3(1.15,.62,0.);vec3 C1=vec3(1.15,-.62,0.);vec3 E1=vec3(-1.,0.,-.3);
   if(ty<.5){c=shade(spectral(d,uTime),.95,d);return d*1.3;}
   if(ty<1.5){
-   // Stable, synthetic characteristics: three distances, three use cases, three sensitivity levels.
    float ix=floor(min(B.x,.9999)*3.);float iy=floor(min(B.y,.9999)*3.);float iz=floor(min(B.w,.9999)*3.);
    float u=uSeg;
-   float a1=s5((u-.10)/1.4),a2=s5((u-3.25)/1.25),a3=s5((u-6.45)/1.25),a4=s5((u-9.65)/1.7);
-   vec3 p1=vec3((ix-1.)*1.45,0.,0.)+d*.59;
-   vec3 p2=vec3((ix-1.)*1.45,(1.-iy)*.79,0.)+d*.30;
-   vec3 p3=vec3((ix-1.)*1.45,(1.-iy)*.79,(iz-1.)*.60)+d*.21;
-   vec3 cold=vec3(.10,.30,.58),med=vec3(.18,.55,.90),hot=vec3(.58,.84,1.);
+   float a1=s5(u/.85),a2=s5((u-2.15)/.82),a3=s5((u-4.10)/.78),a4=s5((u-5.85)/.85);
+   float reset=s5((u-9.65)/1.25);
+   vec3 p1=vec3((ix-1.)*1.35,0.,0.)+d*.51;
+   vec3 p2=vec3((ix-1.)*1.35,(1.-iy)*.72,0.)+d*.24;
+   vec3 p3=vec3((ix-1.)*1.35,(1.-iy)*.72,(iz-1.)*.52)+d*.17;
+   vec3 cold=vec3(.21,.44,.71),med=vec3(.35,.67,.97),hot=vec3(.76,.91,1.);
    vec3 group=ix<.5?cold:ix<1.5?med:hot;
    vec3 sens=iz<.5?cold:iz<1.5?med:hot;
-   vec3 p=mix(d*1.30,p1,a1);
+   vec3 p=mix(d*1.25,p1,a1);
    p.z+=sin(a1*3.14159265)*.22*sin(B.w*6.28318);
-   p=mix(p,p2,a2);p.z+=sin(a2*3.14159265)*.30*cos(B.w*6.28318);
-   p=mix(p,p3,a3);p.x+=sin(a3*3.14159265)*.13*sin(B.x*12.56636);
+   p=mix(p,p2,a2);p.z+=sin(a2*3.14159265)*.29*cos(B.w*6.28318);
+   p=mix(p,p3,a3);p.x+=sin(a3*3.14159265)*.15*sin(B.x*12.56636);
    vec3 co=mix(spectral(d,uTime),group,a1);co=mix(co,sens,a3);
-   // Three conceptual response curves; an example threshold is highlighted, not inferred.
-   float x=(B.x*2.-1.)*1.90;
-   float knee=.25;float response=max(0.,x-knee);
-   float y=.54-iz*.42-(.10+iz*.13)*x-(.05+iz*.28)*response;
-   vec3 ribbon=vec3(x,y,(iz-1.)*.24)+(d*.032);
-   float marker=step(.92,B.y);
-   if(marker>.5){ribbon=vec3(knee,mix(-1.05,1.06,B.x),-.12)+d*.012;}
-   p=mix(p,ribbon,a4);p.z+=sin(a4*3.14159265)*.30*cos(B.w*6.28318);co=mix(co,marker>.5?vec3(.84,.95,1.):sens,a4);
-   float pulse=.85+.15*sin(uTime*2.4);
-   c=shade(co,.82,d);c.a=mix(c.a,marker>.5?.22:.55+iz*.11,a4)*mix(1.,pulse,a3*step(1.5,iz));
-   s=mix(.80,marker>.5?.65:1.05,a4);return p;
+   // Illustrative logistic response curves: the steepest curve has its true
+   // inflection at x=.27, where its second derivative changes sign.
+   float xx=mix(-1.58,1.58,B.x);
+   float mid=iz<.5?.87:iz<1.5?.57:.27;
+   float steep=iz<.5?1.05:iz<1.5?2.0:4.6;
+   float yy=1.02-2.04/(1.+exp(-steep*(xx-mid)));
+   vec3 target=vec3(xx,yy,0.)+d*.018;
+   float scan=mix(-1.58,.27,s5((u-6.55)/1.30));
+   float locked=s5((u-7.85)/.42);
+   float role=B.y;
+   float ca=iz<1.5?.32:.92;
+   float pointSize=iz<1.5?.77:1.12;
+   vec3 cc=iz<1.5?mix(cold,med,iz):hot;
+   if(role>.965){
+    float theta=B.x*6.2831853;
+    float rr=.095+.030*sin(uTime*4.);
+    target=vec3(.27+rr*cos(theta),rr*sin(theta),.025);
+    cc=vec3(.95,.98,1.);ca=locked*.9;pointSize=1.20;
+   }else if(role>.925){
+    target=vec3(scan,mix(-1.05,1.05,B.x),.012);
+    cc=vec3(.73,.88,1.);ca=.23+.38*locked;pointSize=.68;
+   }else if(role>.885){
+    target=role>.905?vec3(mix(-1.62,1.62,B.x),-1.09,-.03):vec3(-1.62,mix(-1.09,1.12,B.x),-.03);
+    cc=vec3(.38,.48,.60);ca=.31;pointSize=.63;
+   }else{
+    float flash=exp(-pow((xx-scan)*11.,2.))*(1.-locked);
+    cc=mix(cc,vec3(.95,.98,1.),flash*.8);
+    ca=min(1.,ca+flash*.30);
+    pointSize+=flash*.42;
+   }
+   p=mix(p,target,a4);
+   p.z+=sin(a4*3.14159265)*.29*cos(B.w*6.28318);
+   c=shade(co,.90,d);
+   c=mix(c,vec4(cc,ca),a4);
+   s=mix(.95,pointSize,a4);
+   // Smoothly reassemble the original population, so the loop never jumps.
+   p=mix(p,d*1.25,reset);
+   c=mix(c,shade(spectral(d,uTime),.90,d),reset);
+   s=mix(s,.95,reset);
+   return p;
   }
   if(ty<2.5){
    // Assign a synthetic population at random; then illustrate a change in the treated outcome.
@@ -441,8 +470,8 @@ try{
  const frame=now=>{
   const dt=Math.min(.08,last?(now-last)/1000:0);last=now;if(!RM)T+=dt;
   spring(dt);
-  const si=Math.round(sT);if(si!==stageIndex){stageIndex=si;if(si===1)segTime=RM?12:0;if(si===2)expTime=RM?7:0;}
-  if(!RM&&Math.abs(sT-si)<.15){if(si===1)segTime=Math.min(15.5,segTime+dt);if(si===2)expTime=Math.min(9.5,expTime+dt);}
+  const si=Math.round(sT);if(si!==stageIndex){stageIndex=si;if(si===1)segTime=RM?8.8:0;if(si===2)expTime=RM?7:0;}
+  if(!RM&&Math.abs(sT-si)<.15){if(si===1)segTime=(segTime+dt)%10.9;if(si===2)expTime=Math.min(9.5,expTime+dt);}
   const pk=1-Math.exp(-dt*PARALLAX);mx+=(tmx-mx)*pk;my+=(tmy-my)*pk;
   const i=Math.min(NS-2,Math.floor(sC)),f=clamp(sC-i),port=asp<1,A=camOf(ST[i].cam,T,port),B=camOf(ST[i+1].cam,T,port);
   const cf=s5(f),sweep=RM?0:Math.sin(Math.PI*cf);
