@@ -165,20 +165,20 @@ button{font:inherit;color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .hero-copy{max-width:min(38ch,44vw);text-wrap:initial;line-height:1.24}
 .hero-line{display:block}
-.metric-line{display:flex;align-items:center;justify-content:space-between;gap:.35em;min-height:1.34em;white-space:nowrap}
+.metric-line{display:flex;align-items:center;justify-content:flex-start;gap:.32em;min-height:1.34em;white-space:nowrap}
 .metric-line>span:first-child{flex:none}
-.metric-window{flex:1;min-width:0;height:1.34em;overflow:hidden;position:relative;text-align:right;mask-image:linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent)}
+.metric-window{flex:0 1 auto;width:max-content;min-width:0;height:1.34em;overflow:hidden;position:relative;text-align:left;mask-image:linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent)}
 .metric-reel{display:flex;flex-direction:column;transform:translate3d(0,0,0)}
 .metric-reel>span{display:block;flex:none;height:1.34em;line-height:1.34em;font-size:inherit;letter-spacing:-.045em;white-space:nowrap;color:#F4F4F3;text-shadow:0 1px 0 #909090,0 2px 9px #0a0a0b}
-.js .metric-reel{animation:metric-roll 16s infinite both;animation-play-state:paused;will-change:transform}
+.js .metric-reel{animation:metric-roll 8.5s infinite both;animation-play-state:paused;will-change:transform}
 .js #s0.on .metric-reel{animation-play-state:running}
 .js #s0.on .metric-line.is-paused .metric-reel{animation-play-state:paused}
 @keyframes metric-roll{
- 0%,15%{transform:translate3d(0,0,0)}
- 20%,35%{transform:translate3d(0,-16.6666667%,0)}
- 40%,55%{transform:translate3d(0,-33.3333333%,0)}
- 60%,75%{transform:translate3d(0,-50%,0)}
- 80%,95%{transform:translate3d(0,-66.6666667%,0)}
+ 0%,13%{transform:translate3d(0,0,0)}
+ 20%,33%{transform:translate3d(0,-16.6666667%,0)}
+ 40%,53%{transform:translate3d(0,-33.3333333%,0)}
+ 60%,73%{transform:translate3d(0,-50%,0)}
+ 80%,93%{transform:translate3d(0,-66.6666667%,0)}
  100%{transform:translate3d(0,-83.3333333%,0)}
 }
 .metric-reel{animation-timing-function:cubic-bezier(.65,0,.19,1)}
@@ -207,9 +207,13 @@ button{font:inherit;color:inherit}
 @media print{.js .metric-reel{animation:none!important;transform:none!important}.metric-toggle{display:none}.step b,.ttl,.step b.kin-type .kin-word,.ttl.kin-type .kin-word{color:#eee;background:none;filter:none}}
 
 /* A tiny physical impulse on the verb accompanies each metric change. */
-.js .move-word{display:inline-block;animation:move-impulse 3.2s cubic-bezier(.2,.8,.2,1) infinite both;animation-play-state:paused}
+.js .move-word{display:inline-block;animation:move-impulse 1.7s cubic-bezier(.22,.85,.22,1) infinite both;animation-play-state:paused;transform-origin:100% 60%}
 .js #s0.on .move-word{animation-play-state:running}
 .js #s0.on .metric-line.is-paused .move-word{animation-play-state:paused}
-@keyframes move-impulse{0%,73%,100%{transform:translate3d(0,0,0)}83%{transform:translate3d(3px,0,0)}}
+@keyframes move-impulse{0%,58%,100%{transform:translate3d(0,0,0)}68%{transform:translate3d(-.25em,.10em,0) rotate(-5deg) scale(.94)}83%{transform:translate3d(.10em,-.16em,0) rotate(5deg) scale(1.10)}94%{transform:translate3d(-.025em,.025em,0) rotate(-1deg)}}
 @media(max-width:370px){.metric-window{font-size:clamp(14px,4.4vw,17px)}}
 @media(prefers-reduced-motion:reduce){.js .move-word{animation:none!important}}
+
+/* Keep the metric adjacent to the verb at every viewport; the reel reserves only its longest label. */
+.metric-line{width:max-content;max-width:100%;gap:.32em}.metric-toggle{margin-left:2px;opacity:.34}.metric-reel>span{white-space:nowrap}.metric-window{max-width:100%}.hero-copy{max-width:min(38ch,44vw)}
+@media(max-width:720px){.hero-copy{max-width:100%;width:min(100%,350px)}.metric-line{gap:.28em}.metric-window{font-size:clamp(13px,4.2vw,18px)}.metric-toggle{width:14px;margin-left:0}}
