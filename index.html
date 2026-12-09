@@ -784,7 +784,7 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 #s0 .hero-copy .metric-line{display:inline-flex!important;flex:0 0 auto;flex-flow:row nowrap!important;align-items:center;gap:.27em;width:max-content;max-width:none;padding:0;white-space:nowrap!important;min-height:1.34em}
 #s0 .hero-copy .metric-window{flex:none;width:max-content;max-width:none}
 #s0 .hero-copy .hero-tail{display:block!important;white-space:nowrap}
-@media(max-width:720px){#s0 .hero-copy{font-size:clamp(9px,3.05vw,16px);letter-spacing:-.045em;width:100%;max-width:none;line-height:1.42}#s0 .hero-copy .hero-opening{gap:.24em}#s0 .hero-copy .metric-line{gap:.24em}}
+@media(max-width:720px){#s0 .hero-copy{font-size:clamp(13px,4.2vw,20px);letter-spacing:-.045em;width:100%;max-width:none;line-height:1.28}#s0 .hero-copy .hero-opening{gap:.24em}#s0 .hero-copy .metric-line{gap:.24em}}
 </style>
 </head>
 <body>
@@ -959,5 +959,17 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
  </section>
 </main>
 
+<script>
+(()=>{const hero=document.querySelector('#s0 .hero-copy'),row=hero?.querySelector('.hero-opening');if(!hero||!row)return;
+const mobile=matchMedia('(max-width:720px)');
+function fitHeadline(){
+ if(!mobile.matches){hero.style.removeProperty('font-size');return;}
+ hero.style.fontSize='22px';
+ const available=hero.clientWidth-9,needed=row.getBoundingClientRect().width;
+ if(available>0&&needed>0)hero.style.fontSize=Math.min(22,Math.floor(220*available/needed)/10)+'px';
+}
+fitHeadline();document.fonts?.ready.then(fitHeadline);window.addEventListener('resize',fitHeadline,{passive:true});
+})();
+</script>
 </body>
 </html>
