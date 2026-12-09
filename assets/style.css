@@ -172,7 +172,7 @@ button{font:inherit;color:inherit}
 .metric-reel>span{display:block;flex:none;height:1.34em;line-height:1.34em;font-size:inherit;letter-spacing:-.045em;white-space:nowrap;color:#F4F4F3;text-shadow:0 1px 0 #909090,0 2px 9px #0a0a0b}
 .js .metric-reel{animation:metric-roll 16s infinite both;animation-play-state:paused;will-change:transform}
 .js #s0.on .metric-reel{animation-play-state:running}
-.js #s0.on .metric-line:hover .metric-reel,.js #s0.on .metric-line:focus-within .metric-reel,.js #s0.on .metric-line.is-paused .metric-reel{animation-play-state:paused}
+.js #s0.on .metric-line.is-paused .metric-reel{animation-play-state:paused}
 @keyframes metric-roll{
  0%,15%{transform:translate3d(0,0,0)}
  20%,35%{transform:translate3d(0,-16.6666667%,0)}
@@ -205,3 +205,11 @@ button{font:inherit;color:inherit}
 @media(min-width:721px) and (max-width:1000px){.hero-copy{max-width:48vw;font-size:clamp(19px,2.5vw,24px)}}
 @media(prefers-reduced-motion:reduce){.js .metric-reel{animation:none!important;transform:none!important}.metric-toggle{display:none}.js .kin-word,.js .past .kin-word,.js .on .kin-word{transform:none!important}}
 @media print{.js .metric-reel{animation:none!important;transform:none!important}.metric-toggle{display:none}.step b,.ttl,.step b.kin-type .kin-word,.ttl.kin-type .kin-word{color:#eee;background:none;filter:none}}
+
+/* A tiny physical impulse on the verb accompanies each metric change. */
+.js .move-word{display:inline-block;animation:move-impulse 3.2s cubic-bezier(.2,.8,.2,1) infinite both;animation-play-state:paused}
+.js #s0.on .move-word{animation-play-state:running}
+.js #s0.on .metric-line.is-paused .move-word{animation-play-state:paused}
+@keyframes move-impulse{0%,73%,100%{transform:translate3d(0,0,0)}83%{transform:translate3d(3px,0,0)}}
+@media(max-width:370px){.metric-window{font-size:clamp(14px,4.4vw,17px)}}
+@media(prefers-reduced-motion:reduce){.js .move-word{animation:none!important}}
