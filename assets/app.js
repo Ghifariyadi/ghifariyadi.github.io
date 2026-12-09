@@ -141,6 +141,18 @@ function searchField(){
  return st;
 }
 /* 4: the globe, Jakarta to Berkeley */
+// Homepage globe: geographic point cloud only, no airport route or city markers.
+function worldGlobe(){
+ const st=mk(),R=rng(91),ord=perm(R),land=[],sea=[];
+ const M=Math.ceil(N*4.1),nL=Math.round(N*.86),nO=N-nL;
+ for(let k=0;k<M;k++){
+  const y=1-2*(k+.5)/M,la=Math.asin(y)*57.2957795,lo=((k*137.507764)%360)-180;
+  (isLand(la,lo)?land:sea).push([la,lo]);
+ }
+ for(let k=0;k<nL;k++){const p=land[Math.floor(k*land.length/nL)];put(st,ord[k],p[0],p[1],0,0,0,0,0)}
+ for(let k=0;k<nO;k++){const p=sea[Math.floor(k*sea.length/nO)];put(st,ord[nL+k],p[0],p[1],1,0,0,0,0)}
+ return st;
+}
 function globe(){
  const st=mk(),R=rng(19),ord=perm(R);let n=0;
  const nL=Math.round(N*.6),nO=Math.round(N*.1),nArc=Math.round(N*.12),nP=N-nL-nO-nArc,p2=Math.ceil(nP/2);
@@ -200,7 +212,7 @@ const sph=(la,lo,t,r)=>{const a=la*Math.PI/180,o=(lo-175)*Math.PI/180;return[Mat
 const glyphLabels=GLYPH.map((g,i)=>({t:g[0],p:[CELLS[i][0],CELLS[i][1]-.36,0]}));
 const iv=CELLS[5];['Z','X','Y'].forEach((t,i)=>glyphLabels.push({t,p:[iv[0]+[-.38,0,.38][i]*SX,iv[1]+.02,0],c:'k'}));
 const ST=[
- {g:'balls',ty:0,cam:{ax:.12,ay:0,sw:.06,off:[.32,-.04],offP:[0,-.09],k:1.05,kP:1.12},L:[]},
+ {g:'world',ty:6,cam:{ax:.13,ay:0,sw:.03,off:[.32,-.04],offP:[0,-.09],k:1.05,kP:1.12},L:[]},
  {g:'balls',ty:1,cam:{ax:0,ay:0,sw:0,off:[.30,.06],offP:[0,.26],k:1.06,kP:.94,capP:.57},
   L:[
    {t:'01 / order value',p:[0,1.55,0],c:'k',window:[0,2.15]},
@@ -212,7 +224,7 @@ const ST=[
    {t:'04 / response to price',p:[0,1.55,0],c:'k',window:[5.85,9.65]},
    {t:'conversion',p:[-1.62,1.13,0],al:'l',window:[6.65,9.65]},
    {t:'price change →',p:[0,-1.32,0],window:[6.65,9.65]},
-   {t:'inflection point',p:[.27,.04,0],c:'a pin',al:'l',window:[7.85,9.65]}]},
+   {t:'response threshold',p:[-0.20766,0.86100,0],c:'a pin',al:'l',window:[7.85,9.65]}]},
  {g:'balls',ty:2,cam:{ax:.04,ay:0,sw:.012,off:[.27,.06],offP:[0,.23],k:1.1,kP:1.12,capP:.62},
   L:[{t:'control',p:[-.95,-.89,0],c:'pin',window:[1.5,12]},{t:'treatment',p:[.95,-.89,0],c:'a pin',window:[1.5,12]},
   {t:'random assignment',p:[0,1.48,0],window:[0,2.25]},
@@ -280,14 +292,16 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
    p=mix(p,p2,a2);p.z+=sin(a2*3.14159265)*.29*cos(B.w*6.28318);
    p=mix(p,p3,a3);p.x+=sin(a3*3.14159265)*.15*sin(B.x*12.56636);
    vec3 co=mix(spectral(d,uTime),group,a1);co=mix(co,sens,a3);
-   // Illustrative logistic response curves: the steepest curve has its true
-   // inflection at x=.27, where its second derivative changes sign.
+   // Illustrative decreasing logistic curves; the highlighted threshold is defined
+   // as the first 10% decline across the steepest curve's full response range.
    float xx=mix(-1.58,1.58,B.x);
    float mid=iz<.5?.87:iz<1.5?.57:.27;
    float steep=iz<.5?1.05:iz<1.5?2.0:4.6;
    float yy=1.02-2.04/(1.+exp(-steep*(xx-mid)));
    vec3 target=vec3(xx,yy,0.)+d*.018;
-   float scan=mix(-1.58,.27,s5((u-6.55)/1.30));
+   float threshold=.27-log(9.)/4.6;
+   float thresholdY=1.02-2.04*.1;
+   float scan=mix(-1.58,threshold,s5((u-6.55)/1.30));
    float locked=s5((u-7.85)/.42);
    float role=B.y;
    float ca=iz<1.5?.32:.92;
@@ -296,7 +310,7 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
    if(role>.965){
     float theta=B.x*6.2831853;
     float rr=.095+.030*sin(uTime*4.);
-    target=vec3(.27+rr*cos(theta),rr*sin(theta),.025);
+    target=vec3(threshold+rr*cos(theta),thresholdY+rr*sin(theta),.025);
     cc=vec3(.95,.98,1.);ca=locked*.9;pointSize=1.20;
    }else if(role>.925){
     target=vec3(scan,mix(-1.05,1.05,B.x),.012);
@@ -375,6 +389,17 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
   return cen*1.01+(t1*cos(a)+t2*sin(a))*r;
  }
  if(ty<5.5){vec3 p=rY(A.xyz,uTime*.12)*1.5;c=vec4(vec3(.25,.43,.62),.12);s=.62;return p;}
+ if(ty<6.5){
+  vec3 p=rY(sph(A.x,A.y),uTime*.105+1.25)*1.10;
+  float front=smoothstep(-.75,.8,p.z/1.32);
+  if(A.z<.5){
+   vec3 col=mix(vec3(.24,.40,.62),vec3(.64,.82,.97),front);
+   c=vec4(col,.23+.68*front);s=.72+.27*front;
+  }else{
+   c=vec4(vec3(.30,.48,.66),.032+.075*front);s=.48;
+  }
+  return p;
+ }
  float cc=A.w;s=.95;
  if(cc<.5)c=vec4(GR,.55);else if(cc<1.5)c=vec4(BL,.85);else if(cc<2.5)c=vec4(WH,.72);else if(cc<3.5)c=vec4(GR,0.);else if(cc<4.5)c=vec4(GR,.2);else c=vec4(BL,.3);
  return A.xyz;
@@ -441,7 +466,7 @@ try{
  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
  const GEO={};
  const up=st=>{const mkb=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b};return{A:mkb(st.A),B:mkb(st.B)}};
- GEO.balls=up(balls());GEO.globe=up(globe());GEO.glyph=up(glyphs());GEO.search=up(searchField());
+ GEO.balls=up(balls());GEO.world=up(worldGlobe());GEO.globe=up(globe());GEO.glyph=up(glyphs());GEO.search=up(searchField());
  const AL={a0:gl.getAttribLocation(pr,'a0'),b0:gl.getAttribLocation(pr,'b0'),a1:gl.getAttribLocation(pr,'a1'),b1:gl.getAttribLocation(pr,'b1')};
  for(const k in AL)gl.enableVertexAttribArray(AL[k]);
  const U={};['uTy0','uTy1','uMix','uTime','uIntro','uSeg','uExp','uSolve','uRot','uK','uAsp','uOff','uPx','uSz','uMs'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
