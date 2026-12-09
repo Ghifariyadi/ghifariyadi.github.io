@@ -762,6 +762,13 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 }
 @media(prefers-reduced-motion:reduce){#s0 .hero-atmosphere{transition:none}}
 @media print{#s0 .hero-atmosphere{display:none}}
+
+.hd .home-symbol{display:inline-grid;place-items:center;width:44px;height:44px;min-width:44px;padding:0;border:0;background:transparent;color:#EDEDEA;transition:color .25s ease,transform .25s ease;text-decoration:none}
+.hd .home-symbol svg{width:29px;height:29px;flex:none;opacity:.92}
+.hd .home-symbol:hover{color:#B2D7F5;transform:translateY(-1px)}
+.hd .home-symbol:active{transform:scale(.92)}
+.hd .home-symbol:focus-visible{outline:1px solid #B2D7F5;outline-offset:3px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.hd .home-symbol{transition:none}}
 </style>
 </head>
 <body>
@@ -769,7 +776,7 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 <div class="labels" id="labels" aria-hidden="true"></div>
 
 <header class="hd">
- <a class="brand home-action" href="#s0" aria-label="Back to home"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9 10 3.5 16.5 9v7.5H12v-5H8v5H3.5z"/></svg><span>ghif</span></a>
+ <a class="brand home-action home-symbol" href="#s0" aria-label="Back to home" title="Home"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.1 16 4l12 10.1M7.5 11.2v15h6v-8h5v8h6v-15"/></svg></a>
  <nav class="act header-actions" aria-label="Links"><a class="b header-contact" href="#s6"><span>Contact</span><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10h10.5m-4.5-4.5 4.5 4.5-4.5 4.5"/></svg></a></nav>
 </header>
 <nav class="ticks" id="ticks" aria-label="Slides"></nav>
