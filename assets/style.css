@@ -1,9 +1,9 @@
 /* VOICE    a data scientist's deck, one idea per slide
    IDEA     one city of trips that becomes an experiment, a result, a lever, a journey and a toolbox
    PICTURE  a single WebGL scene behind every slide, morphing as you scroll
-   COLOUR   near-black, bone text, grey for control, cobalt for treated
+   COLOUR   near-black, bone text, grey for control, lime for treated
    TYPE     Schibsted Grotesk + IBM Plex Mono. Sans only. */
-:root{color-scheme:dark;--bg:#0A0A0B;--ink:#EDEDEA;--mute:rgba(237,237,234,.62);--dim:rgba(237,237,234,.42);--rule:rgba(237,237,234,.15);--acc:#8C9DFF;
+:root{color-scheme:dark;--bg:#0A0A0B;--ink:#EDEDEA;--mute:rgba(237,237,234,.62);--dim:rgba(237,237,234,.42);--rule:rgba(237,237,234,.15);--acc:#C4EA8F;
  --f:"Schibsted Grotesk","Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
  --pad:clamp(18px,4vw,56px);--hh:64px;--sh:0 0 22px rgba(10,10,11,.92),0 0 6px rgba(10,10,11,.92)}
@@ -180,3 +180,24 @@ button{font:inherit;color:inherit}
 @media(max-width:720px) and (max-height:650px){.sol-note{display:none}.sol-head{margin-bottom:3px}.sol-objective{margin-bottom:5px}.sol-kpi>strong{font-size:26px}.sol-foot{margin-top:4px}.sol-chart{max-height:135px}.sol-alloc{margin-bottom:6px}#s3 .step{gap:3px}}
 @media(prefers-reduced-motion:reduce){.js .solver,.js .on .solver,.sol-bar,.sol-progress,.sol-marker,.sol-best-marker{transition:none!important}}
 @media print{.solver,.js .solver,.js .on .solver{position:static;transform:none;opacity:1;margin-bottom:24px}}
+
+/* Minimal solver: continuous motion, no artificial dollar amounts. */
+.sol-kpis{gap:24px;margin-bottom:24px}
+.sol-kpi>strong{font-variant-numeric:tabular-nums;letter-spacing:-.04em;min-width:4ch}
+.sol-kpi>small{font:10px/1.4 var(--mono);color:var(--dim)}
+.sol-body{grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.sol-bars .sol-bar-track{height:4px}
+.sol-bar,.sol-progress{transition:none}
+.sol-bar{background:#a8d879}
+.sol-checklist{display:grid;gap:12px}
+.sol-check{display:flex;align-items:center;gap:8px;font:12px/1.4 var(--mono);color:var(--dim);transition:color .25s}
+.sol-check i{display:grid;place-items:center;border:1px solid currentColor;border-radius:2px;width:15px;height:15px;flex:none;font-style:normal}
+.sol-check i::after{content:'✓';opacity:0;transform:scale(.7);transition:opacity .22s,transform .25s}
+.sol-check.passed{color:#CBFF55}
+.sol-check.passed i::after{opacity:1;transform:scale(1)}
+.sol-status{font-size:11px}
+.sol-complete .sol-status{letter-spacing:.12em}
+.sol-complete .sol-progress{box-shadow:0 0 8px #a8d87980}
+.sol-note{font-size:10px}
+@media(max-width:720px){.sol-body{gap:12px}.sol-checklist{gap:9px}.sol-check{font-size:10px}.sol-check i{width:13px;height:13px}.sol-kpis{margin-bottom:12px;gap:12px}.sol-kpi>small{font-size:9px}.sol-note{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.sol-check,.sol-check i::after{transition:none}}
