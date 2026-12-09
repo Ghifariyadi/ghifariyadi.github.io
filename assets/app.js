@@ -149,9 +149,9 @@ const sph=(la,lo,t,r)=>{const a=la*Math.PI/180,o=(lo-175)*Math.PI/180+.3*Math.si
 const glyphLabels=GLYPH.map((g,i)=>({t:g[0],p:[CELLS[i][0],CELLS[i][1]-.36,0]}));
 const iv=CELLS[5];['Z','X','Y'].forEach((t,i)=>glyphLabels.push({t,p:[iv[0]+[-.38,0,.38][i]*SX,iv[1]+.02,0],c:'k'}));
 const ST=[
- {g:'balls',ty:0,cam:{ax:.12,ay:0,sw:.06,off:[.32,-.04],offP:[0,-.02],k:1.05,kP:1.35},L:[]},
+ {g:'balls',ty:0,cam:{ax:.12,ay:0,sw:.06,off:[.32,-.04],offP:[0,-.09],k:1.05,kP:1.12},L:[]},
  {g:'balls',ty:1,cam:{ax:.1,ay:-.12,sw:.05,off:[.26,0],offP:[-.1,.08],k:1.02,kP:.92},
-  L:[{t:'treatment group',p:[1.64,.62,0],c:'a pin',al:'l'},{t:'control group',p:[1.64,-.62,0],c:'pin',al:'l'},{t:'picked at random',p:[.05,1.12,0]}]},
+  L:[{t:'group A',p:[1.64,.62,0],c:'a pin',al:'l'},{t:'group B',p:[1.64,-.62,0],c:'pin',al:'l'},{t:'compare behaviors',p:[.05,1.12,0]}]},
  {g:'balls',ty:2,cam:{ax:.08,ay:.08,sw:.04,off:[.26,.02],offP:[0,.12],k:1.12,kP:1.35},
   L:[{t:'what would have happened',p:[-.5,.86,0]},{t:'with the intervention',p:[.75,.72,0],c:'a'},{t:'illustration',p:[.15,-.92,0],c:'dimc'}]},
  {g:'balls',ty:3,cam:{ax:.1,ay:-.06,sw:.04,off:[.27,0],offP:[0,.1],k:1.02,kP:1.12},
@@ -177,6 +177,7 @@ const vec3 PC=vec3(.78,.8,.86);
 vec3 rY(vec3 d,float a){float c=cos(a);float s=sin(a);return vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);}
 const vec3 LD=vec3(-.46,.56,.69);
 float lt(vec3 d){return max(dot(normalize(d),LD),0.);}
+vec3 spectral(vec3 d,float t){vec3 n=normalize(d);float w=.5+.5*sin(3.6*n.x+2.4*n.y+1.8*n.z+t*.23);float q=.5+.5*sin(4.0*n.y-2.2*n.z+t*.16);vec3 c=mix(vec3(.24,.39,1.),vec3(.62,.25,.97),w);c=mix(c,vec3(.12,.9,.97),smoothstep(.2,.95,q)*smoothstep(-.45,.7,n.x));return mix(c,vec3(1.,.53,.64),.48*smoothstep(.5,1.,-n.y)*w);}
 vec4 shade(vec3 col,float a,vec3 d){float l=lt(d);float f=smoothstep(-.4,1.,d.z);return vec4(mix(col*.55,mix(col,vec3(1.),.5),l*l),a*(.12+.55*l+.33*f));}
 vec3 sph(float la,float lo){float a=radians(la);float o=radians(lo-175.)+.3*sin(uTime*.1);return vec3(cos(a)*sin(o),sin(a),cos(a)*cos(o))*1.2;}
 vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
@@ -186,12 +187,12 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
   float side=step(.5,B.y);
   bool tr=(ro>.5&&ro<1.5)||(ro>2.5&&side<.5);
   vec3 T1=vec3(1.15,.62,0.);vec3 C1=vec3(1.15,-.62,0.);vec3 E1=vec3(-1.,0.,-.3);
-  if(ty<.5){c=shade(PC,.95,d);return d*1.3;}
+  if(ty<.5){c=shade(spectral(d,uTime),.95,d);return d*1.3;}
   if(ty<1.5){
-   if(ro<.5){c=shade(PC,.55,d);return E1+d;}
+   if(ro<.5){c=shade(spectral(d,uTime),.64,d);return E1+d;}
    if(ro>2.5){float u=fract(B.x+uTime*.16);float w=s5(u);float b=sin(u*3.14159);
     vec3 p=mix(E1+d,(side<.5?T1:C1)+d*.42,w);p.z+=b*.35;p.y+=b*.14*(side<.5?1.:-1.);
-    c=vec4(mix(PC,side<.5?BL:GC,w),.8*b);return p;}
+    c=vec4(mix(spectral(d,uTime),side<.5?BL:GC,w),.8*b);return p;}
    if(tr){c=shade(BL,1.,d);return T1+d*.42;}
    c=shade(GC,.9,d);return C1+d*.42;
   }
