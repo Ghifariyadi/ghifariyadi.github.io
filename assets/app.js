@@ -215,7 +215,7 @@ const iv=CELLS[5];['Z','X','Y'].forEach((t,i)=>glyphLabels.push({t,p:[iv[0]+[-.3
 const ST=[
  {g:'world',ty:6,cam:{ax:.13,ay:0,sw:.03,off:[.32,-.04],offP:[0,-.09],k:1.05,kP:1.12},L:[]},
  {g:'balls',ty:7,cam:{ax:0,ay:0,sw:0,off:[0,0],offP:[0,0],k:.12,kP:.12},L:[]},
- {g:'balls',ty:0,cam:{ax:.12,ay:0,sw:.06,off:[.32,-.04],offP:[0,.24],k:1.05,kP:1.12,capP:.65},L:[]},
+ {g:'balls',ty:7,cam:{ax:.04,ay:0,sw:0,off:[.32,.04],offP:[0,.25],k:.8,kP:.8},L:[]},
  {g:'balls',ty:1,cam:{ax:0,ay:0,sw:0,off:[.30,.06],offP:[0,.26],k:1.06,kP:.94,capP:.57},
   L:[
    {t:'01 / order value',p:[0,1.55,0],c:'k',window:[0,2.15]},
