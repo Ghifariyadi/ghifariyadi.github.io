@@ -321,6 +321,16 @@ body{font-optical-sizing:auto}
  .skill-face small,.skill-pause{display:none}
 }
 @media print{.globe-drag,.skill-pause{display:none}.skill-theatre{position:static;transform:none;height:auto}.skill-reel{display:grid;grid-template-columns:repeat(2,1fr);height:auto}.js .skill-face,.skill-face{position:static;opacity:1;animation:none;transform:none}.skill-face strong{font-size:16px}}
+
+/* Keep positioned visual elements anchored when their reveal class becomes active. */
+@media(min-width:721px) and (prefers-reduced-motion:no-preference){#s5 .skill-theatre.rv{transform:translateY(-50%)}}
+@media(max-width:720px){#s5 .skill-theatre.rv{transform:none}}
+#s4 .globe-hint.rv{transform:translateX(-50%)}
+html:not(.js) #s5 .skill-theatre, .nogl #s5 .skill-theatre{position:static;transform:none;height:auto;width:100%;order:2}
+html:not(.js) #s5 .skill-reel,.nogl #s5 .skill-reel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;height:auto}
+html:not(.js) #s5 .skill-face,.nogl #s5 .skill-face{position:static;animation:none;transform:none;opacity:1;display:block;text-align:left}
+html:not(.js) #s5 .skill-face strong,.nogl #s5 .skill-face strong{font-size:14px}
+html:not(.js) #s5 .skill-face small,.nogl #s5 .skill-face small,html:not(.js) #s5 .skill-pause,.nogl #s5 .skill-pause{display:none}
 </style>
 </head>
 <body>
