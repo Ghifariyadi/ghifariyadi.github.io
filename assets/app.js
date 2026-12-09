@@ -117,6 +117,40 @@ function balls(){
   put(st,ord[n],Math.cos(a)*rr*sh,y*sh,Math.sin(a)*rr*sh,q<.62?0:q<.77?1:q<.92?2:3,R(),R(),0)}
  return st}
 
+/* 3: three-dimensional feasible allocation lattice, based on the same synthetic grid as the readouts. */
+function searchField(){
+ const st=mk(),R=rng(113),ord=perm(R);
+ const source=window.allocationField;
+ if(!source)return st;
+ const grid=source.grid,win=source.final.v;
+ const coord=v=>[-1.30+2.6*v[0]/source.limit,-1.0+2.2*v[2]/source.limit,-1.05+2.2*v[1]/source.limit];
+ const best=coord(win);
+ let n=0;
+ // Every discrete candidate appears once; the remaining particles form the coordinate frame and optimum marker.
+ for(const q of grid){
+  const p=coord(q.v);
+  put(st,ord[n++],p[0],p[1],p[2],q.profit>=0?1:0,(q.orders-1000)/1000,q.profit/1800,0);
+ }
+ const corners=[coord([0,0,0]),coord([source.limit,0,0]),coord([0,source.limit,0]),coord([0,0,source.limit])];
+ const edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+ const nEdge=Math.floor((N-grid.length)*.22);
+ for(let j=0;j<nEdge;j++){
+  const e=edges[j%6],u=Math.floor(j/6)/Math.max(1,Math.floor(nEdge/6)-1);
+  const p=corners[e[0]].map((v,k)=>lerp(v,corners[e[1]][k],clamp(u)));
+  put(st,ord[n++],p[0],p[1],p[2],2,0,0,0);
+ }
+ // A second sparse set of points extends the candidate sampling into a luminous volume.
+ const nCloud=Math.floor((N-n)*.63);
+ for(let j=0;j<nCloud;j++){
+  const q=grid[Math.floor(R()*grid.length)],p=coord(q.v);
+  put(st,ord[n++],p[0],p[1],p[2],q.profit>=0?1:0,(q.orders-1000)/1000,q.profit/1800,1);
+ }
+ while(n<N){
+  const a=R()*6.283185,z=R()*2-1,rad=Math.sqrt(1-z*z);
+  put(st,ord[n++],best[0],best[1],best[2],3,Math.cos(a)*rad,z,Math.sin(a)*rad);
+ }
+ return st;
+}
 /* 4: the globe, Jakarta to Berkeley */
 function globe(){
  const st=mk(),R=rng(19),ord=perm(R);let n=0;
@@ -196,7 +230,7 @@ const ST=[
   {t:'compare outcomes',p:[0,1.35,0],window:[3.6,12]},
   {t:'illustrative lift',p:[.95,.98,0],c:'a',window:[5,12]},
   {t:'illustration · not observed data',p:[0,-1.5,0],c:'dimc'}]},
- {g:'balls',ty:3,cam:{ax:.05,ay:0,sw:0,off:[.30,.06],offP:[0,.14],k:1.02,kP:1.12},L:[]},
+ {g:'search',ty:3,cam:{ax:.29,ay:-.62,sw:.095,off:[.30,.01],offP:[.02,.03],k:1.16,kP:1.48},L:[]},
  {g:'globe',ty:4,cam:{ax:.3,ay:0,sw:0,off:[.34,0],offP:[0,.28],k:1.05,kP:1.55},
   L:[{t:'Jakarta · 2020–26',p:t=>sph(-6.2,106.8,t,1.21),c:'k',al:'r'},{t:'Berkeley · now',p:t=>sph(37.87,-122.27,t,1.21),c:'a',al:'l'}]},
  {g:'glyph',ty:5,cam:{ax:.03,ay:0,sw:.03,off:[.34,0],offP:[0,.33],k:.92,kP:1.33},L:glyphLabels},
@@ -204,22 +238,22 @@ const ST=[
 
 const VS=`precision highp float;
 attribute vec4 a0;attribute vec4 b0;attribute vec4 a1;attribute vec4 b1;
-uniform float uTy0;uniform float uTy1;uniform float uMix;uniform float uTime;uniform float uIntro;uniform float uSeg;uniform float uExp;
+uniform float uTy0;uniform float uTy1;uniform float uMix;uniform float uTime;uniform float uIntro;uniform float uSeg;uniform float uExp;uniform float uSolve;
 uniform mat3 uRot;uniform float uK;uniform float uAsp;uniform vec2 uOff;uniform float uPx;uniform float uSz;uniform vec2 uMs;
 varying vec4 vC;
 varying float vSpark;
-const vec3 GR=vec3(.52,.53,.49);
-const vec3 BL=vec3(.72,.93,.37);
-const vec3 WH=vec3(.95,.94,.87);
+const vec3 GR=vec3(.47,.52,.58);
+const vec3 BL=vec3(.18,.57,.96);
+const vec3 WH=vec3(.94,.96,.97);
 float eo(float x){x=clamp(x,0.,1.);return 1.-(1.-x)*(1.-x)*(1.-x);}
 float s5(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
-const vec3 PALE=vec3(.95,.94,.84);
-const vec3 GC=vec3(.62,.64,.57);
-const vec3 PC=vec3(.78,.81,.72);
+const vec3 PALE=vec3(.81,.92,1.);
+const vec3 GC=vec3(.59,.64,.70);
+const vec3 PC=vec3(.72,.81,.91);
 vec3 rY(vec3 d,float a){float c=cos(a);float s=sin(a);return vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);}
 const vec3 LD=vec3(-.46,.56,.69);
 float lt(vec3 d){return max(dot(normalize(d),LD),0.);}
-vec3 spectral(vec3 d,float t){vec3 n=normalize(d);float w=.5+.5*sin(3.6*n.x+2.4*n.y+1.8*n.z+t*.23);float q=.5+.5*sin(4.0*n.y-2.2*n.z+t*.16);vec3 c=mix(vec3(.15,.66,.55),vec3(.80,1.,.33),w);c=mix(c,vec3(.47,.91,.71),smoothstep(.2,.95,q)*smoothstep(-.45,.7,n.x));return mix(c,vec3(.91,1.,.87),.65*smoothstep(.5,1.,-n.y)*w);}
+vec3 spectral(vec3 d,float t){vec3 n=normalize(d);float w=.5+.5*sin(3.6*n.x+2.4*n.y+1.8*n.z+t*.23);float q=.5+.5*sin(4.0*n.y-2.2*n.z+t*.16);vec3 c=mix(vec3(.06,.22,.49),vec3(.12,.49,.91),w);c=mix(c,vec3(.34,.72,.98),smoothstep(.2,.95,q)*smoothstep(-.45,.7,n.x));return mix(c,vec3(.82,.94,1.),.65*smoothstep(.5,1.,-n.y)*w);}
 vec4 shade(vec3 col,float a,vec3 d){
  vec3 n=normalize(d+vec3(1.e-5));
  float key=max(dot(n,LD),0.);
@@ -228,7 +262,7 @@ vec4 shade(vec3 col,float a,vec3 d){
  float fill=max(dot(n,vec3(.65,-.35,.67)),0.);
  float spec=pow(max(dot(n,normalize(LD+vec3(0.,0.,1.))),0.),18.);
  vec3 light=col*(.36+.58*key+.16*fill)+col*.24*rim;
- light=mix(light,vec3(.93,1.,.86),spec*.48);
+ light=mix(light,vec3(.92,.97,1.),spec*.48);
  return vec4(min(light,vec3(1.)),a*(.14+.48*key+.29*front+.09*rim));
 }
 vec3 sph(float la,float lo){float a=radians(la);float o=radians(lo-175.)+.3*sin(uTime*.1);return vec3(cos(a)*sin(o),sin(a),cos(a)*cos(o))*1.2;}
@@ -248,7 +282,7 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
    vec3 p1=vec3((ix-1.)*1.45,0.,0.)+d*.59;
    vec3 p2=vec3((ix-1.)*1.45,(1.-iy)*.79,0.)+d*.30;
    vec3 p3=vec3((ix-1.)*1.45,(1.-iy)*.79,(iz-1.)*.60)+d*.21;
-   vec3 cold=vec3(.13,.49,.46),med=vec3(.30,.88,.66),hot=vec3(.83,1.,.29);
+   vec3 cold=vec3(.10,.30,.58),med=vec3(.18,.55,.90),hot=vec3(.58,.84,1.);
    vec3 group=ix<.5?cold:ix<1.5?med:hot;
    vec3 sens=iz<.5?cold:iz<1.5?med:hot;
    vec3 p=mix(d*1.30,p1,a1);
@@ -263,7 +297,7 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
    vec3 ribbon=vec3(x,y,(iz-1.)*.24)+(d*.032);
    float marker=step(.92,B.y);
    if(marker>.5){ribbon=vec3(knee,mix(-1.05,1.06,B.x),-.12)+d*.012;}
-   p=mix(p,ribbon,a4);p.z+=sin(a4*3.14159265)*.30*cos(B.w*6.28318);co=mix(co,marker>.5?vec3(.89,1.,.70):sens,a4);
+   p=mix(p,ribbon,a4);p.z+=sin(a4*3.14159265)*.30*cos(B.w*6.28318);co=mix(co,marker>.5?vec3(.84,.95,1.):sens,a4);
    float pulse=.85+.15*sin(uTime*2.4);
    c=shade(co,.82,d);c.a=mix(c.a,marker>.5?.22:.55+iz*.11,a4)*mix(1.,pulse,a3*step(1.5,iz));
    s=mix(.80,marker>.5?.65:1.05,a4);return p;
@@ -274,15 +308,41 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
    bool treated=B.w<.5;vec3 center=vec3(treated?.95:-.95,0.,0.);
    float radius=.64+(treated?.19*effect:0.);
    vec3 p=mix(d*1.05,center+d*radius,split);p.z+=sin(split*3.14159265)*.31*sin(B.x*6.28318);p.y+=sin(split*3.14159265)*(treated?.16:-.16);
-   c=shade(mix(spectral(d,uTime),treated?vec3(.74,1.,.34):GC,split),.95,d);
+   c=shade(mix(spectral(d,uTime),treated?vec3(.25,.65,1.):GC,split),.95,d);
    return p;
   }
-  c=vec4(0.);s=.5;
-  return vec3((B.x-.5)*3.7,(B.y-.5)*1.7,(B.w-.5)*.18);
+  float t=uSolve;
+  float reveal=s5((t+.18-B.w*1.3)/.62);
+  float reject=s5((t-2.50-B.w*.40)/.95);
+  float settle=s5((t-3.55)/1.95);
+  vec3 p=A.xyz;
+  if(A.w>2.5){
+   vec3 dir=vec3(B.x,B.y,B.z);
+   float radius=mix(.82,.11,settle);
+   float halo=s5((t-3.0)/1.2);
+   float spin=(1.-settle)*t*1.15;
+   p+=rY(dir,spin)*radius*(.78+.22*sin(4.*B.w+t*1.2));
+   c=vec4(mix(vec3(.14,.53,.90),vec3(.88,.97,1.),B.w),halo*(.07+.34*settle));
+   s=.65+.30*settle;
+   return p;
+  }
+  if(A.w>1.5){c=vec4(vec3(.25,.49,.71),.13*s5((t+.2)/.9));s=.55;return p;}
+  bool feasible=A.w>.5;
+  float shell=(B.z>.5?.46:1.);
+  float lift=clamp(B.x,0.,1.);
+  vec3 cold=vec3(.10,.29,.59),bright=vec3(.35,.75,1.);
+  vec3 co=feasible?mix(cold,bright,pow(lift,.8)):vec3(.96,.38,.27);
+  float alpha=feasible?mix(.65,.24,settle):mix(.60,.015,reject);
+  // Brief sweeping light follows the sampling front; lattice remains in its true coordinates.
+  float front=exp(-pow((B.w-clamp(t/1.65,0.,1.))*8.,2.))*(1.-s5((t-1.4)/.6));
+  p+=vec3(sin(B.w*45.),cos(B.w*33.),sin(B.w*27.))*.10*(1.-reveal);
+  c=vec4(mix(co,vec3(.82,.95,1.),front*.52),alpha*reveal*shell);
+  s=(.70+.36*lift)*(1.+front*.6);
+  return p;
  }
  if(ty<4.5){
   float k=A.z;
-  if(k<.5){vec3 p=sph(A.x,A.y);c=vec4(vec3(.66,.81,.59),.85*(.18+.82*smoothstep(-.3,.7,p.z/1.2)));s=1.05;return p;}
+  if(k<.5){vec3 p=sph(A.x,A.y);c=vec4(vec3(.52,.69,.86),.85*(.18+.82*smoothstep(-.3,.7,p.z/1.2)));s=1.05;return p;}
   if(k<1.5){vec3 p=sph(A.x,A.y);c=vec4(GR,.07*(.3+.7*smoothstep(-.3,.7,p.z/1.2)));s=.7;return p;}
   vec3 J=sph(-6.2,106.8);vec3 K=sph(37.87,-122.27);
   if(k<2.5){vec3 v0=normalize(J);vec3 v1=normalize(K);float om=acos(clamp(dot(v0,v1),-1.,1.));float u=A.x;
@@ -320,7 +380,7 @@ void main(){
  vec4 c=mix(c0,c1,k);float sz=mix(s0,s1,k);
  float crest=pow(max(0.,1.-abs(k-.5)*2.),4.);
  float strand=pow(.5+.5*sin(lane*43.98+k*7.),8.);
- c.rgb=mix(c.rgb,vec3(.68,1.,.76),crest*strand*.30);
+ c.rgb=mix(c.rgb,vec3(.56,.82,1.),crest*strand*.30);
  sz*=1.+crest*strand*.30;
  p+=.006*vec3(sin(uTime*.5+r*40.),cos(uTime*.43+r*31.),sin(uTime*.47+r*23.));
  vec3 sc=(vec3(fract(r*91.7),fract(r*47.3),fract(r*13.9))-.5)*vec3(13.,8.,5.);
@@ -347,7 +407,7 @@ void main(){
  float core=1.-smoothstep(.06,.27,d);
  float halo=exp(-18.*d*d)*(1.-smoothstep(.34,.5,d));
  float a=(.69*core+.29*halo)*vC.a;
- vec3 col=mix(vC.rgb,vec3(.95,1.,.91),vSpark*core*.42);
+ vec3 col=mix(vC.rgb,vec3(.92,.97,1.),vSpark*core*.42);
  a*=1.+vSpark*.27;
  if(a<.003)discard;
  gl_FragColor=vec4(col*a,a);
@@ -364,10 +424,10 @@ try{
  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
  const GEO={};
  const up=st=>{const mkb=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b};return{A:mkb(st.A),B:mkb(st.B)}};
- GEO.balls=up(balls());GEO.globe=up(globe());GEO.glyph=up(glyphs());
+ GEO.balls=up(balls());GEO.globe=up(globe());GEO.glyph=up(glyphs());GEO.search=up(searchField());
  const AL={a0:gl.getAttribLocation(pr,'a0'),b0:gl.getAttribLocation(pr,'b0'),a1:gl.getAttribLocation(pr,'a1'),b1:gl.getAttribLocation(pr,'b1')};
  for(const k in AL)gl.enableVertexAttribArray(AL[k]);
- const U={};['uTy0','uTy1','uMix','uTime','uIntro','uSeg','uExp','uRot','uK','uAsp','uOff','uPx','uSz','uMs'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+ const U={};['uTy0','uTy1','uMix','uTime','uIntro','uSeg','uExp','uSolve','uRot','uK','uAsp','uOff','uPx','uSz','uMs'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
  const bind=(slot,g)=>{gl.bindBuffer(gl.ARRAY_BUFFER,g.A);gl.vertexAttribPointer(slot?AL.a1:AL.a0,4,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,g.B);gl.vertexAttribPointer(slot?AL.b1:AL.b0,4,gl.FLOAT,false,0,0)};
  gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.clearColor(.039,.039,.043,1);
  const size=()=>{W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight;dpr=Math.min(small?1.75:2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);asp=W/H};
@@ -396,13 +456,10 @@ try{
   const cf=s5(f),sweep=RM?0:Math.sin(Math.PI*cf);
   Rm=rot(lerp(A.ax,B.ax,cf)+my*.065+sweep*.045,lerp(A.ay,B.ay,cf)+mx*.16+sweep*.10);
   K=lerp(A.k,B.k,cf)*(1.-.035*sweep);OX=lerp(A.ox,B.ox,cf);OY=lerp(A.oy,B.oy,cf);
-  if(Math.abs(sC-3)>.0002){
   gl.clear(gl.COLOR_BUFFER_BIT);bind(0,GEO[ST[i].g]);bind(1,GEO[ST[i+1].g]);
-  gl.uniform1f(U.uTy0,ST[i].ty);gl.uniform1f(U.uTy1,ST[i+1].ty);gl.uniform1f(U.uMix,f);gl.uniform1f(U.uTime,T);gl.uniform1f(U.uIntro,intro);gl.uniform1f(U.uSeg,segTime);gl.uniform1f(U.uExp,expTime);
+  gl.uniform1f(U.uTy0,ST[i].ty);gl.uniform1f(U.uTy1,ST[i+1].ty);gl.uniform1f(U.uMix,f);gl.uniform1f(U.uTime,T);gl.uniform1f(U.uIntro,intro);gl.uniform1f(U.uSeg,segTime);gl.uniform1f(U.uExp,expTime);gl.uniform1f(U.uSolve,window.allocationPhase||0);
   gl.uniformMatrix3fv(U.uRot,false,Rm);gl.uniform1f(U.uK,K);gl.uniform1f(U.uAsp,asp);gl.uniform2f(U.uOff,OX,OY);gl.uniform1f(U.uPx,dpr);gl.uniform1f(U.uSz,port?2.25:2.7);gl.uniform2f(U.uMs,ms[0],ms[1]);
   gl.drawArrays(gl.POINTS,0,N);
-  }else if(!frame.solverCleared){gl.clear(gl.COLOR_BUFFER_BIT);}
-  frame.solverCleared=Math.abs(sC-3)<=.0002;
   paintLabels();paintText(now);
   html.dataset.deckLive='1';
   requestAnimationFrame(safeFrame);
