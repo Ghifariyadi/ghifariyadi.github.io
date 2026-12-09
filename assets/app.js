@@ -12,9 +12,9 @@ const gauss=r=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos
 const html=document.documentElement;
 
 /* ---------- motion, all in one place ---------- */
-const SMOOTH=.45;      // seconds for the scroll spring to land (critically damped). Bigger is heavier.
-const INTRO=3;       // seconds for the particles to gather on first load
-const PARALLAX=1.1;    // how quickly the scene follows the mouse, per second
+const SMOOTH=.59;      // seconds for the scroll spring to land (critically damped). Bigger is heavier.
+const INTRO=3.2;       // seconds for the particles to gather on first load
+const PARALLAX=2.3;    // how quickly the scene follows the mouse, per second
 const TEXT_FADE=2.4;   // outgoing text is gone after 1/TEXT_FADE of a slide of raw scroll
 const TEXT_DRIFT=34;   // px the outgoing text drifts per slide of raw scroll
 const STAGGER_HOLD=60;// ms the scroll must sit on a new slide before its text starts to reveal
@@ -180,6 +180,7 @@ attribute vec4 a0;attribute vec4 b0;attribute vec4 a1;attribute vec4 b1;
 uniform float uTy0;uniform float uTy1;uniform float uMix;uniform float uTime;uniform float uIntro;uniform float uSeg;uniform float uExp;
 uniform mat3 uRot;uniform float uK;uniform float uAsp;uniform vec2 uOff;uniform float uPx;uniform float uSz;uniform vec2 uMs;
 varying vec4 vC;
+varying float vSpark;
 const vec3 GR=vec3(.5,.52,.58);
 const vec3 BL=vec3(.33,.45,1.);
 const vec3 WH=vec3(.9,.91,.95);
@@ -192,7 +193,17 @@ vec3 rY(vec3 d,float a){float c=cos(a);float s=sin(a);return vec3(c*d.x+s*d.z,d.
 const vec3 LD=vec3(-.46,.56,.69);
 float lt(vec3 d){return max(dot(normalize(d),LD),0.);}
 vec3 spectral(vec3 d,float t){vec3 n=normalize(d);float w=.5+.5*sin(3.6*n.x+2.4*n.y+1.8*n.z+t*.23);float q=.5+.5*sin(4.0*n.y-2.2*n.z+t*.16);vec3 c=mix(vec3(.15,.66,.55),vec3(.80,1.,.33),w);c=mix(c,vec3(.47,.91,.71),smoothstep(.2,.95,q)*smoothstep(-.45,.7,n.x));return mix(c,vec3(.91,1.,.87),.65*smoothstep(.5,1.,-n.y)*w);}
-vec4 shade(vec3 col,float a,vec3 d){float l=lt(d);float f=smoothstep(-.4,1.,d.z);return vec4(mix(col*.55,mix(col,vec3(1.),.5),l*l),a*(.12+.55*l+.33*f));}
+vec4 shade(vec3 col,float a,vec3 d){
+ vec3 n=normalize(d+vec3(1.e-5));
+ float key=max(dot(n,LD),0.);
+ float front=smoothstep(-.55,.90,n.z);
+ float rim=pow(1.-abs(n.z),3.0);
+ float fill=max(dot(n,vec3(.65,-.35,.67)),0.);
+ float spec=pow(max(dot(n,normalize(LD+vec3(0.,0.,1.))),0.),18.);
+ vec3 light=col*(.36+.58*key+.16*fill)+col*.24*rim;
+ light=mix(light,vec3(.93,1.,.86),spec*.48);
+ return vec4(min(light,vec3(1.)),a*(.14+.48*key+.29*front+.09*rim));
+}
 vec3 sph(float la,float lo){float a=radians(la);float o=radians(lo-175.)+.3*sin(uTime*.1);return vec3(cos(a)*sin(o),sin(a),cos(a)*cos(o))*1.2;}
 vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
  c=vec4(WH,.5);s=1.;
@@ -268,24 +279,48 @@ void main(){
  vec3 p0=pos(uTy0,a0,b0,c0,s0);
  vec3 p1=pos(uTy1,a1,b1,c1,s1);
  float r=b0.w;
- float k=s5(uMix*1.3-r*.3);
+ // Wavefronts carry nearby points into the next form; all land at the exact original endpoints.
+ float lane=fract(r*17.13);
+ float k=s5(uMix*1.32-(.22*r+.10*lane));
  vec3 p=mix(p0,p1,k);
- p.y+=sin(k*3.14159)*(r-.5)*.14;
+ vec3 delta=p1-p0;
+ vec3 turn=normalize(cross(delta,vec3(.13,.29,1.))+vec3(.0001));
+ float arc=sin(k*3.14159265);
+ float gate=1.-step(.9999,k);
+ p+=turn*arc*gate*(.08+.31*lane)*min(length(delta),1.6);
+ p.z+=arc*(.10+.19*r)*sin(6.28318*lane);
+ p.y+=arc*(r-.5)*.12;
  vec4 c=mix(c0,c1,k);float sz=mix(s0,s1,k);
- p+=.01*vec3(sin(uTime*.5+r*40.),cos(uTime*.43+r*31.),sin(uTime*.47+r*23.));
+ p+=.006*vec3(sin(uTime*.5+r*40.),cos(uTime*.43+r*31.),sin(uTime*.47+r*23.));
  vec3 sc=(vec3(fract(r*91.7),fract(r*47.3),fract(r*13.9))-.5)*vec3(13.,8.,5.);
- float it=s5(uIntro*1.35-fract(r*7.3)*.35);
- p=mix(sc,p,it);
+ float it=s5(uIntro*1.40-fract(r*7.3)*.40);
+ // A corkscrew-like assembly during the initial gathering, not a hard cut.
+ float whirl=sin(3.14159265*it);
+ vec3 loose=rY(sc,whirl*(.55+.32*r));
+ p=mix(loose,p,it);
+ p.z+=whirl*.42*sin(r*19.);
  vec3 q=uRot*p;float z=6.-q.z;vec2 v=q.xy*2.2/z;
  vec4 o=vec4(v.x*uK/uAsp+uOff.x,v.y*uK+uOff.y,0.,1.);
  vec2 d=o.xy-uMs;d.x*=uAsp;float f=exp(-dot(d,d)/.015);
  o.xy+=normalize(d+vec2(1e-4))*f*.05*vec2(1./uAsp,1.);
  gl_Position=o;
- gl_PointSize=uSz*uPx*sz*(6./z)*(.75+.5*fract(r*3.1));
- vC=vec4(c.rgb,c.a*(.3+.7*it));
+ float star=step(.985,fract(r*219.71));
+ float flash=pow(.5+.5*sin(uTime*.82+r*90.),9.);
+ vSpark=star*(.20+.80*flash);
+ gl_PointSize=uSz*uPx*sz*(6./z)*(.74+.52*fract(r*3.1))*(1.+.28*vSpark);
+ vC=vec4(c.rgb,c.a*(.3+.7*it)*(.83+.17*smoothstep(-1.6,1.6,q.z)));
 }`;
-const FS=`precision mediump float;varying vec4 vC;
-void main(){float d=length(gl_PointCoord-vec2(.5));float a=(1.-smoothstep(.25,.5,d))*vC.a;if(a<.004)discard;gl_FragColor=vec4(vC.rgb*a,a);}`;
+const FS=`precision mediump float;varying vec4 vC;varying float vSpark;
+void main(){
+ float d=length(gl_PointCoord-vec2(.5));
+ float core=1.-smoothstep(.06,.27,d);
+ float halo=exp(-18.*d*d)*(1.-smoothstep(.34,.5,d));
+ float a=(.69*core+.29*halo)*vC.a;
+ vec3 col=mix(vC.rgb,vec3(.95,1.,.91),vSpark*core*.42);
+ a*=1.+vSpark*.27;
+ if(a<.003)discard;
+ gl_FragColor=vec4(col*a,a);
+}`;
 
 const cv=$('#gl'),lab=$('#labels');
 let gl=null;try{gl=cv.getContext('webgl',{antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){}
@@ -304,8 +339,8 @@ try{
  const U={};['uTy0','uTy1','uMix','uTime','uIntro','uSeg','uExp','uRot','uK','uAsp','uOff','uPx','uSz','uMs'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
  const bind=(slot,g)=>{gl.bindBuffer(gl.ARRAY_BUFFER,g.A);gl.vertexAttribPointer(slot?AL.a1:AL.a0,4,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,g.B);gl.vertexAttribPointer(slot?AL.b1:AL.b0,4,gl.FLOAT,false,0,0)};
  gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.clearColor(.039,.039,.043,1);
- const size=()=>{W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight;dpr=Math.min(3,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);asp=W/H};
- size();new ResizeObserver(size).observe(cv);
+ const size=()=>{W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight;dpr=Math.min(small?1.75:2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);asp=W/H};
+ size();if(typeof ResizeObserver!=='undefined')new ResizeObserver(size).observe(cv);else addEventListener('resize',size,{passive:true});
 
  ST.forEach((s,si)=>s.L.forEach(l=>{const e=document.createElement('span');e.className='lbl '+(l.c||'')+(l.al?' '+l.al:'');e.textContent=l.t;lab.appendChild(e);LBL.push({e,si,j:LBL.filter(q=>q.si===si).length,p:l.p,window:l.window,al:l.al||'c',on:false,w:0})}));
 
@@ -321,16 +356,18 @@ try{
   L.e.style.opacity=o.toFixed(3);L.e.style.transform=`translate3d(${x.toFixed(1)}px,${q[1].toFixed(1)}px,0) translateY(-50%)`;L.on=true}};
 
  const frame=now=>{
-  const dt=Math.min(.05,last?(now-last)/1000:0);last=now;if(!RM)T+=dt;
+  const dt=Math.min(.08,last?(now-last)/1000:0);last=now;if(!RM)T+=dt;
   spring(dt);
   const si=Math.round(sT);if(si!==stageIndex){stageIndex=si;if(si===1)segTime=RM?12:0;if(si===2)expTime=RM?7:0;}
   if(!RM&&Math.abs(sT-si)<.15){if(si===1)segTime=Math.min(15.5,segTime+dt);if(si===2)expTime=Math.min(9.5,expTime+dt);}
-  const pk=Math.min(1,dt*PARALLAX);mx+=(tmx-mx)*pk;my+=(tmy-my)*pk;
+  const pk=1-Math.exp(-dt*PARALLAX);mx+=(tmx-mx)*pk;my+=(tmy-my)*pk;
   const i=Math.min(NS-2,Math.floor(sC)),f=clamp(sC-i),port=asp<1,A=camOf(ST[i].cam,T,port),B=camOf(ST[i+1].cam,T,port);
-  Rm=rot(lerp(A.ax,B.ax,f)+my*.1,lerp(A.ay,B.ay,f)+mx*.24);K=lerp(A.k,B.k,f);OX=lerp(A.ox,B.ox,f);OY=lerp(A.oy,B.oy,f);
+  const cf=s5(f),sweep=RM?0:Math.sin(Math.PI*cf);
+  Rm=rot(lerp(A.ax,B.ax,cf)+my*.065+sweep*.045,lerp(A.ay,B.ay,cf)+mx*.16+sweep*.10);
+  K=lerp(A.k,B.k,cf)*(1.-.035*sweep);OX=lerp(A.ox,B.ox,cf);OY=lerp(A.oy,B.oy,cf);
   gl.clear(gl.COLOR_BUFFER_BIT);bind(0,GEO[ST[i].g]);bind(1,GEO[ST[i+1].g]);
   gl.uniform1f(U.uTy0,ST[i].ty);gl.uniform1f(U.uTy1,ST[i+1].ty);gl.uniform1f(U.uMix,f);gl.uniform1f(U.uTime,T);gl.uniform1f(U.uIntro,intro);gl.uniform1f(U.uSeg,segTime);gl.uniform1f(U.uExp,expTime);
-  gl.uniformMatrix3fv(U.uRot,false,Rm);gl.uniform1f(U.uK,K);gl.uniform1f(U.uAsp,asp);gl.uniform2f(U.uOff,OX,OY);gl.uniform1f(U.uPx,dpr);gl.uniform1f(U.uSz,port?1.75:2.2);gl.uniform2f(U.uMs,ms[0],ms[1]);
+  gl.uniformMatrix3fv(U.uRot,false,Rm);gl.uniform1f(U.uK,K);gl.uniform1f(U.uAsp,asp);gl.uniform2f(U.uOff,OX,OY);gl.uniform1f(U.uPx,dpr);gl.uniform1f(U.uSz,port?2.25:2.7);gl.uniform2f(U.uMs,ms[0],ms[1]);
   gl.drawArrays(gl.POINTS,0,N);
   paintLabels();paintText(now);
   requestAnimationFrame(frame);
