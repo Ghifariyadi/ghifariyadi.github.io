@@ -640,56 +640,89 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 }
 @media print{.js #s-approach .chapter-line>span,.js #s-approach.on .chapter-line>span{opacity:1;transform:none;animation:none}.chapter-next{display:none}}
 
-/* Behavioral profiles: eight original human glyphs, each with two synthetic metrics. */
+/* Three representative users, rotating behavioral metrics, then three segments. */
 #s-understand .in{justify-content:flex-end}
-#s-understand .behavior-scene{position:absolute;top:50%;left:44%;right:5%;height:min(55vh,430px);transform:translateY(-50%);pointer-events:none;isolation:isolate}
-#s-understand .behavior-person{position:absolute;left:var(--x);top:var(--y);width:24%;display:flex;flex-direction:column;align-items:center;gap:7px;transform:translateX(-50%);color:#929CA6;will-change:left,top,opacity,transform}
-#s-understand .behavior-person.frequent{color:#B4D4EA}
-#s-understand .behavior-tags{display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;font-size:clamp(10px,1.03vw,14px);line-height:1.18;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
-#s-understand .behavior-visits{color:#DFE4E8;font-weight:400}
-#s-understand .behavior-visits strong{font-weight:550}
-#s-understand .behavior-use{font-size:.86em;color:#9DA5AE}
-#s-understand .behavior-figure{width:clamp(35px,4.3vw,61px);height:auto;transform:scale(var(--height));transform-origin:50% 100%;overflow:visible}
-#s-understand .behavior-groups{position:absolute;left:0;right:0;top:3%;display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:12px;font-size:clamp(11px,1.15vw,15px);color:#A5B3C0;letter-spacing:-.015em}
-#s-understand .behavior-groups span:first-child{color:#B4D4EA}
-#s-understand .behavior-note{position:absolute;bottom:0;left:0;right:0;text-align:center;color:#929290;font-size:11px;letter-spacing:.01em}
-.js #s-understand .behavior-person{opacity:0}
-.js #s-understand.on .behavior-person{animation:profile-arrive 5.7s cubic-bezier(.22,.75,.22,1) both;animation-delay:var(--delay)}
-.js #s-understand.on .behavior-tags{animation:profile-tags 5.7s ease both;animation-delay:var(--delay)}
-.js #s-understand .behavior-groups{opacity:0}
-.js #s-understand.on .behavior-groups{animation:profile-groups 5.7s ease both}
-.js #s-understand .behavior-note{opacity:0}
-.js #s-understand.on .behavior-note{animation:profile-note 1.2s ease .45s both}
-@keyframes profile-arrive{
- 0%{left:var(--sx);top:var(--sy);transform:translate(-50%,13px) scale(.9);opacity:0}
- 18%,49%{left:var(--sx);top:var(--sy);transform:translate(-50%,0) scale(1);opacity:1}
- 82%,100%{left:var(--x);top:var(--y);transform:translate(-50%,0) scale(1);opacity:1}
+#s-understand .behavior-scene{--cycle:14s;--metric-h:62px;position:absolute;top:50%;left:42%;right:4%;height:clamp(280px,53vh,430px);transform:translateY(-50%);pointer-events:none;isolation:isolate}
+.behavior-stage{position:absolute;inset:10% 0 13%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,18px)}
+.behavior-column{position:relative;color:var(--segment-color);min-width:0}
+.profile-individual,.profile-segment{position:absolute;inset:0;display:flex;align-items:center;flex-direction:column}
+.profile-individual{opacity:0;justify-content:center;gap:16px}
+.profile-metric-window{height:var(--metric-h);width:100%;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent)}
+.profile-metric-track{width:100%;transform:translate3d(0,0,0)}
+.profile-metric{height:var(--metric-h);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;text-align:center}
+.profile-metric strong{font:550 clamp(17px,2.05vw,31px)/1.1 var(--f);letter-spacing:-.045em;color:#EDF1F5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profile-metric span{font:400 clamp(10px,.93vw,13px)/1.2 var(--f);color:#A4ADB8;text-wrap:balance}
+.profile-figure{display:block;width:clamp(48px,6.5vw,91px);height:auto;overflow:visible}
+.profile-segment{opacity:1;justify-content:center;gap:19px}
+.segment-heading{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.segment-heading strong{font:550 clamp(17px,1.7vw,25px)/1.2 var(--f);letter-spacing:-.035em;color:var(--segment-color)}
+.segment-heading span{font:400 clamp(10px,.95vw,13px)/1.3 var(--f);color:#9EA7B0;max-width:18ch;text-wrap:balance}
+.segment-crowd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 3px;max-width:100%;justify-items:center}
+.segment-figure{display:block;width:clamp(23px,3vw,43px);height:auto;transform:scale(var(--human-scale));transform-origin:50% 100%}
+.behavior-phase{position:absolute;top:0;left:0;right:0;text-align:center;height:24px;font-size:clamp(12px,1.1vw,15px);letter-spacing:-.015em;color:#C1C9D0}
+.behavior-phase span{position:absolute;inset:0}
+.phase-profile{opacity:0}.phase-segment{opacity:1}
+.behavior-note{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:11px;color:#929290}
+.js #s-understand .profile-segment,.js #s-understand .phase-segment{opacity:0}
+.js #s-understand.on .profile-individual{animation:individual-phase var(--cycle) ease both infinite}
+.js #s-understand.on .profile-metric-track{animation:metric-profile-roll var(--cycle) cubic-bezier(.3,.75,.3,1) both infinite}
+.js #s-understand.on .profile-segment{animation:segment-phase var(--cycle) ease both infinite}
+.js #s-understand.on .segment-figure{animation:crowd-appear var(--cycle) cubic-bezier(.2,.8,.2,1) both infinite;animation-delay:calc(var(--j)*.08s)}
+.js #s-understand.on .phase-profile{animation:phase-one var(--cycle) ease both infinite}
+.js #s-understand.on .phase-segment{animation:phase-two var(--cycle) ease both infinite}
+@keyframes individual-phase{
+ 0%{opacity:0;transform:translateY(12px) scale(.94)}
+ 5%,57%{opacity:1;transform:none}
+ 64%{opacity:0;transform:translateY(9px) scale(.68)}
+ 100%{opacity:0;transform:translateY(9px) scale(.68)}
 }
-@keyframes profile-tags{0%,19%{opacity:0;transform:translateY(5px)}32%,100%{opacity:1;transform:none}}
-@keyframes profile-groups{0%,78%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:none}}
-@keyframes profile-note{from{opacity:0}to{opacity:1}}
+@keyframes metric-profile-roll{
+ 0%,10%{transform:translateY(0)}
+ 13%,19%{transform:translateY(calc(-1 * var(--metric-h)))}
+ 22%,28%{transform:translateY(calc(-2 * var(--metric-h)))}
+ 31%,37%{transform:translateY(calc(-3 * var(--metric-h)))}
+ 40%,46%{transform:translateY(calc(-4 * var(--metric-h)))}
+ 49%,64%,100%{transform:translateY(calc(-5 * var(--metric-h)))}
+}
+@keyframes segment-phase{
+ 0%,60%{opacity:0;transform:translateY(7px) scale(.97)}
+ 70%,94%{opacity:1;transform:none}
+ 100%{opacity:0;transform:translateY(-5px) scale(.98)}
+}
+@keyframes crowd-appear{
+ 0%,61%{opacity:0;transform:translateY(12px) scale(.6)}
+ 72%,94%{opacity:1;transform:scale(var(--human-scale))}
+ 100%{opacity:0;transform:scale(var(--human-scale))}
+}
+@keyframes phase-one{0%{opacity:0}5%,57%{opacity:1}64%,100%{opacity:0}}
+@keyframes phase-two{0%,61%{opacity:0}70%,94%{opacity:1}100%{opacity:0}}
 @media(max-width:720px){
- #s-understand .behavior-scene{left:var(--pad);right:var(--pad);top:13%;height:43%;transform:none}
- #s-understand .behavior-person{gap:5px}
- #s-understand .behavior-tags{font-size:clamp(10px,2.9vw,13px)}
- #s-understand .behavior-figure{width:clamp(30px,9vw,42px)}
- #s-understand .behavior-groups{font-size:11px;top:1%}
- #s-understand .behavior-note{font-size:10px;bottom:-3%}
+ #s-understand .behavior-scene{--metric-h:54px;left:var(--pad);right:var(--pad);top:15%;height:46%;transform:none}
+ .behavior-stage{inset:10% 0 12%;gap:6px}
+ .profile-individual{gap:12px}
+ .profile-metric strong{font-size:clamp(16px,4.3vw,23px)}
+ .profile-metric span{font-size:10px}
+ .profile-figure{width:clamp(44px,13vw,59px)}
+ .profile-segment{gap:13px}
+ .segment-heading strong{font-size:16px}
+ .segment-heading span{font-size:10px;max-width:13ch}
+ .segment-figure{width:clamp(20px,6vw,29px)}
+ .segment-crowd{gap:4px 1px}
+ .behavior-note{font-size:10px;bottom:-1%}
  #s-understand .step{margin-top:auto}
 }
 @media(max-width:720px) and (max-height:650px){
- #s-understand .behavior-scene{top:13%;height:41%}
- #s-understand .behavior-person{gap:3px}
- #s-understand .behavior-figure{width:28px}
- #s-understand .behavior-tags{font-size:10px}
- #s-understand .behavior-use{font-size:9px}
- #s-understand .behavior-groups{font-size:10px}
- #s-understand .behavior-note{bottom:-6%}
+ #s-understand .behavior-scene{top:13%;height:43%;--metric-h:48px}
+ .profile-figure{width:40px}
+ .segment-figure{width:19px}
+ .profile-individual,.profile-segment{gap:8px}
+ .segment-heading span{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){
- .js #s-understand.on .behavior-person,.js #s-understand .behavior-person,.js #s-understand.on .behavior-tags,.js #s-understand.on .behavior-groups,.js #s-understand .behavior-groups,.js #s-understand.on .behavior-note,.js #s-understand .behavior-note{animation:none;opacity:1}
+ .js #s-understand .profile-individual,.js #s-understand.on .profile-individual,.js #s-understand .phase-profile,.js #s-understand.on .phase-profile{animation:none;opacity:0}
+ .js #s-understand .profile-segment,.js #s-understand.on .profile-segment,.js #s-understand .phase-segment,.js #s-understand.on .phase-segment,.js #s-understand.on .segment-figure{animation:none;opacity:1;transform:none}
 }
-@media print{#s-understand .behavior-scene{position:relative;inset:auto;transform:none;height:320px;width:100%}.js #s-understand .behavior-person,.js #s-understand .behavior-groups,.js #s-understand .behavior-note{animation:none;opacity:1}}
+@media print{#s-understand .behavior-scene{position:relative;inset:auto;transform:none;height:260px;width:100%}.js #s-understand .profile-individual,.js #s-understand.on .profile-individual,.js #s-understand .phase-profile{animation:none;opacity:0}.js #s-understand .profile-segment,.js #s-understand.on .profile-segment,.js #s-understand .phase-segment,.js #s-understand.on .segment-figure{animation:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -736,17 +769,41 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 
  <section class="slide" id="s-understand" aria-label="Understand user behavior">
   <div class="in">
-   <div class="behavior-scene" role="img" aria-label="Illustrative profiles show eight app users with different monthly visit frequencies and different numbers of use cases. Profiles group into frequent and occasional visitors.">
-    <div class="behavior-groups" aria-hidden="true"><span>Frequent visitors</span><span>Occasional visitors</span></div>
-    <div class="behavior-person frequent" style="--x:12.5%;--y:20%;--sx:37.5%;--sy:61%;--delay:0s;--height:1"><div class="behavior-tags"><span class="behavior-visits"><strong>18</strong> visits/mo</span><span class="behavior-use">3 use cases</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
-    <div class="behavior-person frequent" style="--x:37.5%;--y:20%;--sx:87.5%;--sy:20%;--delay:0.095s;--height:0.94"><div class="behavior-tags"><span class="behavior-visits"><strong>24</strong> visits/mo</span><span class="behavior-use">4 use cases</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
-    <div class="behavior-person frequent" style="--x:12.5%;--y:61%;--sx:62.5%;--sy:20%;--delay:0.19s;--height:0.89"><div class="behavior-tags"><span class="behavior-visits"><strong>12</strong> visits/mo</span><span class="behavior-use">1 use case</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
-    <div class="behavior-person frequent" style="--x:37.5%;--y:61%;--sx:12.5%;--sy:61%;--delay:0.28500000000000003s;--height:1.04"><div class="behavior-tags"><span class="behavior-visits"><strong>16</strong> visits/mo</span><span class="behavior-use">2 use cases</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
-    <div class="behavior-person occasional" style="--x:62.5%;--y:20%;--sx:12.5%;--sy:20%;--delay:0.38s;--height:0.92"><div class="behavior-tags"><span class="behavior-visits"><strong>3</strong> visits/mo</span><span class="behavior-use">1 use case</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
-    <div class="behavior-person occasional" style="--x:87.5%;--y:20%;--sx:62.5%;--sy:61%;--delay:0.475s;--height:1.03"><div class="behavior-tags"><span class="behavior-visits"><strong>5</strong> visits/mo</span><span class="behavior-use">2 use cases</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
-    <div class="behavior-person occasional" style="--x:62.5%;--y:61%;--sx:37.5%;--sy:20%;--delay:0.5700000000000001s;--height:1.01"><div class="behavior-tags"><span class="behavior-visits"><strong>2</strong> visits/mo</span><span class="behavior-use">1 use case</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
-    <div class="behavior-person occasional" style="--x:87.5%;--y:61%;--sx:87.5%;--sy:61%;--delay:0.665s;--height:0.88"><div class="behavior-tags"><span class="behavior-visits"><strong>4</strong> visits/mo</span><span class="behavior-use">3 use cases</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
-    <div class="behavior-note">Illustrative user profiles</div>
+   <div class="behavior-scene" role="img" aria-label="Illustrative app user profiling: three representative users have different monthly visits, use-case diversity, order conversion, order value, peak activity, and recency. Similar users are grouped into segments A, B, and C: frequent multi-purpose, routine single-purpose, and occasional exploratory.">
+    <div class="behavior-stage">
+     <div class="behavior-column" style="--segment-color:#B8D8EF;--column-delay:0s">
+      <div class="profile-individual">
+       <div class="profile-metric-window"><div class="profile-metric-track"><div class="profile-metric"><strong>24</strong><span>visits / month</span></div><div class="profile-metric"><strong>4</strong><span>use cases</span></div><div class="profile-metric"><strong>62%</strong><span>sessions with orders</span></div><div class="profile-metric"><strong>$18</strong><span>average order value</span></div><div class="profile-metric"><strong>Weekdays</strong><span>peak activity</span></div><div class="profile-metric"><strong>1 day ago</strong><span>last active</span></div></div></div>
+       <svg class="profile-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg>
+      </div>
+      <div class="profile-segment">
+       <div class="segment-heading"><strong>Segment A</strong><span>Frequent · multi-purpose</span></div>
+       <div class="segment-crowd"><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:0;--human-scale:0.88"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:1;--human-scale:0.97"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:2;--human-scale:0.89"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:3;--human-scale:0.95"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:4;--human-scale:1"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:5;--human-scale:0.9"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
+      </div>
+     </div>
+     <div class="behavior-column" style="--segment-color:#D4D7DB;--column-delay:0.1s">
+      <div class="profile-individual">
+       <div class="profile-metric-window"><div class="profile-metric-track"><div class="profile-metric"><strong>12</strong><span>visits / month</span></div><div class="profile-metric"><strong>1</strong><span>use case</span></div><div class="profile-metric"><strong>48%</strong><span>sessions with orders</span></div><div class="profile-metric"><strong>$11</strong><span>average order value</span></div><div class="profile-metric"><strong>Weekdays</strong><span>peak activity</span></div><div class="profile-metric"><strong>2 days ago</strong><span>last active</span></div></div></div>
+       <svg class="profile-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg>
+      </div>
+      <div class="profile-segment">
+       <div class="segment-heading"><strong>Segment B</strong><span>Routine · single-purpose</span></div>
+       <div class="segment-crowd"><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:0;--human-scale:0.88"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:1;--human-scale:0.97"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:2;--human-scale:0.89"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:3;--human-scale:0.95"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:4;--human-scale:1"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:5;--human-scale:0.9"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
+      </div>
+     </div>
+     <div class="behavior-column" style="--segment-color:#9DADC0;--column-delay:0.2s">
+      <div class="profile-individual">
+       <div class="profile-metric-window"><div class="profile-metric-track"><div class="profile-metric"><strong>3</strong><span>visits / month</span></div><div class="profile-metric"><strong>2</strong><span>use cases</span></div><div class="profile-metric"><strong>20%</strong><span>sessions with orders</span></div><div class="profile-metric"><strong>$25</strong><span>average order value</span></div><div class="profile-metric"><strong>Weekends</strong><span>peak activity</span></div><div class="profile-metric"><strong>12 days ago</strong><span>last active</span></div></div></div>
+       <svg class="profile-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg>
+      </div>
+      <div class="profile-segment">
+       <div class="segment-heading"><strong>Segment C</strong><span>Occasional · exploratory</span></div>
+       <div class="segment-crowd"><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:0;--human-scale:0.88"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:1;--human-scale:0.97"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:2;--human-scale:0.89"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:3;--human-scale:0.95"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:4;--human-scale:1"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg><svg class="segment-figure" viewBox="0 0 44 64" aria-hidden="true" style="--j:5;--human-scale:0.9"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
+      </div>
+     </div>
+    </div>
+    <div class="behavior-phase" aria-hidden="true"><span class="phase-profile">Behavior profiling</span><span class="phase-segment">Group users by shared behavior</span></div>
+    <div class="behavior-note">Illustrative profiles · synthetic values</div>
    </div>
    <div class="step fx"><span class="mono">01</span><b>Understand user behavior</b><span>I start by identifying which users behave differently and what patterns set them apart</span></div>
   </div>
