@@ -41,6 +41,116 @@ window.addEventListener('load',function(){
 <script src="assets/allocation-solver.js?v=editorial-final-20" defer></script>
 <script src="assets/app.js?v=editorial-final-20" defer></script>
 <!-- Portfolio editorial refresh -->
+
+<style id="reading-refinement">
+/* Editorial hierarchy: one reading rhythm across the whole deck. */
+:root{--ink:#F2F2EF;--mute:#BABAB8;--dim:#929290;--rule:rgba(237,237,234,.17);--pad:clamp(20px,4vw,64px)}
+.brand{font-weight:600;letter-spacing:-.04em}
+.b{height:44px;padding-inline:15px;border-color:rgba(237,237,234,.25);border-radius:8px;font-size:14px}
+.hd .act{gap:8px}
+.mh-count{letter-spacing:-.055em}
+.name{font-size:clamp(44px,6.5vw,108px);line-height:1.02;letter-spacing:-.055em}
+.hero-copy{font-weight:500;font-size:clamp(20px,1.95vw,29px);line-height:1.28;letter-spacing:-.024em;margin-top:20px;max-width:min(43ch,46vw)}
+.hero-copy .metric-line{min-height:1.34em;gap:.30em}
+.hero-copy .metric-window{font-size:inherit}
+.hero-copy .metric-reel>span{letter-spacing:-.035em}
+.metric-toggle{height:26px;width:22px;opacity:.68}
+.hero-tail{margin-top:0}
+.who{font:400 clamp(13px,1.1vw,16px)/1.5 var(--f);color:var(--mute);letter-spacing:0;margin-top:14px;max-width:42ch}
+.who .school{white-space:nowrap;color:var(--ink);font-weight:500}
+.step{max-width:min(470px,42vw);gap:10px}
+.step .mono{font-size:11px;color:var(--dim);letter-spacing:.09em}
+.step b,.ttl,.step.a b{font-weight:600;letter-spacing:-.042em;line-height:1.12;color:var(--ink);background:none;filter:none;text-shadow:0 1px 0 rgba(180,180,178,.36),0 3px 10px rgba(0,0,0,.5)}
+.step b.kin-type,.ttl.kin-type{color:var(--ink);text-shadow:none}
+.step b.kin-type .kin-word,.ttl.kin-type .kin-word{color:var(--ink);background:none;filter:none;text-shadow:0 1px 0 rgba(180,180,178,.36),0 3px 10px rgba(0,0,0,.5)}
+.step b{font-size:clamp(30px,3.1vw,46px)}
+.step>span:not(.mono){font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--mute);max-width:43ch;letter-spacing:-.005em;text-wrap:pretty}
+.step .case-example{font:400 12px/1.5 var(--f);color:var(--dim);max-width:46ch;margin-top:2px}
+.lbl{color:var(--mute);font-size:12px}
+.lbl.k{color:var(--ink)}
+.lbl.a{color:#A9D7FA}
+.panel{max-width:min(560px,43vw)}
+.ttl{font-size:clamp(34px,3.5vw,54px);margin-bottom:24px}
+.rows div{grid-template-columns:6.3em minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;line-height:1.42;font-size:clamp(15px,1.35vw,18px)}
+.rows dt{font:500 12px/1.45 var(--mono);color:var(--dim)}
+.rows dd{color:var(--ink)}
+.rows dd .row-primary{display:block;font-weight:500}
+.rows dd .row-detail{display:block;color:var(--mute);font-size:.88em;line-height:1.4;margin-top:3px}
+#s5 .rows dd{color:var(--mute);line-height:1.55}
+#s5 .rows dt{color:var(--ink)}
+#s5 .rows dd i{color:var(--dim)}
+#s6 .contact-links{margin-top:22px;gap:10px}
+#s6 .contact-links .b{min-width:92px;height:44px}
+.foot{font-size:12px;line-height:1.5;color:var(--dim)}
+@media(min-width:721px) and (max-width:1000px){
+ .step{max-width:43vw}
+ .hero-copy{font-size:clamp(19px,2.3vw,24px);max-width:47vw}
+ .rows div{grid-template-columns:5.5em minmax(0,1fr);gap:12px}
+}
+@media(max-width:720px){
+ :root{--hh:60px;--pad:clamp(18px,5.1vw,32px)}
+ .hd .act .b{height:44px;padding-inline:13px;font-size:13px}
+ .hd .act{gap:6px}
+ .brand{font-size:22px}
+ .motion-hud{top:calc(env(safe-area-inset-top) + 23px)}
+ .mh-count{font-size:18px}
+ .in{padding-top:calc(var(--hh) + env(safe-area-inset-top) + clamp(15px,3.2svh,28px));padding-bottom:calc(clamp(24px,4svh,38px) + env(safe-area-inset-bottom))}
+ #s0 .name{font-size:clamp(38px,10.6vw,54px);line-height:1.03}
+ #s0 .hero-copy{width:100%;max-width:100%;font-size:clamp(17px,4.65vw,21px);line-height:1.28;margin-top:14px}
+ #s0 .hero-copy .metric-window{font-size:.93em}
+ #s0 .hero-copy .metric-line{gap:.30em}
+ #s0 .metric-toggle{width:22px;height:26px;margin-left:3px}
+ #s0 .who{font-size:13px;line-height:1.45;margin-top:12px;max-width:100%}
+ #s0 .who .school{display:block}
+ #s0 .step,#s1 .step,#s2 .step,#s3 .step{max-width:100%;gap:8px}
+ #s0 .step b,#s1 .step b,#s2 .step b,#s3 .step b{font-size:clamp(26px,7.4vw,34px);line-height:1.12;letter-spacing:-.042em}
+ #s0 .step>span:not(.mono),#s1 .step>span:not(.mono),#s2 .step>span:not(.mono),#s3 .step>span:not(.mono){font-size:clamp(14px,3.85vw,17px);line-height:1.5;max-width:100%;color:var(--mute)}
+ #s0 .step .mono,#s1 .step .mono,#s2 .step .mono,#s3 .step .mono{font-size:11px}
+ #s1 .step .case-example,#s2 .step .case-example,#s3 .step .case-example{font-size:12px;line-height:1.4;color:var(--dim);margin-top:0}
+ #s1 .in,#s2 .in,#s3 .in{padding-bottom:calc(clamp(24px,4svh,38px) + env(safe-area-inset-bottom))}
+ .s-list .in{padding-bottom:calc(25px + env(safe-area-inset-bottom))}
+ .panel{max-width:none;padding-top:22px}
+ .ttl{font-size:clamp(28px,7.7vw,34px);line-height:1.1;margin-bottom:16px}
+ .rows div,#s5 .rows div{grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:10px 0;font-size:15px;line-height:1.4}
+ .rows dt,#s5 .rows dt{font-size:11px;line-height:1.4}
+ .rows dd .row-detail{font-size:13px;line-height:1.4;margin-top:2px}
+ #s5 .rows dd{line-height:1.5}
+ #s5 .rows dt{max-width:7ch;overflow-wrap:normal}
+ .lbl{font-size:11px}
+ .lbl.exp-number{font-size:clamp(27px,8vw,36px)}
+ #s3 .sol-head,#s3 .sol-statusline{font-size:10px}
+ #s3 .sol-note{font-size:10px}
+ #s3 .sol-check{font-size:10px}
+ #s6 .name{font-size:clamp(40px,11vw,58px)}
+ #s6 .contact-links{gap:8px;margin-top:19px}
+ #s6 .contact-links .b{min-width:85px;height:44px}
+ #s6 .foot{font-size:11px;line-height:1.5}
+}
+@media(max-width:360px){
+ .motion-hud{left:43%}
+ .hd .act .b{padding-inline:10px}
+ #s0 .hero-copy{font-size:16px}
+ #s0 .hero-copy .metric-window{font-size:.88em}
+ #s0 .name{font-size:36px}
+ #s6 .contact-links .b{min-width:76px;padding-inline:10px}
+ .rows div,#s5 .rows div{grid-template-columns:4.8em minmax(0,1fr);gap:9px}
+}
+@media(max-width:720px) and (max-height:650px){
+ .in{padding-top:calc(var(--hh) + env(safe-area-inset-top) + 12px);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+ #s0 .name{font-size:clamp(34px,9.5vw,44px)}
+ #s0 .hero-copy{margin-top:10px;font-size:17px}
+ #s0 .who{margin-top:8px;font-size:12px}
+ #s0 .step,#s1 .step,#s2 .step,#s3 .step{gap:5px}
+ #s0 .step b,#s1 .step b,#s2 .step b,#s3 .step b{font-size:26px}
+ #s0 .step>span:not(.mono),#s1 .step>span:not(.mono),#s2 .step>span:not(.mono),#s3 .step>span:not(.mono){font-size:14px;line-height:1.4}
+ #s1 .step .case-example,#s2 .step .case-example,#s3 .step .case-example{font-size:11px}
+ .rows div,#s5 .rows div{padding:8px 0;font-size:14px}
+ .rows dd .row-detail{font-size:12px}
+ #s3 .sol-note,#s3 .sol-check{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.metric-toggle{display:none}}
+@media print{.name,.step b,.ttl,.step b.kin-type .kin-word,.ttl.kin-type .kin-word{color:var(--ink);text-shadow:none}.in{padding:24px;max-height:none}.step,.panel{max-width:none}}
+</style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -67,7 +177,7 @@ window.addEventListener('load',function(){
      </span>
      <span class="hero-line hero-tail" aria-hidden="true">then test whether they actually did.</span>
     </p>
-    <p class="who mono">Computational social science (applied stats.) at UC Berkeley</p>
+    <p class="who">Computational social science (applied stats.) <span class="school">at UC Berkeley</span></p>
    </div>
    <div class="step fx"><span class="mono">00</span><b>Understand user behavior.</b><span>I frame the problem, form hypotheses, and explore what may drive the metric.</span></div>
    <p class="hint mono fx">Scroll ↓</p>
@@ -106,11 +216,11 @@ window.addEventListener('load',function(){
    <div class="panel fx">
     <h2 class="ttl" id="ex">From Jakarta to Berkeley.</h2>
     <dl class="rows">
-     <div><dt>Now</dt><dd>Master of Computational Social Science, UC Berkeley. GPA: 4.0/4.0 · Expected May 2027.</dd></div>
-     <div><dt>2025–26</dt><dd>Gojek, Senior Analyst, Transport Strategic Insight</dd></div>
-     <div><dt>2023–25</dt><dd>Katadata, Data &amp; Analytics Specialist</dd></div>
+     <div><dt>Now</dt><dd><span class="row-primary">Master of Computational Social Science, UC Berkeley.</span><span class="row-detail">GPA: 4.0/4.0 · Expected May 2027.</span></dd></div>
+     <div><dt>2025–26</dt><dd><span class="row-primary">Gojek,</span> <span class="row-detail">Senior Analyst, Transport Strategic Insight</span></dd></div>
+     <div><dt>2023–25</dt><dd><span class="row-primary">Katadata,</span> <span class="row-detail">Data &amp; Analytics Specialist</span></dd></div>
      <div><dt>2021–23</dt><dd>Tech companies serving tens of millions of users</dd></div>
-     <div><dt>2020</dt><dd>Bachelor of Economics, Universitas Tazkia</dd></div>
+     <div><dt>2020</dt><dd><span class="row-primary">Bachelor of Economics,</span> <span class="row-detail">Universitas Tazkia</span></dd></div>
     </dl>
    </div>
   </div>
