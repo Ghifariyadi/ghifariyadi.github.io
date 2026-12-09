@@ -236,6 +236,7 @@ const ST=[
   {t:'3.5',p:[.95,.96,0],c:'exp-number a',metric:'treatment',window:[2.25,12]},
   {t:'+1.2 orders / user / week',p:[0,-1.24,0],c:'a',window:[3.9,12]}]},
  {g:'search',ty:3,cam:{ax:.14,ay:0,sw:.07,off:[.32,.01],offP:[0,.22],k:1.08,kP:1.18,capP:.68},L:[]},
+ {g:'balls',ty:7,cam:{ax:.04,ay:0,sw:0,off:[0,0],offP:[0,0],k:.14,kP:.14},L:[]},
  {g:'globe',ty:4,cam:{ax:.3,ay:0,sw:0,off:[.34,0],offP:[0,.43],k:1.05,kP:1.23,capP:.64},
   L:[{t:'CGK',p:t=>sph(-6.12556,106.65583,t,1.21),c:'k',al:'r'},{t:'SFO',p:t=>sph(37.61889,-122.375,t,1.21),c:'a',al:'l'}]},
  {g:'balls',ty:5,cam:{ax:.03,ay:0,sw:.03,off:[.34,0],offP:[0,.22],k:.92,kP:1.1},L:[]},
