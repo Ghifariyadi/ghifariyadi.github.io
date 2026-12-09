@@ -13,60 +13,66 @@ for(let a=0;a<=limit;a+=step)for(let b=0;b<=limit-a;b+=step)for(let c=0;c<=limit
 const base=grid[0],extreme=evaluate(limit,0,0);
 let volume=base;
 for(const q of grid)if(q.orders>volume.orders)volume=q;
-let seed=471;
-const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
-const queue=grid.slice();
-for(let i=queue.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}
 let best=base;
-const history=[];
-for(let i=0;i<queue.length;){
- const end=Math.min(i+120,queue.length);let current=queue[i],chunkBest=null;
- for(;i<end;i++){const q=queue[i];if(q.profit>=0&&q.orders>best.orders){best=q;chunkBest=q;}if(q.orders>current.orders)current=q;}
- history.push({q:chunkBest||current,best,done:i});
-}
+for(const q of grid)if(q.profit>=0&&q.orders>best.orders)best=q;
 const final=best,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=v=>(v<0?'−':'')+'$'+Math.abs(Math.round(v)).toLocaleString('en-US'),num=v=>Math.round(v).toLocaleString('en-US');
 const sx=v=>40+(v-1000)/1000*316,sy=v=>12+(1200-v)/3000*150;
 const dotLayer=get('sol-dots'),frag=document.createDocumentFragment(),ns='http://www.w3.org/2000/svg';
 const bars=all('.sol-bar'),values=all('.sol-value'),mark=get('sol-marker'),bestMark=get('sol-best-marker'),trace=get('sol-trace');
-for(const q of grid.filter((_,i)=>i%8===0).concat([volume,final])){
+for(const q of grid.filter((_,i)=>i%42===0).concat([volume,final])){
  const dot=document.createElementNS(ns,'circle');
- dot.setAttribute('cx',sx(q.orders));dot.setAttribute('cy',sy(q.profit));dot.setAttribute('r',q.profit>=0?'1.6':'1.4');
+ dot.setAttribute('cx',sx(q.orders));dot.setAttribute('cy',sy(q.profit));dot.setAttribute('r',q.profit>=0?'1.5':'1.2');
  dot.setAttribute('class',q.profit>=0?'sol-feasible':'sol-infeasible');frag.appendChild(dot);
 }
 dotLayer.appendChild(frag);
 get('sol-zero').setAttribute('y1',sy(0));get('sol-zero').setAttribute('y2',sy(0));get('sol-zero-label').setAttribute('y',sy(0)-4);
-let started=0,active=false,previous='',trail=[];
-const show=(q,inc,done,label,kind)=>{
- const key=q.v.join(',')+'|'+inc.v.join(',')+'|'+done+'|'+label;
- if(previous===key)return;previous=key;
- get('sol-orders').textContent=num(q.orders);get('sol-profit').textContent=money(q.profit);
- get('sol-profit').classList.toggle('loss',q.profit<0);
- get('sol-spent').textContent=money(q.spent)+' / $3,000';
- values.forEach((e,i)=>e.textContent=money(q.v[i]));
+// One continuous three-second replay; all displayed KPIs are recomputed
+// from the interpolated allocation, not independently animated numbers.
+const orders=get('sol-orders'),profit=get('sol-profit'),spent=get('sol-spent'),status=get('sol-status'),counter=get('sol-counter'),progress=get('sol-progress'),bestValue=get('sol-best');
+const set=(el,v)=>{if(el.textContent!==v)el.textContent=v;};
+const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+const blend=(a,b,t)=>evaluate(...a.v.map((v,i)=>v+(b.v[i]-v)*ease(t)));
+let started=0,active=false,lastPhase='',lastKind='',finished=false;
+function show(q,inc,done,label,kind){
+ set(orders,num(q.orders));set(profit,money(q.profit));profit.classList.toggle('loss',q.profit<0);
+ set(spent,money(q.spent)+' / $3,000');
+ // Normalize the displayed allocations after rounding so their sum matches the displayed spend.
+ const rounded=q.v.map(Math.floor);let rem=Math.round(q.spent)-rounded.reduce((a,b)=>a+b,0);
+ const rank=q.v.map((v,i)=>i).sort((a,b)=>(q.v[b]-rounded[b])-(q.v[a]-rounded[a]));
+ for(let i=0;i<rem;i++)rounded[rank[i]]++;
+ values.forEach((e,i)=>set(e,money(rounded[i])));
  bars.forEach((e,i)=>e.style.transform='scaleX('+q.v[i]/limit+')');
- get('sol-status').textContent=label;get('sol-status').dataset.kind=kind;
- get('sol-counter').textContent=num(done)+' / '+num(grid.length);
- get('sol-progress').style.transform='scaleX('+done/grid.length+')';
- get('sol-best').textContent=num(inc.orders)+' orders · '+money(inc.profit)+' profit';
- mark.setAttribute('transform','translate('+sx(q.orders)+' '+sy(q.profit)+')');mark.classList.toggle('loss',q.profit<0);
+ if(lastPhase!==label){set(status,label);lastPhase=label;}
+ if(lastKind!==kind){status.dataset.kind=kind;lastKind=kind;}
+ set(counter,num(done)+' / '+num(grid.length));
+ progress.style.transform='scaleX('+done/grid.length+')';
+ set(bestValue,num(inc.orders)+' orders · '+money(inc.profit)+' profit');
+ mark.setAttribute('transform','translate('+sx(q.orders)+' '+sy(q.profit)+')');
+ mark.classList.toggle('loss',q.profit<0);
  bestMark.setAttribute('transform','translate('+sx(inc.orders)+' '+sy(inc.profit)+')');
- trail.push([sx(q.orders),sy(q.profit)]);if(trail.length>8)trail.shift();
- trace.setAttribute('points',trail.map(p=>p.join(',')).join(' '));
-};
-const restart=now=>{started=now;previous='';trail=[];trace.setAttribute('points','');};
-get('sol-replay').addEventListener('click',()=>{restart(performance.now());});
+}
+trace.setAttribute('points','');
+function restart(now){started=now;finished=false;}
+get('sol-replay').addEventListener('click',()=>restart(performance.now()));
 show(base,base,0,'BASELINE','neutral');
 window.paintAllocationSolver=(now,on)=>{
- if(!on){active=false;return;}if(!active){active=true;restart(now);}
- if(rm){show(final,final,grid.length,'OPTIMAL FEASIBLE','ok');return;}
- const t=(now-started)/1000;
- if(t<1.1)show(base,base,0,'BASELINE','neutral');
- else if(t<3.1)show(extreme,base,0,'OVER-INCENTIVIZED','bad');
- else if(t<5.3)show(volume,base,0,'VOLUME-ONLY MAXIMUM','bad');
- else if(t<13.8){
-  const i=Math.min(history.length-1,Math.floor((t-5.3)/8.5*history.length)),h=history[i];
-  show(h.q,h.best,h.done,h.q.profit>=0?'SEARCHING · FEASIBLE':'SEARCHING · REJECT LOSS',h.q.profit>=0?'ok':'bad');
- }else show(final,final,grid.length,'OPTIMAL FEASIBLE','ok');
+ if(!on){active=false;return;}
+ if(!active){active=true;restart(now);}
+ if(finished)return;
+ if(rm){show(final,final,grid.length,'OPTIMAL FEASIBLE','ok');finished=true;return;}
+ const t=Math.max(0,(now-started)/1000);
+ if(t<.22)show(base,base,0,'BASELINE','neutral');
+ else if(t<1.05){
+  const q=blend(base,extreme,(t-.22)/.83);
+  show(q,base,0,'INCREASING INCENTIVES',q.profit<0?'bad':'neutral');
+ }else if(t<1.8){
+  const q=blend(extreme,volume,(t-1.05)/.75);
+  show(q,base,0,'MAXIMIZING VOLUME','bad');
+ }else if(t<2.05)show(volume,base,0,'VOLUME-ONLY MAXIMUM','bad');
+ else if(t<3.25){
+  const u=(t-2.05)/1.2,q=blend(volume,final,u);
+  show(q,base,Math.floor(grid.length*u),'SEARCHING FEASIBLE ALLOCATIONS',q.profit<0?'bad':'ok');
+ }else{show(final,final,grid.length,'OPTIMAL FEASIBLE','ok');finished=true;}
 };
 })();
