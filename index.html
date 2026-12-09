@@ -23,10 +23,11 @@
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=choreography-3">
+<link rel="stylesheet" href="assets/style.css?v=solver-4">
 
 <script>document.documentElement.classList.add('js')</script>
-<script src="assets/app.js?v=choreography-3" defer></script>
+<script src="assets/allocation-solver.js?v=solver-4" defer></script>
+<script src="assets/app.js?v=solver-4" defer></script>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -60,7 +61,44 @@
  </section>
 
  <section class="slide" id="s3" aria-label="Iterate to lift the metric">
-  <div class="in"><span></span><div class="step fx"><span class="mono">03</span><b>Iterate to lift the metric.</b><span>I refine the intervention, measure the lift, and build on what works.</span></div></div>
+  <div class="in">
+   <div id="allocation-solver" class="solver">
+    <div class="sol-head"><span>INCENTIVE ALLOCATION / SIMULATION</span><button type="button" id="sol-replay" aria-label="Replay allocation simulation">↻ Replay</button></div>
+    <div class="sol-objective"><strong>Maximize completed orders</strong> · profit ≥ $0 · budget ≤ $3,000</div>
+    <div class="sol-kpis">
+     <div class="sol-kpi"><span>Completed orders</span><strong id="sol-orders">1,000</strong></div>
+     <div class="sol-kpi"><span>Profit after incentives</span><strong id="sol-profit">$600</strong></div>
+    </div>
+    <div class="sol-body">
+     <div class="sol-bars">
+      <div class="sol-bar-title"><span>ALLOCATION</span><b id="sol-spent">$0 / $3,000</b></div>
+      <div class="sol-alloc"><div class="sol-alloc-label"><span>High sensitivity</span><span class="sol-value">$0</span></div><div class="sol-bar-track"><i class="sol-bar"></i></div></div>
+      <div class="sol-alloc"><div class="sol-alloc-label"><span>Medium sensitivity</span><span class="sol-value">$0</span></div><div class="sol-bar-track"><i class="sol-bar"></i></div></div>
+      <div class="sol-alloc"><div class="sol-alloc-label"><span>Low sensitivity</span><span class="sol-value">$0</span></div><div class="sol-bar-track"><i class="sol-bar"></i></div></div>
+     </div>
+     <svg id="sol-chart" class="sol-chart" viewBox="0 0 374 199" role="img" aria-label="Profit versus completed orders for illustrative incentive allocations. Green points satisfy the profit constraint; red points do not.">
+      <text x="40" y="9">Profit ($)</text>
+      <path class="sol-axis" fill="none" d="M40 12V162H356"/>
+      <g id="sol-dots"></g>
+      <line id="sol-zero" class="sol-zero" x1="40" x2="356" y1="72" y2="72"/>
+      <text id="sol-zero-label" x="43" y="68">$0 constraint</text>
+      <polyline id="sol-trace" class="sol-trace" points=""/>
+      <g id="sol-best-marker" class="sol-best-marker"><circle r="8"/></g>
+      <g id="sol-marker" class="sol-marker"><circle r="5"/><circle r="2"/></g>
+      <text x="34" y="16" text-anchor="end">1.2k</text><text x="34" y="162" text-anchor="end">−1.8k</text>
+      <text x="40" y="176" text-anchor="middle">1,000</text><text x="198" y="176" text-anchor="middle">1,500</text><text x="356" y="176" text-anchor="middle">2,000</text>
+      <text x="198" y="191" text-anchor="middle">Completed orders →</text>
+     </svg>
+    </div>
+    <div class="sol-foot">
+     <div class="sol-row"><span id="sol-status" class="sol-status">BASELINE</span><span class="sol-counter" id="sol-counter">0 / 5,456</span></div>
+     <div class="sol-progress-track"><i class="sol-progress" id="sol-progress"></i></div>
+     <div class="sol-best">Best feasible: <span id="sol-best">1,000 orders · $600 profit</span></div>
+     <div class="sol-note">Synthetic response curves · $100 grid increments · green = feasible, red = loss · replay of computed search</div>
+    </div>
+   </div>
+   <div class="step fx"><span class="mono">03</span><b>Iterate to lift the metric.</b><span>I refine the intervention and optimize the outcome under business constraints.</span></div>
+  </div>
  </section>
 
  <section class="slide s-list" id="s4" aria-labelledby="ex">
