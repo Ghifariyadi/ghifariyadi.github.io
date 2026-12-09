@@ -769,6 +769,14 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 .hd .home-symbol:active{transform:scale(.92)}
 .hd .home-symbol:focus-visible{outline:1px solid #B2D7F5;outline-offset:3px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){.hd .home-symbol{transition:none}}
+
+/* Soft, rounded home glyph; quiet interaction rather than a rigid architectural outline. */
+.hd .home-symbol{width:44px;height:44px;border-radius:50%;background:transparent;transition:background .24s ease,color .24s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.hd .home-symbol svg{width:28px;height:28px;color:#E5E5E2;opacity:1}
+.hd .home-symbol:hover{background:rgba(237,237,234,.06);transform:none}
+.hd .home-symbol:hover svg{transform:translateY(-1px);color:#B2D7F5}
+.hd .home-symbol:active{transform:scale(.9);background:rgba(237,237,234,.10)}
+@media(prefers-reduced-motion:reduce){.hd .home-symbol,.hd .home-symbol svg{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -776,7 +784,7 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 <div class="labels" id="labels" aria-hidden="true"></div>
 
 <header class="hd">
- <a class="brand home-action home-symbol" href="#s0" aria-label="Back to home" title="Home"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.1 16 4l12 10.1M7.5 11.2v15h6v-8h5v8h6v-15"/></svg></a>
+ <a class="brand home-action home-symbol" href="#s0" aria-label="Back to home" title="Home"><svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 13.7 13.8 6.5a3.4 3.4 0 0 1 4.4 0l8.6 7.2M8 12v11a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V12"/><path d="M13 26v-6a3 3 0 0 1 6 0v6"/></svg></a>
  <nav class="act header-actions" aria-label="Links"><a class="b header-contact" href="#s6"><span>Contact</span><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10h10.5m-4.5-4.5 4.5 4.5-4.5 4.5"/></svg></a></nav>
 </header>
 <nav class="ticks" id="ticks" aria-label="Slides"></nav>
