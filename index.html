@@ -261,31 +261,29 @@ body{font-optical-sizing:auto}
 @media(max-width:360px){.hd .home-action{font-size:18px;gap:3px}.hd .home-action svg{width:13px;height:13px}.motion-hud{left:36%}}
 @media print{#s6 .back-home{display:none}}
 
-/* Skills: lettering on the equator of a single rotating three-dimensional sphere. */
+/* A three-dimensional word cloud on an invisible sphere. */
 #s5 .in{justify-content:center}
 #s5 .skill-panel{max-width:42vw}
 #s5 .skill-panel .ttl{margin-bottom:27px}
 .skill-stack{display:grid;gap:7px;color:var(--mute);font-size:clamp(15px,1.25vw,18px);line-height:1.42}
 .stack-label{display:block;color:var(--ink);font-size:12px;letter-spacing:.045em;font-weight:500;margin-bottom:4px}
-.skill-theatre{position:absolute;left:46%;right:5%;top:50%;height:clamp(290px,56vh,540px);transform:translateY(-50%);display:flex;align-items:center;justify-content:center;pointer-events:none}
-.skill-reel{--orb-diameter:min(35vw,47vh,420px);--orb-radius:calc(var(--orb-diameter)*.5);position:relative;width:100%;height:100%;perspective:1000px;perspective-origin:50% 50%;transform-style:preserve-3d}
-.skill-orb{position:absolute;top:50%;left:50%;width:var(--orb-diameter);height:var(--orb-diameter);border-radius:50%;transform:translate(-50%,-50%) translateZ(-1px);background:radial-gradient(circle at 35% 26%,#26394c 0%,#142331 38%,#0e161e 65%,#0a0c10 100%);box-shadow:inset 0 0 0 1px rgba(151,188,218,.12),inset -22px -12px 45px rgba(0,0,0,.35);opacity:.94}
-.skill-face{--spin:24s;position:absolute;left:50%;top:50%;width:calc(var(--orb-diameter)*.74);height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;transform-origin:center;backface-visibility:hidden;opacity:0;will-change:transform,opacity;pointer-events:none}
-.skill-face:first-of-type{opacity:1}
-.skill-face strong{font:550 clamp(21px,2.15vw,33px)/1.13 var(--f);letter-spacing:-.04em;color:#EBF1F6;text-wrap:balance}
-.skill-face small{font:400 clamp(11px,.9vw,13px)/1.4 var(--f);color:#BBC9D6;max-width:30ch;text-wrap:balance}
-.js .skill-face{animation:orb-spin var(--spin) linear infinite both;animation-delay:var(--orb-delay);animation-play-state:paused}
+.skill-theatre{position:absolute;left:45%;right:5%;top:50%;height:clamp(290px,56vh,540px);transform:translateY(-50%);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.skill-reel{--orb-radius:min(16vw,22vh,195px);position:relative;width:100%;height:100%;perspective:1250px;perspective-origin:50% 50%;transform-style:preserve-3d}
+.skill-face{position:absolute;left:50%;top:50%;width:max-content;max-width:145px;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;transform-origin:center;opacity:0;will-change:transform,opacity;pointer-events:none}
+.skill-face strong{font:500 clamp(13px,1.3vw,19px)/1.24 var(--f);letter-spacing:-.018em;color:#E0E8EF;text-wrap:balance}
+.skill-face small{font:400 10px/1.35 var(--f);color:#A1B1C2;max-width:22ch;text-wrap:balance}
+.js .skill-face{animation:cloud-spin 20s linear infinite both;animation-delay:var(--orb-delay);animation-play-state:paused}
 .js #s5.on .skill-reel:not(.paused) .skill-face{animation-play-state:running}
-@keyframes orb-spin{
- 0%{transform:translate(-50%,-50%) rotateY(0deg) translateZ(var(--orb-radius));opacity:1;z-index:8}
- 10%{transform:translate(-50%,-50%) rotateY(36deg) translateZ(var(--orb-radius));opacity:.46;z-index:6}
- 20%{transform:translate(-50%,-50%) rotateY(72deg) translateZ(var(--orb-radius));opacity:.06;z-index:2}
- 25%{transform:translate(-50%,-50%) rotateY(90deg) translateZ(var(--orb-radius));opacity:0}
- 50%{transform:translate(-50%,-50%) rotateY(180deg) translateZ(var(--orb-radius));opacity:0;z-index:0}
- 75%{transform:translate(-50%,-50%) rotateY(270deg) translateZ(var(--orb-radius));opacity:0}
- 80%{transform:translate(-50%,-50%) rotateY(288deg) translateZ(var(--orb-radius));opacity:.06;z-index:2}
- 90%{transform:translate(-50%,-50%) rotateY(324deg) translateZ(var(--orb-radius));opacity:.46;z-index:6}
- 100%{transform:translate(-50%,-50%) rotateY(360deg) translateZ(var(--orb-radius));opacity:1;z-index:8}
+@keyframes cloud-spin{
+ 0%{transform:translate(-50%,-50%) rotateY(0deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(0deg);opacity:1}
+ 12.5%{transform:translate(-50%,-50%) rotateY(45deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-45deg);opacity:0.72}
+ 25%{transform:translate(-50%,-50%) rotateY(90deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-90deg);opacity:0.32}
+ 37.5%{transform:translate(-50%,-50%) rotateY(135deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-135deg);opacity:0.14}
+ 50%{transform:translate(-50%,-50%) rotateY(180deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-180deg);opacity:0.09}
+ 62.5%{transform:translate(-50%,-50%) rotateY(225deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-225deg);opacity:0.14}
+ 75%{transform:translate(-50%,-50%) rotateY(270deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-270deg);opacity:0.32}
+ 87.5%{transform:translate(-50%,-50%) rotateY(315deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-315deg);opacity:0.72}
+ 100%{transform:translate(-50%,-50%) rotateY(360deg) rotateX(var(--latitude)) translateZ(var(--orb-radius)) rotateX(calc(-1 * var(--latitude))) rotateY(-360deg);opacity:1}
 }
 .skill-pause{position:absolute;bottom:0;right:0;background:none;border:0;color:var(--dim);font:400 12px/1 var(--f);min-height:44px;padding:0 8px;cursor:pointer;pointer-events:auto}
 .skill-pause:hover{color:var(--ink)}
@@ -336,27 +334,24 @@ html:not(.js) #s5 .skill-face,.nogl #s5 .skill-face{position:static;animation:no
 html:not(.js) #s5 .skill-face strong,.nogl #s5 .skill-face strong{font-size:14px}
 html:not(.js) #s5 .skill-face small,.nogl #s5 .skill-face small,html:not(.js) #s5 .skill-pause,.nogl #s5 .skill-pause{display:none}
 
-/* Physical orbital positions, with a consistent angular offset per label. */
+/* Compact labels at multiple latitudes; no literal sphere or background disc. */
 @media(max-width:720px){
- .skill-theatre{top:12%;height:44%}
- .skill-reel{--orb-diameter:min(72vw,35svh,320px);perspective:850px}
- .skill-face strong{font-size:clamp(19px,5.5vw,26px)}
- .skill-face small{font-size:11px;max-width:25ch}
- .skill-pause{bottom:-10px}
+ .skill-theatre{top:12%;height:44%;left:8px;right:8px}
+ .skill-reel{--orb-radius:min(30vw,16svh,136px);perspective:1000px}
+ .skill-face{max-width:110px;gap:3px}
+ .skill-face strong{font-size:clamp(12px,3.5vw,16px)}
+ .skill-face small{font-size:9px;line-height:1.25}
+ .skill-pause{bottom:-8px;right:var(--pad)}
 }
 @media(max-width:720px) and (max-height:650px){
  .skill-theatre{top:14%;height:36%}
- .skill-reel{--orb-diameter:min(67vw,31svh,260px)}
- .skill-face strong{font-size:19px}
- .skill-face small{font-size:10px}
+ .skill-reel{--orb-radius:min(28vw,15svh,116px)}
+ .skill-face strong{font-size:12px}
+ .skill-face small{font-size:9px}
 }
-@media(prefers-reduced-motion:reduce){
- .skill-orb{display:none}
- .skill-face{width:auto;will-change:auto}
-}
-html:not(.js) .skill-orb,.nogl .skill-orb{display:none}
-html:not(.js) #s5 .skill-face,.nogl #s5 .skill-face{width:auto}
-@media print{.skill-orb{display:none}.skill-face{width:auto}}
+@media(prefers-reduced-motion:reduce){.skill-face{width:auto;max-width:none;will-change:auto}}
+html:not(.js) #s5 .skill-face,.nogl #s5 .skill-face{width:auto;max-width:none}
+@media print{.skill-face{width:auto;max-width:none}}
 </style>
 </head>
 <body>
@@ -437,15 +432,15 @@ html:not(.js) #s5 .skill-face,.nogl #s5 .skill-face{width:auto}
  <section class="slide s-list" id="s5" aria-labelledby="sk">
  <div class="in">
   <div class="skill-theatre">
-   <div class="skill-reel" id="skill-reel" aria-label="Areas of work"><div class="skill-orb" aria-hidden="true"></div>
-    <div class="skill-face" style="--longitude:0deg;--orb-delay:0s"><strong>ETL &amp; automation</strong><small>Data pipelines · workflow orchestration</small></div>
-    <div class="skill-face" style="--longitude:45deg;--orb-delay:-3s"><strong>Dashboards &amp; monitoring</strong><small>Business metrics · performance tracking</small></div>
-    <div class="skill-face" style="--longitude:90deg;--orb-delay:-6s"><strong>Behavioral analysis</strong><small>User segmentation · price sensitivity</small></div>
-    <div class="skill-face" style="--longitude:135deg;--orb-delay:-9s"><strong>Forecasting</strong><small>LightGBM · XGBoost</small></div>
-    <div class="skill-face" style="--longitude:180deg;--orb-delay:-12s"><strong>Experimentation</strong><small>A/B tests · effect estimation</small></div>
-    <div class="skill-face" style="--longitude:225deg;--orb-delay:-15s"><strong>Causal inference</strong><small>DiD · RDD · IV · matching · synthetic control</small></div>
-    <div class="skill-face" style="--longitude:270deg;--orb-delay:-18s"><strong>Text analytics</strong><small>LLM labeling</small></div>
-    <div class="skill-face" style="--longitude:315deg;--orb-delay:-21s"><strong>Optimization</strong><small>Constrained allocation · decision support</small></div>
+   <div class="skill-reel" id="skill-reel" aria-label="Areas of work">
+    <div class="skill-face" style="--latitude:28deg;--orb-delay:0s"><strong>ETL &amp; automation</strong><small>Data pipelines · workflow orchestration</small></div>
+    <div class="skill-face" style="--latitude:-28deg;--orb-delay:-2.5s"><strong>Dashboards &amp; monitoring</strong><small>Business metrics · performance tracking</small></div>
+    <div class="skill-face" style="--latitude:28deg;--orb-delay:-5s"><strong>Behavioral analysis</strong><small>User segmentation · price sensitivity</small></div>
+    <div class="skill-face" style="--latitude:-28deg;--orb-delay:-7.5s"><strong>Forecasting</strong><small>LightGBM · XGBoost</small></div>
+    <div class="skill-face" style="--latitude:28deg;--orb-delay:-10s"><strong>Experimentation</strong><small>A/B tests · effect estimation</small></div>
+    <div class="skill-face" style="--latitude:-28deg;--orb-delay:-12.5s"><strong>Causal inference</strong><small>DiD · RDD · IV · matching · synthetic control</small></div>
+    <div class="skill-face" style="--latitude:28deg;--orb-delay:-15s"><strong>Text analytics</strong><small>LLM labeling</small></div>
+    <div class="skill-face" style="--latitude:-28deg;--orb-delay:-17.5s"><strong>Optimization</strong><small>Constrained allocation · decision support</small></div>
    </div>
    <button type="button" class="skill-pause" id="skill-pause" aria-pressed="false">Pause</button>
   </div>
