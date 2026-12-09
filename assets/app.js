@@ -177,7 +177,7 @@ const vec3 PC=vec3(.78,.8,.86);
 vec3 rY(vec3 d,float a){float c=cos(a);float s=sin(a);return vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);}
 const vec3 LD=vec3(-.46,.56,.69);
 float lt(vec3 d){return max(dot(normalize(d),LD),0.);}
-vec3 spectral(vec3 d,float t){vec3 n=normalize(d);float w=.5+.5*sin(3.6*n.x+2.4*n.y+1.8*n.z+t*.23);float q=.5+.5*sin(4.0*n.y-2.2*n.z+t*.16);vec3 c=mix(vec3(.24,.39,1.),vec3(.62,.25,.97),w);c=mix(c,vec3(.12,.9,.97),smoothstep(.2,.95,q)*smoothstep(-.45,.7,n.x));return mix(c,vec3(1.,.53,.64),.48*smoothstep(.5,1.,-n.y)*w);}
+vec3 spectral(vec3 d,float t){vec3 n=normalize(d);float w=.5+.5*sin(3.6*n.x+2.4*n.y+1.8*n.z+t*.23);float q=.5+.5*sin(4.0*n.y-2.2*n.z+t*.16);vec3 c=mix(vec3(.15,.66,.55),vec3(.80,1.,.33),w);c=mix(c,vec3(.47,.91,.71),smoothstep(.2,.95,q)*smoothstep(-.45,.7,n.x));return mix(c,vec3(.91,1.,.87),.65*smoothstep(.5,1.,-n.y)*w);}
 vec4 shade(vec3 col,float a,vec3 d){float l=lt(d);float f=smoothstep(-.4,1.,d.z);return vec4(mix(col*.55,mix(col,vec3(1.),.5),l*l),a*(.12+.55*l+.33*f));}
 vec3 sph(float la,float lo){float a=radians(la);float o=radians(lo-175.)+.3*sin(uTime*.1);return vec3(cos(a)*sin(o),sin(a),cos(a)*cos(o))*1.2;}
 vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
