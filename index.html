@@ -39,7 +39,7 @@ window.addEventListener('load',function(){
 });
 </script>
 <script src="assets/allocation-solver.js?v=editorial-final-20" defer></script>
-<script src="assets/app.js?v=matte-social-25" defer></script>
+<script src="assets/app.js?v=skills-globe-28" defer></script>
 <!-- Portfolio editorial refresh -->
 
 <style id="reading-refinement">
@@ -260,6 +260,67 @@ body{font-optical-sizing:auto}
 }
 @media(max-width:360px){.hd .home-action{font-size:18px;gap:3px}.hd .home-action svg{width:13px;height:13px}.motion-hud{left:36%}}
 @media print{#s6 .back-home{display:none}}
+
+/* Skills: a three-dimensional typographic reel with a persistent, readable stack. */
+#s5 .in{justify-content:center}
+#s5 .skill-panel{max-width:42vw}
+#s5 .skill-panel .ttl{margin-bottom:27px}
+.skill-stack{display:grid;gap:7px;color:var(--mute);font-size:clamp(15px,1.25vw,18px);line-height:1.42}
+.stack-label{display:block;color:var(--ink);font-size:12px;letter-spacing:.045em;font-weight:500;margin-bottom:4px}
+.skill-theatre{position:absolute;left:47%;right:6%;top:50%;height:clamp(250px,37vh,400px);transform:translateY(-50%);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.skill-reel{position:relative;width:100%;height:100%;perspective:680px;transform-style:preserve-3d}
+.skill-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;transform-style:preserve-3d;backface-visibility:hidden;opacity:0;will-change:transform,opacity}
+.skill-face:first-child{opacity:1}
+.skill-face strong{font:550 clamp(28px,3.4vw,56px)/1.1 var(--f);letter-spacing:-.045em;color:#D5E8F7;text-wrap:balance}
+.skill-face small{font:400 clamp(12px,1.1vw,16px)/1.4 var(--f);color:var(--mute);max-width:35ch;text-wrap:balance}
+.js .skill-face{animation:skill-turn 19.2s linear infinite both;animation-delay:var(--delay);animation-play-state:paused}
+.js #s5.on .skill-reel:not(.paused) .skill-face{animation-play-state:running}
+@keyframes skill-turn{
+ 0%,7.5%{opacity:1;transform:translate3d(0,0,42px) rotateX(0deg)}
+ 12.5%{opacity:.19;transform:translate3d(0,-34%, -65px) rotateX(55deg)}
+ 19%{opacity:0;transform:translate3d(0,-68%,-145px) rotateX(88deg)}
+ 19.01%,81%{opacity:0;transform:translate3d(0,68%,-145px) rotateX(-88deg)}
+ 87.5%{opacity:.19;transform:translate3d(0,34%,-65px) rotateX(-55deg)}
+ 100%{opacity:1;transform:translate3d(0,0,42px) rotateX(0deg)}
+}
+.skill-pause{position:absolute;bottom:0;right:0;background:none;border:0;color:var(--dim);font:400 12px/1 var(--f);min-height:44px;padding:0 8px;cursor:pointer;pointer-events:auto}
+.skill-pause:hover{color:var(--ink)}
+/* Globe hit area only covers the visual, leaving the timeline and vertical scroll alone. */
+.globe-drag{position:absolute;left:47%;right:7%;top:18%;bottom:18%;z-index:1;pointer-events:none;touch-action:pan-y;cursor:grab;outline-offset:4px}
+.js #s4.on .globe-drag{pointer-events:auto}
+.globe-drag.dragging{cursor:grabbing}
+.globe-hint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);white-space:nowrap;font:400 12px/1.4 var(--f);color:var(--dim);pointer-events:none}
+.nogl .globe-drag{display:none}
+@media(max-width:720px){
+ #s5 .in{justify-content:flex-end}
+ #s5 .skill-panel{max-width:none;padding-top:20px}
+ #s5 .skill-panel .ttl{margin-bottom:18px}
+ .skill-stack{font-size:15px;gap:5px}
+ .stack-label{margin-bottom:2px}
+ .skill-theatre{left:var(--pad);right:var(--pad);top:13%;height:39%;transform:none}
+ .skill-face strong{font-size:clamp(25px,7.4vw,35px)}
+ .skill-face small{font-size:13px;max-width:34ch}
+ .skill-pause{right:0;bottom:-4px}
+ .globe-drag{left:var(--pad);right:var(--pad);top:10%;bottom:auto;height:42%}
+ .globe-hint{bottom:4%;font-size:11px}
+}
+@media(max-width:720px) and (max-height:650px){
+ .skill-theatre{top:15%;height:34%}
+ #s5 .skill-panel .ttl{margin-bottom:12px}
+ .skill-stack{font-size:14px;gap:4px}
+ .skill-face strong{font-size:25px}
+ .skill-face small{font-size:12px}
+ .globe-drag{height:35%}
+}
+@media(prefers-reduced-motion:reduce){
+ .skill-theatre{position:static;transform:none;width:100%;height:auto;order:2;display:block}
+ #s5 .in{justify-content:flex-end;gap:16px}
+ .skill-reel{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .js .skill-face,.skill-face{animation:none!important;position:static;opacity:1;transform:none;display:block;text-align:left}
+ .skill-face strong{font-size:14px;letter-spacing:0}
+ .skill-face small,.skill-pause{display:none}
+}
+@media print{.globe-drag,.skill-pause{display:none}.skill-theatre{position:static;transform:none;height:auto}.skill-reel{display:grid;grid-template-columns:repeat(2,1fr);height:auto}.js .skill-face,.skill-face{position:static;opacity:1;animation:none;transform:none}.skill-face strong{font-size:16px}}
 </style>
 </head>
 <body>
@@ -323,6 +384,7 @@ body{font-optical-sizing:auto}
 
  <section class="slide s-list" id="s4" aria-labelledby="ex">
   <div class="in">
+   <div id="globe-drag" class="globe-drag" tabindex="0" role="group" aria-label="Interactive globe. Drag horizontally or use left and right arrow keys to rotate."><span class="globe-hint">Drag to rotate</span></div>
    <div class="panel fx">
     <h2 class="ttl" id="ex">From Jakarta to Berkeley.</h2>
     <dl class="rows">
@@ -337,17 +399,31 @@ body{font-optical-sizing:auto}
  </section>
 
  <section class="slide s-list" id="s5" aria-labelledby="sk">
-  <div class="in">
-   <div class="panel fx">
-    <h2 class="ttl" id="sk">What I work with.</h2>
-    <dl class="rows">
-     <div><dt>Causal inference</dt><dd>A/B tests<i>&nbsp;· </i>Difference-in-differences<i>&nbsp;· </i>Matching<i>&nbsp;· </i>Synthetic control<i>&nbsp;· </i>RDD<i>&nbsp;· </i>IV</dd></div>
-     <div><dt>Modeling</dt><dd>Forecasting (LightGBM, XGBoost)<i>&nbsp;· </i>Segmentation<i>&nbsp;· </i>LLM labeling<i>&nbsp;· </i>Optimization</dd></div>
-     <div><dt>Data</dt><dd>Python<i>&nbsp;· </i>R<i>&nbsp;· </i>SQL<i>&nbsp;· </i>BigQuery<i>&nbsp;· </i>MaxCompute<i>&nbsp;· </i>Airflow<i>&nbsp;· </i>Looker Studio<i>&nbsp;· </i>Tableau</dd></div>
-    </dl>
+ <div class="in">
+  <div class="skill-theatre">
+   <div class="skill-reel" id="skill-reel" aria-label="Areas of work">
+    <div class="skill-face" style="--delay:0s"><strong>ETL &amp; automation</strong><small>Data pipelines · workflow orchestration</small></div>
+    <div class="skill-face" style="--delay:-16.8s"><strong>Dashboards &amp; monitoring</strong><small>Business metrics · performance tracking</small></div>
+    <div class="skill-face" style="--delay:-14.399999999999999s"><strong>Behavioral analysis</strong><small>User segmentation · price sensitivity</small></div>
+    <div class="skill-face" style="--delay:-12s"><strong>Forecasting</strong><small>LightGBM · XGBoost</small></div>
+    <div class="skill-face" style="--delay:-9.6s"><strong>Experimentation</strong><small>A/B tests · effect estimation</small></div>
+    <div class="skill-face" style="--delay:-7.199999999999999s"><strong>Causal inference</strong><small>DiD · RDD · IV · matching · synthetic control</small></div>
+    <div class="skill-face" style="--delay:-4.8s"><strong>Text analytics</strong><small>LLM labeling</small></div>
+    <div class="skill-face" style="--delay:-2.4s"><strong>Optimization</strong><small>Constrained allocation · decision support</small></div>
+   </div>
+   <button type="button" class="skill-pause" id="skill-pause" aria-pressed="false">Pause</button>
+  </div>
+  <div class="panel skill-panel fx">
+   <h2 class="ttl" id="sk">From data to decisions.</h2>
+   <div class="skill-stack">
+    <span class="stack-label">Tech stack</span>
+    <div class="stack-line">SQL · Python · R</div>
+    <div class="stack-line">BigQuery · MaxCompute · Airflow</div>
+    <div class="stack-line">Looker Studio · Tableau</div>
    </div>
   </div>
- </section>
+ </div>
+</section>
 
  <section class="slide s-end" id="s6" aria-labelledby="lt">
   <div class="in">
