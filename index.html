@@ -39,7 +39,7 @@ window.addEventListener('load',function(){
 });
 </script>
 <script src="assets/allocation-solver.js?v=editorial-final-20" defer></script>
-<script src="assets/app.js?v=aircraft-3d-24" defer></script>
+<script src="assets/app.js?v=matte-social-25" defer></script>
 <!-- Portfolio editorial refresh -->
 
 <style id="reading-refinement">
@@ -203,6 +203,24 @@ body{font-optical-sizing:auto}
  #s4 .panel::before{content:"";position:absolute;z-index:-1;inset:-22px -32px -22px calc(-1 * var(--pad));pointer-events:none;background:linear-gradient(to right,rgba(10,10,11,.98) 0%,rgba(10,10,11,.92) 75%,rgba(10,10,11,0) 100%)}
 }
 @media print{#s4 .panel::before{display:none}}
+
+/* Contact as a quiet editorial index, not a collection of UI cards. */
+#s6 .contact-directory{display:grid;max-width:350px;width:100%;margin-top:24px}
+#s6 .social-entry{display:grid;grid-template-columns:90px minmax(0,1fr) 18px;align-items:center;gap:14px;min-height:48px;text-decoration:none;padding:4px 0;color:var(--ink);border:0;background:none;transition:color .2s ease}
+#s6 .social-name{font-size:19px;font-weight:500;letter-spacing:-.025em}
+#s6 .social-handle{font-size:14px;color:var(--dim);font-weight:400;transition:color .2s}
+#s6 .social-arrow{display:grid;place-items:center;color:var(--mute);transition:transform .24s cubic-bezier(.22,.8,.2,1),color .2s}
+#s6 .social-entry:hover .social-arrow,#s6 .social-entry:focus-visible .social-arrow{transform:translate(3px,-3px);color:var(--ink)}
+#s6 .social-entry:hover .social-handle{color:var(--ink)}
+@media(max-width:720px){
+ #s6 .end{top:clamp(16px,4svh,36px)}
+ #s6 .contact-directory{max-width:310px;margin-top:18px}
+ #s6 .social-entry{grid-template-columns:78px minmax(0,1fr) 18px;gap:12px;min-height:44px}
+ #s6 .social-name{font-size:17px}
+ #s6 .social-handle{font-size:13px}
+}
+@media(max-width:720px) and (max-height:650px){#s6 .end{top:10px}#s6 .contact-directory{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){#s6 .social-arrow{transition:none}}
 </style>
 </head>
 <body>
@@ -297,7 +315,7 @@ body{font-optical-sizing:auto}
    <span></span>
    <div class="end fx">
     <h2 class="name" id="lt">Let’s talk.</h2>
-    <div class="links contact-links" aria-label="Social profiles"><a class="b" href="https://www.linkedin.com/in/ghifariyadi/" target="_blank" rel="noopener">LinkedIn</a><a class="b" href="https://x.com/ghifariydi" target="_blank" rel="noopener">X</a><a class="b" href="https://github.com/ghifariyadi" target="_blank" rel="noopener">GitHub</a></div>
+    <nav class="contact-directory" aria-label="Social profiles"><a class="social-entry" href="https://www.linkedin.com/in/ghifariyadi/" target="_blank" rel="noopener"><span class="social-name">LinkedIn</span><span class="social-handle">ghifariyadi</span><span class="social-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a><a class="social-entry" href="https://x.com/ghifariydi" target="_blank" rel="noopener"><span class="social-name">X</span><span class="social-handle">@ghifariydi</span><span class="social-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a><a class="social-entry" href="https://github.com/ghifariyadi" target="_blank" rel="noopener"><span class="social-name">GitHub</span><span class="social-handle">ghifariyadi</span><span class="social-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a></nav>
    </div>
    <div class="foot mono fx"><span>© 2026 Ghifariyadi M. · Berkeley, CA · <span class="clk"></span></span><span>Rendered live in WebGL.</span></div>
   </div>
