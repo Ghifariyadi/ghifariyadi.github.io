@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<style>.who .affiliation{display:flex;align-items:center;gap:.5em;flex-wrap:wrap;margin-bottom:8px}.who img{display:inline-block;object-fit:contain;flex:none;vertical-align:middle;height:auto;max-width:none}.who .aff-berkeley{width:100px}.who .aff-gojek{width:66px}@media(max-width:600px){.who .aff-berkeley{width:86px}.who .aff-gojek{width:58px}}</style>
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/app.js" defer></script>
 </head>
@@ -38,28 +39,28 @@
 <nav class="ticks" id="ticks" aria-label="Slides"></nav>
 
 <main class="deck">
- <section class="slide" id="s0" aria-label="Start with everyone">
+ <section class="slide" id="s0" aria-label="How I approach a project">
   <div class="in">
    <div class="fx">
     <h1 class="name">Ghifariyadi&nbsp;M.</h1>
     <p class="l1">I figure out which levers move a metric, then test whether they actually did.</p>
-    <p class="who mono">Causal inference · UC Berkeley, May 2027 · before that, Gojek</p>
+    <p class="who mono"><span class="affiliation">Causal inference at <img class="aff-berkeley" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAA3BAMAAABXx313AAAAMFBMVEXr6+vr6+vr6+vr6+sAuCMAuCMAuCMAuCMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACqWB/lAAAACHRSTlMAVar/AFWq/6d0NgAAAAT4SURBVHja1Zc9c+NGEoafnt3yihuI3WBwKwWrARg5s+T//xNW2ot8iUDcJSu7SpiREnFdZbSDAT9F6u7qzOAmAoHhg0ZPz9vvSAMgCnhacHyYHnwq9vnrkX+8BwM8Y1Lp3ZFZlYr64tB9449jwbxvCdf4LcgN4foYW/TgbZU3vjOAlyu/g3CYQH/frabtjPY+/ydohgzx2Lx89H5+A70e3e7P/3VsswaQE6Ed0NOgycD/H5qTRp1PhNaD++IvSsjJ0Eo6Gdq7E6ED/Uosm7qI8b7kadFgqqbeeSBNY1siKYrY+221H8ag59Nc2S1UEYa7cD2stFbmwBeoYq6s3VST3CRp+gWzCPCFRoF3wCUyMSYfr0bC7G+36bt9emD5ImfDrzfIhxw++QPw7bdPwwPhx/bbw6V9Az7qS4b5D7+kj/YhL78rw2JJerjwdkyIWlNyAEjsoc8h4ikjDWMSxhJKUA8Z7+R6nUm9g5aZeoKUAM+eC9pvv9wuCDdaUt4BHRWQCdN2sVWT4h1BE9BvGkc9lB4YGVYCp2mzjN4vSoRELwo7rmCb+m6T1diD0a1Q48I5wIIAueiykLcrpM9IXE/0TL3qPf0aHaYdlAmbP0uRB0fiCo3voFnADKTsG9sqLl+j63b97k1ZWkEbQBqjdtguviErsRPAzEgpvdr64fy+dCITU2/TuthFK6VPGQfNIGkXTVasU2YzUuv7GujA9X15w8942jRzZQ6pXUUSvxb8DjpFhPL2g2P2mAFhWOxNaDfa00UB9H5PQ7x87TGyxLyf+7KKnrY1X4Apr9Fv9d2mPHy7MzuiiP93DWwG1ZHP2Q1PkXQEfTisd5/bUnD5TbfiGUXyIXQ+hva71S56XTrKbrL1FVo4GpQywIKg4K8n7KOvDpkFf+t7h9Fv7vWHvKWMMCA2vEIHGIoUHBldmbKXl7xv75p8oO3S4UcLAXokQt7z4QmuD7iZsFU9EvGMd4wib4eW36CjdKjVhAFCvUnULrqsQwVtCSLcmNl8ulWz4wosCMoA0tRm87gx5lVjVt2MHzGUapXqYgL6AFXN4wPgvytiZj/8Qxo7k4myHC8yfoktX369QCZmH+6qiwsmE8+TMyZm9vgAwMXwAPAu/DhJy++Ty8tL87Y8Wk7OgP4XQlwul4QPubp4WS5Fv8HvKvby8t0Av+VS83JpaZknZ8DjaAguiwjJWs63Rcdsq7McPEVaaa+b46P6WtXm9ydzvzcn89fBT4aWdDL0qmH89WiZbtBBRY1AHaAOTS2NIo2aNI1FaqCJVE0EaRSJBKikaahqQqOiEqutrbtKNQGEoJWaqkSZGgRtaMBE1E2mMGM2Wl8agmEgKBJDNGqpURl3OkBM2/7aS4JcJdMuvP+7nreZYdHnf4UOtP0ave3gqr1l+jQKRyv9vdE+jZ7maW0t8551D4CLZEwh5mct2ynFDFMcMR3b8tNqk0hGMOVJAe1GMTTfQ/s/FVw0UyuzcxbzQvLzjfsq4zzriAYyTc8QgamP6Oh7Bw5JEchTuO14hOFONyeyjODjGUBC1DEhKFPuwJ8BGw8gYXPSCoBaLjr4NAVV4bmI7EpfnlSzADxrJalXVAHcgjOYkEGGvgRZbw61AYbZVXY6IDnMa6fT2U/dxkmm+edcHPT8ShZJmBd7/HzdwbPTg6QiTjPdd1b/xovIkZmvXMW7n7cOZn8CMk/xXtn5cTcAAAAASUVORK5CYII=" width="180" height="55" alt="UC Berkeley"> · May 2027</span><span class="affiliation">Previously at <img class="aff-gojek" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAAqBAMAAADGyk2gAAAAMFBMVEXr6+vr6+vr6+vr6+sAuCMAuCMAuCMAuCMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACqWB/lAAAACHRSTlMAVar/AFWq/6d0NgAAAAQ4SURBVHjapZdPb9xUFMV/z7EKQZX67BnUBhCynVZs03ZZK0zRgITUTUHqihXl+/ABqEBCrKqoINQdUWIqlw1Skl0RScYGsiik8RgRKQIZPxbv2fM8k4ZG8WLGfn+Oz733nGtbAODG6W3PYzzeT+OEMx2uxnt8VwKe55GeDY85gOXHH0t9Of96b6c+PUrkydICdH+9K5sp0ZsL8tMDzr/01Ao5vignc+LKF2cN2f3tfXtkvnfp1BRfQ1kM47e6s1c+PQtDB/cHOTV0a3AmwPj29NhlWzqePTN1a4Sc1aHrBvpMjYWZdwarzbQfQvFLQFHqCzUqAV8yAkQkzUBTbFAuj64DUGwnuB+EAOL8wNjFCQHfkRRALwCxuFuC0LQjCSLamETrwa4bXwSg/swdUj34MAC4vGUiumoF6uhIJgA9qddsNgMh1KXjSgD143BQJe7ggd5rCPp2ckJzk4DuidPk0ZGQ4XwvAYo0WU3j1erGFoCIdZ2D4/LvteU0R2ATxBUA7MTJHe9C/xvEEoB2pgMUmR+2+0elH7RAAajRn5FsBjRB3JsAdcp7ISzeKillC+hBnVHo2AI4GHMgJdrrQsKoZHQNYRM0GdiPByHAldTNAfqpKUYGFKYyKgeypkYC/i1BbZmYDUEDeOg+ktokrJvVGqME/SOgBqibSaCUIFQng6bB8oyberh/+LZd2XqyEUpzIRqGvd7EP46EcVsrlTam8pL1SV1bJvZfOetCYde/UVHXlKIL9cJ9wVbTFKvjm8Hxh7IV6T5nTp8LG1ZrSU7I73YCyEL8fIYhxxGWGl02pW9u1+FfF1qbTgmIuMmW0hjKkBCyMZ2apKgF9AB6xuMZOQQNw777tR7eGVhZzHVH8Bv0QMutbAAdCSLwA7RYC3AMQ86zrFcdakG2JJzQ0xvIoRd6ixLyNomR50WGqAJVIqQB7CfVJkBBJQGexY2s/SicaNyPZCN2yEBEUaPnNiJnXWcmXcuguJekgaU/+3GqmpKOOy6yV9UgcBWA+Givuv/uhZUB52xBF3ZDHF3Tu9r9m7qfH1j3lCJwdLpeXXUH360M3TTUVtQtW21aFFQ2+bWg67xTRc+N8wBwPrnHkKS6IzvyrjciqUZ/Gb54clxYYj5QIUWm06AA6jGI4dwSALsrMDino/g977wkzi1NmWJRqo3nGjpZM8/U4cBNNR57M44uX9jiTnVDLxZvwDsm0CTpPH+CWUOqk95tTJr7aWweaNtxE6svbbe1rxMnAyb1VNdTDxuCSyKSeFctzQH4wUmN0qGqsu7QH/GkYYrF69GUwp1wamDmpT0llNpuJUD9VTXdHNU0ofrEtl3Fn2t3pGuAajM4EXExvSs7+SsgX95foP5yVC9Xkp8fjtrJo38kQP1Tp8YLFE//57Nib/uVo+03c/aeXCq+ja38HP0tXqZ40hXNQnECQf4DAN5xppD2FyIAAAAASUVORK5CYII=" width="160" height="42" alt="Gojek"></span></p>
    </div>
-   <div class="step fx"><span class="mono">00</span><b>Start with everyone.</b><span>A city of trips. Each dot is a ride. At Gojek that’s 20M+ people a month.</span></div>
+   <div class="step fx"><span class="mono">00</span><b>How I approach a project.</b><span>I start with the population, understand the problem, and define the metric I want to move. Each dot represents a user.</span></div>
    <p class="hint mono fx">Scroll ↓</p>
   </div>
  </section>
 
- <section class="slide" id="s1" aria-label="Randomize">
-  <div class="in"><span></span><div class="step fx"><span class="mono">01</span><b>Randomize.</b><span>Split the city into zones by chance, so the change is the only difference.</span></div></div>
+ <section class="slide" id="s1" aria-label="Test a hypothesis">
+  <div class="in"><span></span><div class="step fx"><span class="mono">01</span><b>Test a hypothesis.</b><span>When possible, I randomly assign users to treatment and control groups to test a proposed change.</span></div></div>
  </section>
 
- <section class="slide" id="s2" aria-label="Measure the gap">
-  <div class="in"><span></span><div class="step a fx"><span class="mono">02</span><b>Measure the gap.</b><span>Like the cut in airport pickup waits at CGK.</span></div></div>
+ <section class="slide" id="s2" aria-label="Measure the effect">
+  <div class="in"><span></span><div class="step a fx"><span class="mono">02</span><b>Measure the effect.</b><span>I estimate how much of the observed change can be attributed to the intervention.</span></div></div>
  </section>
 
  <section class="slide" id="s3" aria-label="Find the lever">
-  <div class="in"><span></span><div class="step fx"><span class="mono">03</span><b>Find the lever.</b><span>Then work out how far to pull it: which price, which incentive.</span></div></div>
+  <div class="in"><span></span><div class="step fx"><span class="mono">03</span><b>Find the lever.</b><span>I use the evidence to decide what to change, for whom, and by how much.</span></div></div>
  </section>
 
  <section class="slide s-list" id="s4" aria-labelledby="ex">
