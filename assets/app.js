@@ -478,7 +478,26 @@ try{
  ST.forEach((s,si)=>s.L.forEach(l=>{const e=document.createElement('span');e.className='lbl '+(l.c||'')+(l.al?' '+l.al:'');e.textContent=l.t;lab.appendChild(e);LBL.push({e,si,j:LBL.filter(q=>q.si===si).length,p:l.p,window:l.window,metric:l.metric,al:l.al||'c',on:false,w:0})}));
 
  const rot=(ax,ay)=>{const cx=Math.cos(ax),sx=Math.sin(ax),cy=Math.cos(ay),sy=Math.sin(ay);return new Float32Array([cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy])};
- const camOf=(c,t,port)=>({ax:c.ax,ay:c.ay+c.sw*Math.sin(t*.11),ox:(port?c.offP:c.off)[0],oy:(port?c.offP:c.off)[1],k:port?asp*Math.min(c.kP,c.capP?c.capP/asp:Infinity):c.k});
+ // Fit the world between the actual bio and the section-00 copy on portrait screens.
+ const heroTop=$('#s0 .in > .fx'),heroBottom=$('#s0 .step');
+ let heroFit=null;
+ function fitHero(){
+  if(!heroTop||!heroBottom||!H||!W)return;
+  const top=heroTop.getBoundingClientRect(),bottom=heroBottom.getBoundingClientRect();
+  const start=top.bottom+Math.max(14,H*.021),end=bottom.top-Math.max(17,H*.024);
+  const diameter=Math.max(50,Math.min(W*.61,end-start));
+  const projectedRadius=2.2*1.32/Math.sqrt(36-1.32*1.32);
+  heroFit={k:diameter/(H*projectedRadius),oy:1-2*((start+end)/2)/H};
+ }
+ const measureHero=()=>{if(Math.abs(sT)<.05)fitHero();};
+ addEventListener('resize',()=>requestAnimationFrame(measureHero),{passive:true});
+ if(document.fonts?.ready)document.fonts.ready.then(measureHero);
+ if(typeof ResizeObserver!=='undefined'){const hr=new ResizeObserver(measureHero);if(heroTop)hr.observe(heroTop);if(heroBottom)hr.observe(heroBottom);}
+ const camOf=(c,t,port)=>{
+  const v={ax:c.ax,ay:c.ay+c.sw*Math.sin(t*.11),ox:(port?c.offP:c.off)[0],oy:(port?c.offP:c.off)[1],k:port?asp*Math.min(c.kP,c.capP?c.capP/asp:Infinity):c.k};
+  if(port&&c===ST[0].cam&&heroFit){v.k=heroFit.k;v.oy=heroFit.oy;}
+  return v;
+ };
  let Rm=rot(0,0),K=1,OX=0,OY=0;
  const proj=p=>{const x=Rm[0]*p[0]+Rm[3]*p[1]+Rm[6]*p[2],y=Rm[1]*p[0]+Rm[4]*p[1]+Rm[7]*p[2],z=6-(Rm[2]*p[0]+Rm[5]*p[1]+Rm[8]*p[2]),cx=x*2.2/z*K/asp+OX,cy=y*2.2/z*K+OY;return[(cx+1)/2*W,(1-cy)/2*H]};
  let stageIndex=-1,segTime=0,expTime=0;
@@ -575,6 +594,7 @@ try{
  const frame=now=>{
   const dt=Math.min(.08,last?(now-last)/1000:0);last=now;if(!RM)T+=dt;
   spring(dt);
+  if(Math.abs(sT)<.01&&(!heroFit||stageIndex!==0))measureHero();
   const si=Math.round(sT);if(si!==stageIndex){stageIndex=si;if(si===1)segTime=RM?8.8:0;if(si===2)expTime=RM?7:0;}
   if(!RM&&Math.abs(sT-si)<.15){if(si===1)segTime=(segTime+dt)%10.9;if(si===2)expTime=Math.min(9.5,expTime+dt);}
   if(si===4){if(!drag&&!RM){globeIdle+=dt;globeYaw+=globeVelocity*dt;globeVelocity*=Math.exp(-dt*3.8);if(globeIdle>2.2)globeYaw+=dt*.045;}}else if(drag){drag=null;globeDrag?.classList.remove('dragging');}
