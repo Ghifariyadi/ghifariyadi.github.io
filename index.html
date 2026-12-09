@@ -23,7 +23,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=metric-type-10">
+<link rel="stylesheet" href="assets/style.css?v=iteration-sphere-11">
 
 <script>
 document.documentElement.classList.add('js');
@@ -38,8 +38,8 @@ window.addEventListener('load',function(){
  },1800);
 });
 </script>
-<script src="assets/allocation-solver.js?v=metric-type-8" defer></script>
-<script src="assets/app.js?v=metric-type-8" defer></script>
+<script src="assets/allocation-solver.js?v=iteration-sphere-11" defer></script>
+<script src="assets/app.js?v=iteration-sphere-11" defer></script>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -84,11 +84,7 @@ window.addEventListener('load',function(){
  <section class="slide" id="s3" aria-label="Iterate to lift the metric">
   <div class="in">
    <div id="allocation-solver" class="solver">
-    <div class="sol-head"><span>03 / CONSTRAINED SEARCH</span><button type="button" id="sol-replay" aria-label="Replay optimization simulation">↻ Replay</button></div>
-    <div class="sol-readouts">
-     <div class="sol-readout"><span>Completed orders · index</span><strong id="sol-orders">100</strong></div>
-     <div class="sol-readout"><span>Profit · index</span><strong id="sol-profit">+100</strong></div>
-    </div>
+    <div class="sol-head"><span>03 / ITERATIVE REFINEMENT</span><button type="button" id="sol-replay" aria-label="Replay optimization simulation">↻ Replay</button></div>
     <div class="sol-statusline"><span id="sol-status" class="sol-status">SAMPLING CANDIDATES</span><span id="sol-counter" class="sol-counter">00%</span></div>
     <div class="sol-end">
      <div class="sol-checklist" aria-label="Optimization constraints">
@@ -96,8 +92,8 @@ window.addEventListener('load',function(){
       <span class="sol-check"><i aria-hidden="true">✓</i>Profit non-negative</span>
       <span class="sol-check"><i aria-hidden="true">✓</i>Within budget</span>
      </div>
-     <div class="sol-note">3D incentive allocation space · blue: feasible · coral: loss</div>
-     <div class="sol-note">Illustrative search · not actual business metrics</div>
+     <div class="sol-note">Blue: feasible candidates · coral: rejected candidates</div>
+     <div class="sol-note">Conceptual animation · not actual business metrics</div>
     </div>
    </div>
    <div class="step fx"><span class="mono">03</span><b>Iterate to lift the metric.</b><span>I refine interventions and optimize the outcome under business constraints.</span><small class="case-example">Example in ride-hailing: maximize completed orders within profit and budget constraints.</small></div>
