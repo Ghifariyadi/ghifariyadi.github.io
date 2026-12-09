@@ -368,8 +368,7 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
   if(k<1.5){vec3 p=sph(A.x,A.y);c=vec4(GR,.07*(.3+.7*smoothstep(-.3,.7,p.z/1.2)));s=.7;return p;}
   vec3 J=sph(-6.12556,106.65583);vec3 K=sph(37.61889,-122.375);
   if(k<2.5){vec3 v0=normalize(J);vec3 v1=normalize(K);float om=acos(clamp(dot(v0,v1),-1.,1.));float u=A.x;
-   vec3 d=(sin((1.-u)*om)*v0+sin(u*om)*v1)/sin(om);float pu=fract(uTime*.16);float gw=exp(-(u-pu)*(u-pu)*120.);
-   c=vec4(mix(BL,vec3(.48,.76,.98),gw*.5),.35+.32*gw);s=.82+.20*gw;return d*1.2*(1.+.3*sin(3.14159*u));}
+   vec3 d=(sin((1.-u)*om)*v0+sin(u*om)*v1)/sin(om);c=vec4(vec3(.30,.54,.75),.30);s=.78;return d*1.2*(1.+.3*sin(3.14159*u));}
   vec3 cen=A.y<.5?J:K;vec3 n=normalize(cen);vec3 t1=normalize(cross(n,vec3(0.,1.,0.)));vec3 t2=cross(n,t1);
   float ph=fract(uTime*.5+A.y*.5);float a=A.x*6.2832;float r=.045+.06*ph;c=vec4(A.y<.5?WH:BL,.95*(1.-ph*.7));s=1.;
   return cen*1.01+(t1*cos(a)+t2*sin(a))*r;
@@ -458,10 +457,10 @@ try{
  let stageIndex=-1,segTime=0,expTime=0;
  // Lightweight solid aircraft mesh, projected and shaded in a high-DPI 2D canvas.
  const plane=document.createElement('canvas');
- const planeSize=58,planeDpr=Math.min(3,Math.max(2,devicePixelRatio||1));
+ const planeSize=72,planeDpr=Math.min(3,Math.max(2,devicePixelRatio||1));
  plane.width=plane.height=Math.round(planeSize*planeDpr);
  plane.setAttribute('aria-hidden','true');
- plane.style.cssText='position:absolute;left:0;top:0;width:58px;height:58px;pointer-events:none;opacity:0;will-change:transform,opacity';
+ plane.style.cssText='position:absolute;left:0;top:0;width:72px;height:72px;pointer-events:none;opacity:0;will-change:transform,opacity';
  lab.appendChild(plane);
  const pc=plane.getContext('2d');
  const mesh=[];
@@ -478,7 +477,7 @@ try{
   face(hi,base);face(lo.slice().reverse(),base);
   for(let i=0;i<lo.length;i++){let j=(i+1)%lo.length;face([lo[i],lo[j],hi[j],hi[i]],base);}
  };
- const silver=[202,213,224],wing=[158,178,199],tail=[175,194,213];
+ const silver=[231,233,235],wing=[191,199,208],tail=[208,216,224];
  tube([[-2.55,.025,.035],[-2.22,.16,.17],[-1.65,.29,.31],[1.4,.31,.34],[2.02,.24,.28],[2.35,.11,.15],[2.48,.018,.022]],0,0,silver,12);
  for(const sign of [-1,1]){
   slab([[.20*sign,.52],[2.05*sign,-.57],[2.14*sign,-.81],[.32*sign,-.80]],-.10,.015,wing);
@@ -508,14 +507,14 @@ try{
    const n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
    const nl=Math.hypot(...n)||1;
    // Directional light plus ambient, without bloom or halo.
-   const light=.61+.39*Math.abs((n[0]*-.43+n[1]*.32+n[2]*.84)/nl);
+   const light=.77+.23*Math.abs((n[0]*-.43+n[1]*.32+n[2]*.84)/nl);
    return {v,z:v.reduce((d,p)=>d+p[2],0)/v.length,color:'rgb('+f.base.map(c=>Math.round(Math.min(255,c*light))).join(',')+')'};
   }).sort((a,b)=>a.z-b.z);
   pc.setTransform(planeDpr,0,0,planeDpr,planeSize/2*planeDpr,planeSize/2*planeDpr);
   pc.clearRect(-planeSize/2,-planeSize/2,planeSize,planeSize);
   pc.lineJoin='round';pc.lineWidth=.28;
   for(const f of polys){
-   pc.beginPath();f.v.forEach((p,i)=>{const k=8.1*(1+.035*p[2]);const x=p[0]*k,y=-p[1]*k;if(i)pc.lineTo(x,y);else pc.moveTo(x,y);});pc.closePath();
+   pc.beginPath();f.v.forEach((p,i)=>{const k=10.6*(1+.025*p[2]);const x=p[0]*k,y=-p[1]*k;if(i)pc.lineTo(x,y);else pc.moveTo(x,y);});pc.closePath();
    pc.fillStyle=pc.strokeStyle=f.color;pc.fill();pc.stroke();
   }
  };
