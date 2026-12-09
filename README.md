@@ -2,10 +2,10 @@
 
 Personal site of Muhammad Ghifariyadi. Seven slides over one live 3D scene that changes shape as you scroll:
 
-1. Everyone: one lit 3D pillar of dots, like a strip plot column; dots keep climbing and drifting off the top while idle
-2. A random sample flows out of it into a treated pillar and a control pillar
-3. What would have happened vs with the forecast: two pillars on one baseline (an illustration, not real data)
-4. Two sliders, price and incentive: the knobs search, the completed-orders pillar grows, and they settle on the best setting
+1. Everyone: one big lit ball of dots, turning slowly
+2. A random sample keeps flowing out of it into a treated ball and a control ball
+3. What would have happened vs with the forecast: two balls side by side (an illustration, not real data)
+4. Two sliders, price and incentive: the knobs search, the completed-orders ball grows, and they settle on the best setting
 5. A globe, Jakarta to Berkeley, with the experience list
 6. A drawer of small method glyphs, with the skills list
 7. Contact
