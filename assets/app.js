@@ -81,12 +81,17 @@ const isLand=(la,lo)=>{const x=((Math.floor((lo+180)/1.5)%240)+240)%240,y=clamp(
    Everyone is one wide strip; a random sample flows out into a treated strip and a control strip;
    the two strips compare on a shared baseline (an illustration, not real data); then the dots become two sliders
    (price, incentive) whose knobs search for the setting that makes the completed-orders strip tallest.
-   Each point: A = spot in a unit strip (dense core, sparse tails) + role (0 everyone, 1 treated, 2 control, 3 flows),
+   Each strip is a lit 3D pillar: dots on the side of a unit cylinder, on its caps, and a few loose ones above and below.
+   Each point: A = spot on that unit pillar + role (0 everyone, 1 treated, 2 control, 3 flows),
                B = phase (also picks its part on the lever slide), which side a flowing dot goes to */
 function balls(){
- const st=mk(),R=rng(11),ord=perm(R);
- for(let n=0;n<N;n++){const t=R(),x=R()-.5,y=t<.91?R()-.5:t<.97?.5+R()*.2:-.5-R()*.1,q=R();
-  put(st,ord[n],x,y,(R()-.5)*.14,q<.62?0:q<.77?1:q<.92?2:3,R(),R(),0)}
+ const st=mk(),R=rng(11),ord=perm(R),G=2.399963;let si=0,ci=0;
+ const nC=Math.round(N*.16);
+ for(let n=0;n<N;n++){const t=R(),q=R();let x,y,z;
+  if(t<.78){const a=((si*.7548776662)%1)*6.2832,sh=1-.025*R()**2;y=((si*.5698402910)%1-.5)*.998;x=Math.cos(a)*sh;z=Math.sin(a)*sh;si++}
+  else if(t<.94){const k=ci>>1,r=Math.sqrt((k+.5)/(nC/2)),a=k*G;x=Math.cos(a)*Math.min(1,r);z=Math.sin(a)*Math.min(1,r);y=ci&1?-.5:.5;ci++}
+  else{const a=R()*6.2832,r=Math.sqrt(R())*.95;x=Math.cos(a)*r;z=Math.sin(a)*r;y=R()<.7?.52+R()*.22:-.52-R()*.1}
+  put(st,ord[n],x,y,z,q<.62?0:q<.77?1:q<.92?2:3,R(),R(),0)}
  return st}
 
 /* 4: the globe, Jakarta to Berkeley */
@@ -149,17 +154,17 @@ const sph=(la,lo,t,r)=>{const a=la*Math.PI/180,o=(lo-175)*Math.PI/180+.3*Math.si
 const glyphLabels=GLYPH.map((g,i)=>({t:g[0],p:[CELLS[i][0],CELLS[i][1]-.36,0]}));
 const iv=CELLS[5];['Z','X','Y'].forEach((t,i)=>glyphLabels.push({t,p:[iv[0]+[-.38,0,.38][i]*SX,iv[1]+.02,0],c:'k'}));
 const ST=[
- {g:'balls',ty:0,cam:{ax:.1,ay:-.18,sw:.08,off:[.3,-.04],offP:[0,-.13],k:1.05,kP:1.05},L:[]},
- {g:'balls',ty:1,cam:{ax:.08,ay:-.14,sw:.06,off:[.26,0],offP:[-.02,.06],k:1.02,kP:1.12},
+ {g:'balls',ty:0,cam:{ax:.24,ay:-.18,sw:.08,off:[.3,-.04],offP:[0,-.13],k:1.05,kP:1.05},L:[]},
+ {g:'balls',ty:1,cam:{ax:.2,ay:-.14,sw:.06,off:[.26,0],offP:[-.02,.06],k:1.02,kP:1.12},
   L:[{t:'treated zones',p:[.4,-.98,0],c:'a'},{t:'control zones',p:[1.55,-.98,0]},{t:'picked at random',p:[-.3,1.52,0]}]},
- {g:'balls',ty:2,cam:{ax:.06,ay:.1,sw:.05,off:[.26,.02],offP:[0,.1],k:1.1,kP:1.3},
+ {g:'balls',ty:2,cam:{ax:.16,ay:.1,sw:.05,off:[.26,.02],offP:[0,.1],k:1.1,kP:1.3},
   L:[{t:'what would have happened',p:[-.45,1.44,0]},{t:'with the forecast',p:[.55,.5,0],c:'a'},{t:'pickup wait ↑',p:[-1.0,-.95,0],c:'dimc',al:'l'},{t:'illustration',p:[1.05,-1.36,0],c:'dimc',al:'r'}]},
- {g:'balls',ty:3,cam:{ax:.08,ay:-.08,sw:.05,off:[.27,0],offP:[0,.08],k:1.02,kP:1.12},
+ {g:'balls',ty:3,cam:{ax:.16,ay:-.08,sw:.05,off:[.27,0],offP:[0,.08],k:1.02,kP:1.12},
   L:[{t:'price',p:[-1.66,.55,0],c:'k',al:'r'},{t:'incentive',p:[-1.66,-.3,0],c:'k',al:'r'},{t:'best setting',p:[-1.6+.62*2.2,.82,0],c:'a'},{t:'completed orders',p:[1.3,-1.06,0]},{t:'bar height = orders',p:[1.3,-1.26,0],c:'dimc'}]},
  {g:'globe',ty:4,cam:{ax:.3,ay:0,sw:0,off:[.34,0],offP:[0,.28],k:1.05,kP:1.55},
   L:[{t:'Jakarta · 2020–26',p:t=>sph(-6.2,106.8,t,1.21),c:'k',al:'r'},{t:'Berkeley · now',p:t=>sph(37.87,-122.27,t,1.21),c:'a',al:'l'}]},
  {g:'glyph',ty:5,cam:{ax:.03,ay:0,sw:.03,off:[.34,0],offP:[0,.33],k:.92,kP:1.33},L:glyphLabels},
- {g:'balls',ty:0,cam:{ax:.14,ay:.16,sw:.06,off:[.36,0],offP:[0,.5],k:.9,kP:.8},L:[]}];
+ {g:'balls',ty:0,cam:{ax:.26,ay:.16,sw:.06,off:[.36,0],offP:[0,.5],k:.9,kP:.8},L:[]}];
 
 const VS=`precision highp float;
 attribute vec4 a0;attribute vec4 b0;attribute vec4 a1;attribute vec4 b1;
@@ -174,29 +179,38 @@ float s5(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
 const vec3 PALE=vec3(.82,.87,1.);
 const vec3 GC=vec3(.62,.63,.68);
 const vec3 PC=vec3(.78,.8,.86);
+const vec3 LD=vec3(-.46,.56,.69);
+vec4 shd(vec3 col,float a,vec3 n,float tl){if(tl>.5)return vec4(col,a*.4*(tl-1.));float l=max(dot(n,LD),0.);float f=smoothstep(-.4,1.,n.z);return vec4(mix(col*.55,mix(col,vec3(1.),.5),l*l),a*(.12+.55*l+.33*f));}
 vec3 rY(vec3 d,float a){float c=cos(a);float s=sin(a);return vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);}
 vec3 sph(float la,float lo){float a=radians(la);float o=radians(lo-175.)+.3*sin(uTime*.1);return vec3(cos(a)*sin(o),sin(a),cos(a)*cos(o))*1.2;}
 vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
  c=vec4(WH,.5);s=1.;
  if(ty<3.5){
-  float ro=A.w;vec3 q=A.xyz;q.x+=.01*sin(uTime*.8+B.w*50.);q.y+=.008*cos(uTime*.6+B.w*37.);
+  float ro=A.w;vec3 a0=A.xyz;float tf=1.;
+  if(abs(a0.y)<.4995)a0.y=fract(a0.y+.5+uTime*.045)-.5;                                   // dots on the wall keep climbing
+  else if(a0.y>.505){float f=fract((a0.y-.52)/.22+uTime*.18);a0.y=.52+f*.26;tf=1.-f;}         // loose dots rise off the top and fade
+  else if(a0.y<-.505){float f=fract((-.52-a0.y)/.1+uTime*.12);a0.y=-.52-f*.12;tf=1.-f;}
+  vec3 q=rY(a0,uTime*.1);
+  float tl=step(.505,abs(q.y))*(1.+tf);float cp=step(tl,.5)*step(.4995,abs(q.y));
+  vec3 n=cp>.5?vec3(0.,sign(q.y),0.):normalize(vec3(q.x+1e-4,0.,q.z));
+  s=tl>.5?.7:.78+.42*smoothstep(-1.,1.,n.z);
   float side=step(.5,B.y);
   bool tr=(ro>.5&&ro<1.5)||(ro>2.5&&side<.5);
-  vec3 E1=vec3(-1.15,0.,-.3);vec3 T1=vec3(.4,0.,0.);vec3 C1=vec3(1.55,0.,0.);vec3 sE=vec3(1.,2.,1.);vec3 sS=vec3(.55,1.3,1.);
-  if(ty<.5){c=vec4(PC,.48);return q*vec3(1.9,2.3,1.);}
+  vec3 E1=vec3(-1.15,0.,-.3);vec3 T1=vec3(.4,0.,0.);vec3 C1=vec3(1.55,0.,0.);vec3 sE=vec3(.5,2.,.5);vec3 sS=vec3(.27,1.3,.27);
+  if(ty<.5){c=shd(PC,.8,n,tl);return q*vec3(.75,2.3,.75);}
   if(ty<1.5){
-   if(ro<.5){c=vec4(PC,.3);return E1+q*sE;}
+   if(ro<.5){c=shd(PC,.5,n,tl);return E1+q*sE;}
    if(ro>2.5){float u=fract(B.x+uTime*.16);float w=s5(u);float b=sin(u*3.14159);
     vec3 p=mix(E1+q*sE,(side<.5?T1:C1)+q*sS,w);p.y+=b*.38;p.z+=b*.2;
-    c=vec4(mix(PC,side<.5?BL:GC,w),.75*b);return p;}
-   if(tr){c=vec4(BL,.75);return T1+q*sS;}
-   c=vec4(GC,.6);return C1+q*sS;
+    c=vec4(mix(PC,side<.5?BL:GC,w),.75*b);s=1.;return p;}
+   if(tr){c=shd(BL,1.,n,tl);return T1+q*sS;}
+   c=shd(GC,.85,n,tl);return C1+q*sS;
   }
   if(ty<2.5){
    float y0=-1.15;
    if(ro<.5){if(B.x<.12){c=vec4(WH,.32);s=.8;return vec3(-1.+2.1*fract(B.x*8.33),y0,0.);}c=vec4(PC,0.);return E1+q*sE;}
-   if(tr){c=vec4(BL,.8);return vec3(.55,y0+.58*1.7,0.)+q*vec3(.62,.58,1.);}
-   c=vec4(GC,.6);return vec3(-.45,y0+1.7,0.)+q*vec3(.62,1.,1.);
+   if(tr){c=shd(BL,1.,n,tl);return vec3(.55,y0+.58*1.7,0.)+q*vec3(.3,.58,.3);}
+   c=shd(GC,.85,n,tl);return vec3(-.45,y0+1.7,0.)+q*vec3(.3,1.,.3);
   }
   float g=B.x;float ph=fract(uTime/7.);float am=1.-s5(ph/.62);
   float kp=clamp(.62+am*.34*sin(ph*23.),0.,1.);float ki=clamp(.4+am*.3*sin(ph*17.),0.,1.);
@@ -205,9 +219,9 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
   if(g<.28){bool ip=g>=.14;float u=fract(g/.14);float bu=ip?.4:.62;float nt=1.-step(.014,abs(u-bu));
    c=nt>.5?vec4(BL,.6):vec4(GC,.42);s=nt>.5?.9:.8;
    return (ip?I0:P0)+vec3((nt>.5?bu:u)*TW,(fract(g*977.)-.5)*(nt>.5?.18:.014),0.);}
-  if(g<.44){bool ip=g>=.36;vec3 cn=(ip?I0:P0)+vec3((ip?ki:kp)*TW,0.,.05);c=vec4(mix(WH,PALE,v),.4);return cn+q*vec3(.1,.24,1.);}
+  if(g<.44){bool ip=g>=.36;vec3 cn=(ip?I0:P0)+vec3((ip?ki:kp)*TW,0.,.05);c=shd(mix(WH,PALE,v),.6,n,tl);return cn+q*vec3(.06,.24,.06);}
   float hh=.3+1.5*v;vec3 col=mix(GC,BL,smoothstep(.15,.8,v));col=mix(col,PALE,smoothstep(.9,1.,v)*.5);
-  c=vec4(col,clamp(hh/1.5,.3,1.)*.7);return vec3(1.3,-.85+hh*.5,0.)+q*vec3(.5,hh,1.);
+  c=shd(col,clamp(hh/1.5,.3,1.),n,tl);return vec3(1.3,-.85+hh*.5,0.)+q*vec3(.24,hh,.24);
  }
  if(ty<4.5){
   float k=A.z;
