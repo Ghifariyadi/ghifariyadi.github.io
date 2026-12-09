@@ -487,6 +487,19 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
  #s0 .who .experience-line{margin-bottom:3px}
 }
 @media(max-width:360px){#s0 .hero-copy{font-size:15px;letter-spacing:-.035em}}
+
+/* Keep the entire opening clause, including its animated metric, on one line. */
+#s0 .hero-copy .hero-opening{display:flex;align-items:baseline;gap:.26em;white-space:nowrap;max-width:100%}
+#s0 .hero-copy .hero-lead{display:inline;flex:none;white-space:nowrap}
+#s0 .hero-copy .metric-line{display:inline-flex;flex:none;position:relative;align-self:center;width:max-content;gap:0}
+#s0 .hero-copy .metric-toggle{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin:0}
+#s0 .hero-copy .hero-tail{display:block}
+@media(min-width:721px){#s0 .hero-copy{font-size:clamp(14px,1.6vw,24px);max-width:48vw}}
+@media(max-width:720px){
+ #s0 .hero-copy{font-size:clamp(11px,3.48vw,17px);letter-spacing:-.025em;width:100%;max-width:100%;line-height:1.42}
+ #s0 .hero-copy .metric-window{font-size:1em}
+ #s0 .hero-copy .metric-toggle:not(:focus-visible){width:0;overflow:hidden}
+}
 </style>
 </head>
 <body>
@@ -506,10 +519,11 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
     <h1 class="name">Ghifariyadi&nbsp;M.</h1>
     <p class="l1 hero-copy">
      <span class="sr-only">I figure out which levers move business metrics, then test which changes work.</span>
-     <span class="hero-line hero-lead" aria-hidden="true">I figure out which levers <span class="move-word">move</span></span>
+     <span class="hero-opening"><span class="hero-line hero-lead" aria-hidden="true">I figure out which levers <span class="move-word">move</span></span>
      <span class="metric-line">
       <span class="metric-window" aria-hidden="true"><span class="metric-reel"><span>GMV,</span><span>completed orders,</span><span>conversion rate,</span><span>churn rate,</span><span>profit,</span><span>GMV,</span></span></span>
       <button class="metric-toggle" type="button" aria-label="Pause metric rotation" aria-pressed="false"><i class="pause-icon" aria-hidden="true"></i></button>
+     </span>
      </span>
      <span class="hero-line hero-tail" aria-hidden="true">then test which changes work.</span>
     </p>
