@@ -369,7 +369,7 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
   vec3 J=sph(-6.12556,106.65583);vec3 K=sph(37.61889,-122.375);
   if(k<2.5){vec3 v0=normalize(J);vec3 v1=normalize(K);float om=acos(clamp(dot(v0,v1),-1.,1.));float u=A.x;
    vec3 d=(sin((1.-u)*om)*v0+sin(u*om)*v1)/sin(om);float pu=fract(uTime*.16);float gw=exp(-(u-pu)*(u-pu)*120.);
-   c=vec4(mix(BL,WH,gw),.35+.65*gw);s=1.+gw;return d*1.2*(1.+.3*sin(3.14159*u));}
+   c=vec4(mix(BL,vec3(.48,.76,.98),gw*.5),.35+.32*gw);s=.82+.20*gw;return d*1.2*(1.+.3*sin(3.14159*u));}
   vec3 cen=A.y<.5?J:K;vec3 n=normalize(cen);vec3 t1=normalize(cross(n,vec3(0.,1.,0.)));vec3 t2=cross(n,t1);
   float ph=fract(uTime*.5+A.y*.5);float a=A.x*6.2832;float r=.045+.06*ph;c=vec4(A.y<.5?WH:BL,.95*(1.-ph*.7));s=1.;
   return cen*1.01+(t1*cos(a)+t2*sin(a))*r;
@@ -456,22 +456,76 @@ try{
  let Rm=rot(0,0),K=1,OX=0,OY=0;
  const proj=p=>{const x=Rm[0]*p[0]+Rm[3]*p[1]+Rm[6]*p[2],y=Rm[1]*p[0]+Rm[4]*p[1]+Rm[7]*p[2],z=6-(Rm[2]*p[0]+Rm[5]*p[1]+Rm[8]*p[2]),cx=x*2.2/z*K/asp+OX,cy=y*2.2/z*K+OY;return[(cx+1)/2*W,(1-cy)/2*H]};
  let stageIndex=-1,segTime=0,expTime=0;
- const plane=document.createElementNS('http://www.w3.org/2000/svg','svg');
- plane.setAttribute('viewBox','0 0 24 24');plane.setAttribute('width','20');plane.setAttribute('height','20');plane.setAttribute('aria-hidden','true');
- plane.style.cssText='position:absolute;left:0;top:0;pointer-events:none;opacity:0;overflow:visible;filter:drop-shadow(0 0 4px rgba(130,201,255,.7));will-change:transform,opacity';
- const planeShape=document.createElementNS('http://www.w3.org/2000/svg','path');planeShape.setAttribute('d','M12 1.5c1 0 1.7 1.1 1.7 2.3v5.3l7.8 5.2v2l-7.8-2.4v5l2.7 2v1.5L12 21l-4.4 1.4v-1.5l2.7-2v-5l-7.8 2.4v-2l7.8-5.2V3.8c0-1.2.7-2.3 1.7-2.3Z');planeShape.setAttribute('fill','#E3F4FF');plane.appendChild(planeShape);lab.appendChild(plane);
+ // Lightweight solid aircraft mesh, projected and shaded in a high-DPI 2D canvas.
+ const plane=document.createElement('canvas');
+ const planeSize=58,planeDpr=Math.min(3,Math.max(2,devicePixelRatio||1));
+ plane.width=plane.height=Math.round(planeSize*planeDpr);
+ plane.setAttribute('aria-hidden','true');
+ plane.style.cssText='position:absolute;left:0;top:0;width:58px;height:58px;pointer-events:none;opacity:0;will-change:transform,opacity';
+ lab.appendChild(plane);
+ const pc=plane.getContext('2d');
+ const mesh=[];
+ const face=(v,base)=>mesh.push({v,base});
+ // The jet is built in body coordinates: X = wingspan, Y = nose, Z = height.
+ const tube=(rings,x,z,base,n=10)=>{
+  const ring=(r,i)=>[x+r[1]*Math.cos(i/n*2*Math.PI),r[0],z+r[2]*Math.sin(i/n*2*Math.PI)];
+  for(let j=0;j<rings.length-1;j++)for(let i=0;i<n;i++)face([ring(rings[j],i),ring(rings[j],i+1),ring(rings[j+1],i+1),ring(rings[j+1],i)],base);
+  face(Array.from({length:n},(_,i)=>ring(rings[0],n-1-i)),base);
+  face(Array.from({length:n},(_,i)=>ring(rings[rings.length-1],i)),base);
+ };
+ const slab=(outline,z0,z1,base)=>{
+  const lo=outline.map(p=>[p[0],p[1],z0]),hi=outline.map(p=>[p[0],p[1],z1]);
+  face(hi,base);face(lo.slice().reverse(),base);
+  for(let i=0;i<lo.length;i++){let j=(i+1)%lo.length;face([lo[i],lo[j],hi[j],hi[i]],base);}
+ };
+ const silver=[202,213,224],wing=[158,178,199],tail=[175,194,213];
+ tube([[-2.55,.025,.035],[-2.22,.16,.17],[-1.65,.29,.31],[1.4,.31,.34],[2.02,.24,.28],[2.35,.11,.15],[2.48,.018,.022]],0,0,silver,12);
+ for(const sign of [-1,1]){
+  slab([[.20*sign,.52],[2.05*sign,-.57],[2.14*sign,-.81],[.32*sign,-.80]],-.10,.015,wing);
+  slab([[.1*sign,-1.62],[.84*sign,-2.09],[.9*sign,-2.25],[.12*sign,-2.24]],.02,.09,tail);
+  tube([[-.67,.12,.12],[-.49,.19,.19],[.16,.19,.19],[.29,.16,.16]],sign*.91,-.19,[160,181,201],10);
+  tube([[.295,.115,.115],[.30,.12,.12]],sign*.91,-.19,[40,61,81],10);
+  slab([[.14*sign,1.71],[.24*sign,1.67],[.19*sign,1.96],[.09*sign,2.06]],.23,.255,[55,83,107]);
+ }
+ // Vertical stabilizer; distinct lit and shadowed sides.
+ const fin=[[-.045,-1.32,.19],[-.045,-2.27,.95],[-.045,-2.45,.95],[-.045,-2.34,.12]];
+ const fin2=fin.map(p=>[.045,p[1],p[2]]);
+ face(fin,tail);face(fin2.slice().reverse(),tail);
+ for(let i=0;i<4;i++){let j=(i+1)%4;face([fin[i],fin[j],fin2[j],fin2[i]],tail);}
  const flightPoint=(u,t)=>{
   const a=sph(-6.12556,106.65583,t,1),b=sph(37.61889,-122.375,t,1);
   const om=Math.acos(Math.max(-1,Math.min(1,a.reduce((v,x,i)=>v+x*b[i],0))));
   const h=1.2*(1+.3*Math.sin(Math.PI*u));
   return a.map((x,i)=>(Math.sin((1-u)*om)*x+Math.sin(u*om)*b[i])/Math.sin(om)*h);
  };
+ const drawAircraft=(bank,pitch)=>{
+  if(!pc)return;
+  const cb=Math.cos(bank),sb=Math.sin(bank),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const view=p=>{const x=p[0]*cb+p[2]*sb,z=-p[0]*sb+p[2]*cb;return[x,p[1]*cp-z*sp,p[1]*sp+z*cp];};
+  const polys=mesh.map(f=>{
+   const v=f.v.map(view),a=v[0],b=v[1],c=v[2];
+   const u=b.map((x,i)=>x-a[i]),w=c.map((x,i)=>x-a[i]);
+   const n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
+   const nl=Math.hypot(...n)||1;
+   // Directional light plus ambient, without bloom or halo.
+   const light=.61+.39*Math.abs((n[0]*-.43+n[1]*.32+n[2]*.84)/nl);
+   return {v,z:v.reduce((d,p)=>d+p[2],0)/v.length,color:'rgb('+f.base.map(c=>Math.round(Math.min(255,c*light))).join(',')+')'};
+  }).sort((a,b)=>a.z-b.z);
+  pc.setTransform(planeDpr,0,0,planeDpr,planeSize/2*planeDpr,planeSize/2*planeDpr);
+  pc.clearRect(-planeSize/2,-planeSize/2,planeSize,planeSize);
+  pc.lineJoin='round';pc.lineWidth=.28;
+  for(const f of polys){
+   pc.beginPath();f.v.forEach((p,i)=>{const k=8.1*(1+.035*p[2]);const x=p[0]*k,y=-p[1]*k;if(i)pc.lineTo(x,y);else pc.moveTo(x,y);});pc.closePath();
+   pc.fillStyle=pc.strokeStyle=f.color;pc.fill();pc.stroke();
+  }
+ };
  const paintPlane=()=>{
   const vis=clamp((1-Math.abs(sC-4)-.78)/.12);
-  if(vis<=0||RM){plane.style.opacity='0';return;}
+  if(vis<=0||RM||!pc){plane.style.opacity='0';return;}
   const u=(T*.16)%1,fade=Math.min(clamp(u/.045),clamp((1-u)/.045));
   const p=proj(flightPoint(u,T)),q=proj(flightPoint(Math.min(1,u+.004),T)),r=proj(flightPoint(Math.max(0,u-.004),T));
   const angle=Math.atan2(q[1]-r[1],q[0]-r[0])*180/Math.PI+90;
+  drawAircraft(.38+.22*Math.sin(u*Math.PI*2),.37+.10*Math.cos(u*Math.PI*2));
   plane.style.transform='translate3d('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px,0) translate(-50%,-50%) rotate('+angle.toFixed(1)+'deg)';
   plane.style.opacity=(vis*fade).toFixed(3);
  };
