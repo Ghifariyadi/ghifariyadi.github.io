@@ -5,11 +5,19 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
-const sstep=t=>t*t*(3-2*t);
+const s5=t=>{t=clamp(t);return t*t*t*(t*(t*6-15)+10)};
 const eo=t=>{t=clamp(t);return 1-(1-t)**3};
 const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const gauss=r=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*r())};
 const html=document.documentElement;
+
+/* ---------- motion, all in one place ---------- */
+const SMOOTH=.65;      // seconds for the scroll spring to land (critically damped). Bigger is heavier.
+const INTRO=4.2;       // seconds for the particles to gather on first load
+const PARALLAX=1.1;    // how quickly the scene follows the mouse, per second
+const TEXT_FADE=2.4;   // outgoing text is gone after 1/TEXT_FADE of a slide of raw scroll
+const TEXT_DRIFT=34;   // px the outgoing text drifts per slide of raw scroll
+const STAGGER_HOLD=110;// ms the scroll must sit on a new slide before its text starts to reveal
 
 /* ---------- page bits that work without WebGL ---------- */
 if(location.hash==='#skim'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
@@ -20,16 +28,42 @@ $$('.copy').forEach(b=>b.addEventListener('click',async()=>{const st=$('.st',b);
  if(!ok){const r=document.createRange();r.selectNodeContents($('.addr',b));const g=getSelection();g.removeAllRanges();g.addRange(r)}
  st.textContent=ok?'copied':'selected, press copy';clearTimeout(b._t);b._t=setTimeout(()=>st.textContent='copy',1800)}));
 
-const slides=$$('.slide'),NS=slides.length,fxs=slides.map(s=>$$('.fx',s)),tk=$('#ticks');
+const slides=$$('.slide'),NS=slides.length,ins=slides.map(s=>$('.in',s)),tk=$('#ticks');
+const go=i=>slides[i].scrollIntoView({behavior:RM?'auto':'smooth'});
 slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';
  b.setAttribute('aria-label',(s.getAttribute('aria-label')||($('h1,h2',s)||{}).textContent||'Slide '+(i+1)).trim());
- b.addEventListener('click',()=>s.scrollIntoView({behavior:RM?'auto':'smooth'}));tk.appendChild(b)});
+ b.addEventListener('click',()=>go(i));tk.appendChild(b)});
 const tks=$$('button',tk);
-let sT=0,sC=0;
-const readS=()=>{const h=slides[0].getBoundingClientRect().height||innerHeight;sT=clamp(scrollY/h,0,NS-1)};
+
+/* raw scroll (sT), and a critically damped spring (sC, sV) that the scene follows */
+let sT=0,sC=0,sV=0;
+const readS=()=>{const h=slides[0].offsetHeight||innerHeight;sT=clamp(scrollY/h,0,NS-1)};
 addEventListener('scroll',readS,{passive:true});addEventListener('resize',readS);readS();sC=sT;
-const paintText=()=>{slides.forEach((s,i)=>{const d=sC-i,o=clamp(1-Math.abs(d)*1.7);fxs[i].forEach(e=>{e.style.opacity=o.toFixed(3);e.style.transform=`translate3d(0,${(-d*26).toFixed(1)}px,0)`})});
- const a=Math.round(sC);tks.forEach((t,i)=>t.classList.toggle('on',i===a))};
+const spring=dt=>{
+ if(RM){sC=sT;sV=0;return}if(dt<=0)return;
+ const w=2/SMOOTH,x=w*dt,e=1/(1+x+.48*x*x+.235*x*x*x),ch=sC-sT,tmp=(sV+w*ch)*dt;
+ sV=(sV-w*tmp)*e;let o=sT+(ch+tmp)*e;
+ if((sT-sC>0)===(o>sT)){o=sT;sV=0}   // never overshoot
+ sC=o;if(Math.abs(sC-sT)<1e-4&&Math.abs(sV)<1e-3){sC=sT;sV=0}};
+
+/* text: fixed layers. The one you leave fades and drifts with raw scroll; the one you reach reveals line by line */
+const RV=slides.map(s=>$$('.name,.l1,.who,.step>*,.ttl,.rows>div,.copy,.links,.foot,.hint',s));
+RV.forEach(l=>l.forEach((e,j)=>{e.classList.add('rv');e.style.setProperty('--i',j)}));
+const tO=new Float32Array(NS),tY=new Float32Array(NS);
+ins.forEach(el=>el.style.opacity='0');
+let cur=-1,cand=-1,candAt=0,arrived=false,textGate=0,lastTxt=0;
+const setCur=c=>{cur=c;arrived=false;slides.forEach((s,i)=>{s.classList.toggle('on',i===c);s.classList.toggle('past',i<c)});tks.forEach((t,i)=>t.classList.toggle('on',i===c))};
+const paintText=now=>{
+ const dt=lastTxt?Math.min(.1,(now-lastTxt)/1000):0;lastTxt=now;
+ const c=Math.round(sT);if(c!==cand){cand=c;candAt=now}
+ if(now>=textGate&&cand!==cur&&(RM||now-candAt>STAGGER_HOLD))setCur(cand);
+ for(let i=0;i<NS;i++){let o,y=0;
+  if(i===cur){if(!arrived&&Math.abs(sT-i)<.02)arrived=true;
+   if(arrived){const d=sT-i;o=clamp(1-Math.abs(d)*TEXT_FADE);y=RM?0:-d*TEXT_DRIFT}else o=1}
+  else o=RM?0:Math.max(0,tO[i]-dt*3.2);
+  if(o!==tO[i]||y!==tY[i]){tO[i]=o;tY[i]=y;ins[i].style.opacity=o.toFixed(3);ins[i].style.transform=y?`translate3d(0,${y.toFixed(1)}px,0)`:''}}};
+/* a link in another slide gets focus: bring that slide in */
+document.addEventListener('focusin',e=>{const i=slides.findIndex(s=>s.contains(e.target));if(i>=0&&i!==Math.round(sT))go(i)});
 
 /* ---------- the scene ---------- */
 const small=Math.min(innerWidth,innerHeight)<700;
@@ -161,6 +195,7 @@ const vec3 GR=vec3(.5,.52,.58);
 const vec3 BL=vec3(.33,.45,1.);
 const vec3 WH=vec3(.9,.91,.95);
 float eo(float x){x=clamp(x,0.,1.);return 1.-(1.-x)*(1.-x)*(1.-x);}
+float s5(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
 float g2(float x,float y,float cx,float cy,float s){float dx=x-cx;float dy=y-cy;return exp(-(dx*dx+dy*dy)/s);}
 float dem(vec2 c){
  float d=.95*g2(c.x,c.y,.25,.15,.45)+.45*g2(c.x,c.y,1.35,.85,.22)+.32*g2(c.x,c.y,-.6,.9,.25)+.25*g2(c.x,c.y,1.5,-.9,.2);
@@ -225,13 +260,13 @@ void main(){
  vec3 p0=pos(uTy0,a0,b0,c0,s0);
  vec3 p1=pos(uTy1,a1,b1,c1,s1);
  float r=b0.w;
- float k=smoothstep(0.,1.,clamp(uMix*1.45-r*.45,0.,1.));
+ float k=s5(uMix*1.3-r*.3);
  vec3 p=mix(p0,p1,k);
- p.y+=sin(k*3.14159)*(r-.5)*.6;
+ p.y+=sin(k*3.14159)*(r-.5)*.14;
  vec4 c=mix(c0,c1,k);float sz=mix(s0,s1,k);
- p+=.012*vec3(sin(uTime*.9+r*40.),cos(uTime*.7+r*31.),sin(uTime*.8+r*23.));
+ p+=.01*vec3(sin(uTime*.5+r*40.),cos(uTime*.43+r*31.),sin(uTime*.47+r*23.));
  vec3 sc=(vec3(fract(r*91.7),fract(r*47.3),fract(r*13.9))-.5)*vec3(13.,8.,5.);
- float it=clamp(uIntro*1.3-fract(r*7.3)*.3,0.,1.);it=1.-pow(1.-it,3.);
+ float it=s5(uIntro*1.35-fract(r*7.3)*.35);
  p=mix(sc,p,it);
  vec3 q=uRot*p;float z=6.-q.z;vec2 v=q.xy*2.2/z;
  vec4 o=vec4(v.x*uK/uAsp+uOff.x,v.y*uK+uOff.y,0.,1.);
@@ -264,13 +299,13 @@ try{
  const size=()=>{W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight;dpr=Math.min(small?1.75:2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);asp=W/H};
  size();new ResizeObserver(size).observe(cv);
 
- ST.forEach((s,si)=>s.L.forEach(l=>{const e=document.createElement('span');e.className='lbl '+(l.c||'')+(l.al?' '+l.al:'');e.textContent=l.t;lab.appendChild(e);LBL.push({e,si,p:l.p,al:l.al||'c',on:false,w:0})}));
+ ST.forEach((s,si)=>s.L.forEach(l=>{const e=document.createElement('span');e.className='lbl '+(l.c||'')+(l.al?' '+l.al:'');e.textContent=l.t;lab.appendChild(e);LBL.push({e,si,j:LBL.filter(q=>q.si===si).length,p:l.p,al:l.al||'c',on:false,w:0})}));
 
  const rot=(ax,ay)=>{const cx=Math.cos(ax),sx=Math.sin(ax),cy=Math.cos(ay),sy=Math.sin(ay);return new Float32Array([cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy])};
  const camOf=(c,t,port)=>({ax:c.ax,ay:c.ay+c.sw*Math.sin(t*.11),ox:(port?c.offP:c.off)[0],oy:(port?c.offP:c.off)[1],k:port?asp*c.kP:c.k});
  let Rm=rot(0,0),K=1,OX=0,OY=0;
  const proj=p=>{const x=Rm[0]*p[0]+Rm[3]*p[1]+Rm[6]*p[2],y=Rm[1]*p[0]+Rm[4]*p[1]+Rm[7]*p[2],z=6-(Rm[2]*p[0]+Rm[5]*p[1]+Rm[8]*p[2]),cx=x*2.2/z*K/asp+OX,cy=y*2.2/z*K+OY;return[(cx+1)/2*W,(1-cy)/2*H]};
- const paintLabels=()=>{for(const L of LBL){const w=clamp(1-Math.abs(sC-L.si)),o=clamp((w-.86)/.14)*clamp(intro*1.5-.5);
+ const paintLabels=()=>{for(const L of LBL){const w=clamp(1-Math.abs(sC-L.si)),o=clamp((w-.8-Math.min(L.j,10)*.01)/.1)*clamp(intro*1.4-.4);
   if(o<=0){if(L.on){L.e.style.opacity='0';L.on=false}continue}
   if(!L.on||!L.w)L.w=L.e.offsetWidth;const q=proj(typeof L.p==='function'?L.p(T):L.p),lw=L.w,m=8;
   const x=L.al==='l'?clamp(q[0],m,W-lw-m):L.al==='r'?clamp(q[0]-lw,m,W-lw-m):clamp(q[0]-lw/2,m,W-lw-m);
@@ -278,22 +313,23 @@ try{
 
  const frame=now=>{
   const dt=Math.min(.05,last?(now-last)/1000:0);last=now;if(!RM)T+=dt;
-  sC=RM?sT:sC+(sT-sC)*Math.min(1,dt*7);if(Math.abs(sT-sC)<.0004)sC=sT;
-  mx+=(tmx-mx)*Math.min(1,dt*3);my+=(tmy-my)*Math.min(1,dt*3);
-  const i=Math.min(NS-2,Math.floor(sC)),f=clamp(sC-i),e=sstep(f),port=asp<1,A=camOf(ST[i].cam,T,port),B=camOf(ST[i+1].cam,T,port);
-  Rm=rot(lerp(A.ax,B.ax,e)+my*.12,lerp(A.ay,B.ay,e)+mx*.3);K=lerp(A.k,B.k,e);OX=lerp(A.ox,B.ox,e);OY=lerp(A.oy,B.oy,e);
+  spring(dt);
+  const pk=Math.min(1,dt*PARALLAX);mx+=(tmx-mx)*pk;my+=(tmy-my)*pk;
+  const i=Math.min(NS-2,Math.floor(sC)),f=clamp(sC-i),port=asp<1,A=camOf(ST[i].cam,T,port),B=camOf(ST[i+1].cam,T,port);
+  Rm=rot(lerp(A.ax,B.ax,f)+my*.1,lerp(A.ay,B.ay,f)+mx*.24);K=lerp(A.k,B.k,f);OX=lerp(A.ox,B.ox,f);OY=lerp(A.oy,B.oy,f);
   gl.clear(gl.COLOR_BUFFER_BIT);bind(0,GEO[ST[i].g]);bind(1,GEO[ST[i+1].g]);
   gl.uniform1f(U.uTy0,ST[i].ty);gl.uniform1f(U.uTy1,ST[i+1].ty);gl.uniform1f(U.uMix,f);gl.uniform1f(U.uTime,T);gl.uniform1f(U.uIntro,intro);
   gl.uniformMatrix3fv(U.uRot,false,Rm);gl.uniform1f(U.uK,K);gl.uniform1f(U.uAsp,asp);gl.uniform2f(U.uOff,OX,OY);gl.uniform1f(U.uPx,dpr);gl.uniform1f(U.uSz,port?2.05:2.35);gl.uniform2f(U.uMs,ms[0],ms[1]);
   gl.drawArrays(gl.POINTS,0,N);
-  paintLabels();paintText();
+  paintLabels();paintText(now);
   requestAnimationFrame(frame);
  };
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1;ms=[tmx,-tmy]});
  document.addEventListener('pointerleave',()=>{tmx=tmy=0;ms=[9,9]});
  ok=true;html.classList.add('ready');
- if(!RM){const t0=performance.now(),run=now=>{intro=eo((now-t0)/2400);if(intro<1)requestAnimationFrame(run)};requestAnimationFrame(run)}
+ textGate=performance.now()+(RM?0:900);
+ if(!RM){const t0=performance.now(),run=now=>{intro=clamp((now-t0)/(INTRO*1000));if(intro<1)requestAnimationFrame(run)};requestAnimationFrame(run)}
  requestAnimationFrame(frame);
-}catch(err){html.classList.add('nogl');console.error(err)}
-if(!ok){const loop=()=>{sC=sT;paintText();requestAnimationFrame(loop)};loop()}
+}catch(err){html.classList.add('nogl');console.warn('WebGL off, showing text only:',err.message)}
+if(!ok){const loop=now=>{sC=sT;paintText(now);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 })();
