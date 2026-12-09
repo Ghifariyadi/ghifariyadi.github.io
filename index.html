@@ -39,7 +39,7 @@ window.addEventListener('load',function(){
 });
 </script>
 <script src="assets/allocation-solver.js?v=editorial-final-20" defer></script>
-<script src="assets/app.js?v=chapter-transition-49" defer></script>
+<script src="assets/app.js?v=behavior-profiles-51" defer></script>
 <!-- Portfolio editorial refresh -->
 
 <style id="reading-refinement">
@@ -639,6 +639,57 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
  .js #s-approach .chapter-next{opacity:1;transition:none}
 }
 @media print{.js #s-approach .chapter-line>span,.js #s-approach.on .chapter-line>span{opacity:1;transform:none;animation:none}.chapter-next{display:none}}
+
+/* Behavioral profiles: eight original human glyphs, each with two synthetic metrics. */
+#s-understand .in{justify-content:flex-end}
+#s-understand .behavior-scene{position:absolute;top:50%;left:44%;right:5%;height:min(55vh,430px);transform:translateY(-50%);pointer-events:none;isolation:isolate}
+#s-understand .behavior-person{position:absolute;left:var(--x);top:var(--y);width:24%;display:flex;flex-direction:column;align-items:center;gap:7px;transform:translateX(-50%);color:#929CA6;will-change:left,top,opacity,transform}
+#s-understand .behavior-person.frequent{color:#B4D4EA}
+#s-understand .behavior-tags{display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;font-size:clamp(10px,1.03vw,14px);line-height:1.18;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+#s-understand .behavior-visits{color:#DFE4E8;font-weight:400}
+#s-understand .behavior-visits strong{font-weight:550}
+#s-understand .behavior-use{font-size:.86em;color:#9DA5AE}
+#s-understand .behavior-figure{width:clamp(35px,4.3vw,61px);height:auto;transform:scale(var(--height));transform-origin:50% 100%;overflow:visible}
+#s-understand .behavior-groups{position:absolute;left:0;right:0;top:3%;display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:12px;font-size:clamp(11px,1.15vw,15px);color:#A5B3C0;letter-spacing:-.015em}
+#s-understand .behavior-groups span:first-child{color:#B4D4EA}
+#s-understand .behavior-note{position:absolute;bottom:0;left:0;right:0;text-align:center;color:#929290;font-size:11px;letter-spacing:.01em}
+.js #s-understand .behavior-person{opacity:0}
+.js #s-understand.on .behavior-person{animation:profile-arrive 5.7s cubic-bezier(.22,.75,.22,1) both;animation-delay:var(--delay)}
+.js #s-understand.on .behavior-tags{animation:profile-tags 5.7s ease both;animation-delay:var(--delay)}
+.js #s-understand .behavior-groups{opacity:0}
+.js #s-understand.on .behavior-groups{animation:profile-groups 5.7s ease both}
+.js #s-understand .behavior-note{opacity:0}
+.js #s-understand.on .behavior-note{animation:profile-note 1.2s ease .45s both}
+@keyframes profile-arrive{
+ 0%{left:var(--sx);top:var(--sy);transform:translate(-50%,13px) scale(.9);opacity:0}
+ 18%,49%{left:var(--sx);top:var(--sy);transform:translate(-50%,0) scale(1);opacity:1}
+ 82%,100%{left:var(--x);top:var(--y);transform:translate(-50%,0) scale(1);opacity:1}
+}
+@keyframes profile-tags{0%,19%{opacity:0;transform:translateY(5px)}32%,100%{opacity:1;transform:none}}
+@keyframes profile-groups{0%,78%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:none}}
+@keyframes profile-note{from{opacity:0}to{opacity:1}}
+@media(max-width:720px){
+ #s-understand .behavior-scene{left:var(--pad);right:var(--pad);top:13%;height:43%;transform:none}
+ #s-understand .behavior-person{gap:5px}
+ #s-understand .behavior-tags{font-size:clamp(10px,2.9vw,13px)}
+ #s-understand .behavior-figure{width:clamp(30px,9vw,42px)}
+ #s-understand .behavior-groups{font-size:11px;top:1%}
+ #s-understand .behavior-note{font-size:10px;bottom:-3%}
+ #s-understand .step{margin-top:auto}
+}
+@media(max-width:720px) and (max-height:650px){
+ #s-understand .behavior-scene{top:13%;height:41%}
+ #s-understand .behavior-person{gap:3px}
+ #s-understand .behavior-figure{width:28px}
+ #s-understand .behavior-tags{font-size:10px}
+ #s-understand .behavior-use{font-size:9px}
+ #s-understand .behavior-groups{font-size:10px}
+ #s-understand .behavior-note{bottom:-6%}
+}
+@media(prefers-reduced-motion:reduce){
+ .js #s-understand.on .behavior-person,.js #s-understand .behavior-person,.js #s-understand.on .behavior-tags,.js #s-understand.on .behavior-groups,.js #s-understand .behavior-groups,.js #s-understand.on .behavior-note,.js #s-understand .behavior-note{animation:none;opacity:1}
+}
+@media print{#s-understand .behavior-scene{position:relative;inset:auto;transform:none;height:320px;width:100%}.js #s-understand .behavior-person,.js #s-understand .behavior-groups,.js #s-understand .behavior-note{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -684,7 +735,21 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
  </section>
 
  <section class="slide" id="s-understand" aria-label="Understand user behavior">
-  <div class="in"><span></span><div class="step fx"><span class="mono">01</span><b>Understand user behavior</b><span>I start with the business problem: what changed, which users were affected, and what might be driving the change</span></div></div>
+  <div class="in">
+   <div class="behavior-scene" role="img" aria-label="Illustrative profiles show eight app users with different monthly visit frequencies and different numbers of use cases. Profiles group into frequent and occasional visitors.">
+    <div class="behavior-groups" aria-hidden="true"><span>Frequent visitors</span><span>Occasional visitors</span></div>
+    <div class="behavior-person frequent" style="--x:12.5%;--y:20%;--sx:37.5%;--sy:61%;--delay:0s;--height:1"><div class="behavior-tags"><span class="behavior-visits"><strong>18</strong> visits/mo</span><span class="behavior-use">3 use cases</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
+    <div class="behavior-person frequent" style="--x:37.5%;--y:20%;--sx:87.5%;--sy:20%;--delay:0.095s;--height:0.94"><div class="behavior-tags"><span class="behavior-visits"><strong>24</strong> visits/mo</span><span class="behavior-use">4 use cases</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
+    <div class="behavior-person frequent" style="--x:12.5%;--y:61%;--sx:62.5%;--sy:20%;--delay:0.19s;--height:0.89"><div class="behavior-tags"><span class="behavior-visits"><strong>12</strong> visits/mo</span><span class="behavior-use">1 use case</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
+    <div class="behavior-person frequent" style="--x:37.5%;--y:61%;--sx:12.5%;--sy:61%;--delay:0.28500000000000003s;--height:1.04"><div class="behavior-tags"><span class="behavior-visits"><strong>16</strong> visits/mo</span><span class="behavior-use">2 use cases</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
+    <div class="behavior-person occasional" style="--x:62.5%;--y:20%;--sx:12.5%;--sy:20%;--delay:0.38s;--height:0.92"><div class="behavior-tags"><span class="behavior-visits"><strong>3</strong> visits/mo</span><span class="behavior-use">1 use case</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
+    <div class="behavior-person occasional" style="--x:87.5%;--y:20%;--sx:62.5%;--sy:61%;--delay:0.475s;--height:1.03"><div class="behavior-tags"><span class="behavior-visits"><strong>5</strong> visits/mo</span><span class="behavior-use">2 use cases</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
+    <div class="behavior-person occasional" style="--x:62.5%;--y:61%;--sx:37.5%;--sy:20%;--delay:0.5700000000000001s;--height:1.01"><div class="behavior-tags"><span class="behavior-visits"><strong>2</strong> visits/mo</span><span class="behavior-use">1 use case</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
+    <div class="behavior-person occasional" style="--x:87.5%;--y:61%;--sx:87.5%;--sy:61%;--delay:0.665s;--height:0.88"><div class="behavior-tags"><span class="behavior-visits"><strong>4</strong> visits/mo</span><span class="behavior-use">3 use cases</span></div><svg class="behavior-figure" viewBox="0 0 44 64" aria-hidden="true"><ellipse cx="22" cy="61" rx="13" ry="2.3" fill="currentColor" opacity=".12"/><circle cx="22" cy="8.5" r="6.3" fill="currentColor" opacity=".91"/><path d="M15.3 17.8Q22 14.7 28.7 17.8L34.8 33.8Q36 37.2 32.8 38.5Q30.8 39 29.2 35.4L27.5 31.1 28.6 43.6 30.2 58Q30.3 60.1 27.2 60.1Q24.3 60.1 23.9 57.7L22 43.8 20.1 57.7Q19.7 60.1 16.8 60.1Q13.7 60.1 13.8 58L15.4 43.6 16.5 31.1 14.8 35.4Q13.2 39 11.2 38.5Q8 37.2 9.2 33.8Z" fill="currentColor" opacity=".74"/><path d="M15.3 18.4Q21.8 15.2 26.2 17.7L24.3 37.2 16.4 35.4Z" fill="#F2F6FA" opacity=".11"/></svg></div>
+    <div class="behavior-note">Illustrative user profiles</div>
+   </div>
+   <div class="step fx"><span class="mono">01</span><b>Understand user behavior</b><span>I start by identifying which users behave differently and what patterns set them apart</span></div>
+  </div>
  </section>
 
  <section class="slide" id="s1" aria-label="Find the right lever">
