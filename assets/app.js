@@ -208,14 +208,14 @@ uniform float uTy0;uniform float uTy1;uniform float uMix;uniform float uTime;uni
 uniform mat3 uRot;uniform float uK;uniform float uAsp;uniform vec2 uOff;uniform float uPx;uniform float uSz;uniform vec2 uMs;
 varying vec4 vC;
 varying float vSpark;
-const vec3 GR=vec3(.5,.52,.58);
-const vec3 BL=vec3(.33,.45,1.);
-const vec3 WH=vec3(.9,.91,.95);
+const vec3 GR=vec3(.52,.53,.49);
+const vec3 BL=vec3(.72,.93,.37);
+const vec3 WH=vec3(.95,.94,.87);
 float eo(float x){x=clamp(x,0.,1.);return 1.-(1.-x)*(1.-x)*(1.-x);}
 float s5(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
-const vec3 PALE=vec3(.82,.87,1.);
-const vec3 GC=vec3(.62,.63,.68);
-const vec3 PC=vec3(.78,.8,.86);
+const vec3 PALE=vec3(.95,.94,.84);
+const vec3 GC=vec3(.62,.64,.57);
+const vec3 PC=vec3(.78,.81,.72);
 vec3 rY(vec3 d,float a){float c=cos(a);float s=sin(a);return vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);}
 const vec3 LD=vec3(-.46,.56,.69);
 float lt(vec3 d){return max(dot(normalize(d),LD),0.);}
@@ -282,7 +282,7 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
  }
  if(ty<4.5){
   float k=A.z;
-  if(k<.5){vec3 p=sph(A.x,A.y);c=vec4(vec3(.66,.72,.9),.85*(.18+.82*smoothstep(-.3,.7,p.z/1.2)));s=1.05;return p;}
+  if(k<.5){vec3 p=sph(A.x,A.y);c=vec4(vec3(.66,.81,.59),.85*(.18+.82*smoothstep(-.3,.7,p.z/1.2)));s=1.05;return p;}
   if(k<1.5){vec3 p=sph(A.x,A.y);c=vec4(GR,.07*(.3+.7*smoothstep(-.3,.7,p.z/1.2)));s=.7;return p;}
   vec3 J=sph(-6.2,106.8);vec3 K=sph(37.87,-122.27);
   if(k<2.5){vec3 v0=normalize(J);vec3 v1=normalize(K);float om=acos(clamp(dot(v0,v1),-1.,1.));float u=A.x;
@@ -396,10 +396,13 @@ try{
   const cf=s5(f),sweep=RM?0:Math.sin(Math.PI*cf);
   Rm=rot(lerp(A.ax,B.ax,cf)+my*.065+sweep*.045,lerp(A.ay,B.ay,cf)+mx*.16+sweep*.10);
   K=lerp(A.k,B.k,cf)*(1.-.035*sweep);OX=lerp(A.ox,B.ox,cf);OY=lerp(A.oy,B.oy,cf);
+  if(Math.abs(sC-3)>.0002){
   gl.clear(gl.COLOR_BUFFER_BIT);bind(0,GEO[ST[i].g]);bind(1,GEO[ST[i+1].g]);
   gl.uniform1f(U.uTy0,ST[i].ty);gl.uniform1f(U.uTy1,ST[i+1].ty);gl.uniform1f(U.uMix,f);gl.uniform1f(U.uTime,T);gl.uniform1f(U.uIntro,intro);gl.uniform1f(U.uSeg,segTime);gl.uniform1f(U.uExp,expTime);
   gl.uniformMatrix3fv(U.uRot,false,Rm);gl.uniform1f(U.uK,K);gl.uniform1f(U.uAsp,asp);gl.uniform2f(U.uOff,OX,OY);gl.uniform1f(U.uPx,dpr);gl.uniform1f(U.uSz,port?2.25:2.7);gl.uniform2f(U.uMs,ms[0],ms[1]);
   gl.drawArrays(gl.POINTS,0,N);
+  }else if(!frame.solverCleared){gl.clear(gl.COLOR_BUFFER_BIT);}
+  frame.solverCleared=Math.abs(sC-3)<=.0002;
   paintLabels();paintText(now);
   html.dataset.deckLive='1';
   requestAnimationFrame(safeFrame);
