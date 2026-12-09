@@ -28,8 +28,7 @@ let started=0,active=false,finished=false;
 function show(q,elapsed,label,complete){
  window.allocationPhase=elapsed;
  const oi=Math.round(q.orders/base.orders*100),pi=Math.round(q.profit/base.profit*100);
- set(orders,String(oi));set(profit,(pi<0?'−':'+')+String(Math.abs(pi)));
- profit.classList.toggle('loss',q.profit<0);
+ if(orders)set(orders,String(oi));if(profit){set(profit,(pi<0?'−':'+')+String(Math.abs(pi)));profit.classList.toggle('loss',q.profit<0);}
  set(status,label);status.dataset.kind=complete?'ok':q.profit<0?'bad':'neutral';
  set(counter,String(Math.min(100,Math.floor(elapsed/5.6*100))).padStart(2,'0')+'%');
  const flags=[complete,complete,complete];
@@ -46,9 +45,9 @@ window.paintAllocationSolver=(now,on)=>{
  if(rm){show(final,5.6,'OPTIMIZED',true);finished=true;return;}
  const t=Math.max(0,(now-started)/1000);
  if(t<1.6)show(blend(base,extreme,t/1.6),t,'SAMPLING CANDIDATES',false);
- else if(t<2.5)show(blend(extreme,volume,(t-1.6)/.9),t,'TESTING VOLUME',false);
- else if(t<3.5)show(volume,t,'REJECTING LOSS-MAKING OPTIONS',false);
- else if(t<5.6)show(blend(volume,final,(t-3.5)/2.1),t,'CONVERGING TO FEASIBLE OPTIMUM',false);
+ else if(t<2.5)show(blend(extreme,volume,(t-1.6)/.9),t,'EVALUATING TRADE-OFFS',false);
+ else if(t<3.5)show(volume,t,'REJECTING INFEASIBLE OPTIONS',false);
+ else if(t<5.6)show(blend(volume,final,(t-3.5)/2.1),t,'REFINING THE INTERVENTION',false);
  else{show(final,5.6,'OPTIMIZED',true);finished=true;}
 };
 })();
