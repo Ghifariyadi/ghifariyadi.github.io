@@ -214,6 +214,7 @@ const glyphLabels=GLYPH.map((g,i)=>({t:g[0],p:[CELLS[i][0],CELLS[i][1]-.36,0]}))
 const iv=CELLS[5];['Z','X','Y'].forEach((t,i)=>glyphLabels.push({t,p:[iv[0]+[-.38,0,.38][i]*SX,iv[1]+.02,0],c:'k'}));
 const ST=[
  {g:'world',ty:6,cam:{ax:.13,ay:0,sw:.03,off:[.32,-.04],offP:[0,-.09],k:1.05,kP:1.12},L:[]},
+ {g:'balls',ty:7,cam:{ax:0,ay:0,sw:0,off:[0,0],offP:[0,0],k:.12,kP:.12},L:[]},
  {g:'balls',ty:0,cam:{ax:.12,ay:0,sw:.06,off:[.32,-.04],offP:[0,.24],k:1.05,kP:1.12,capP:.65},L:[]},
  {g:'balls',ty:1,cam:{ax:0,ay:0,sw:0,off:[.30,.06],offP:[0,.26],k:1.06,kP:.94,capP:.57},
   L:[
@@ -402,6 +403,7 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
   }
   return p;
  }
+ if(ty>6.5){c=vec4(0.);s=.1;return A.xyz*.08;}
  float cc=A.w;s=.95;
  if(cc<.5)c=vec4(GR,.55);else if(cc<1.5)c=vec4(BL,.85);else if(cc<2.5)c=vec4(WH,.72);else if(cc<3.5)c=vec4(GR,0.);else if(cc<4.5)c=vec4(GR,.2);else c=vec4(BL,.3);
  return A.xyz;
