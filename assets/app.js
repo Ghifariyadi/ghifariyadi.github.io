@@ -13,7 +13,7 @@ const html=document.documentElement;
 
 /* ---------- motion, all in one place ---------- */
 const SMOOTH=.59;      // seconds for the scroll spring to land (critically damped). Bigger is heavier.
-const INTRO=3.2;       // seconds for the particles to gather on first load
+const INTRO=.25;       // short startup label fade
 const PARALLAX=2.3;    // how quickly the scene follows the mouse, per second
 const TEXT_FADE=2.4;   // outgoing text is gone after 1/TEXT_FADE of a slide of raw scroll
 const TEXT_DRIFT=44;   // px the outgoing text drifts per slide of raw scroll
@@ -404,13 +404,7 @@ void main(){
  c.rgb=mix(c.rgb,vec3(.56,.82,1.),crest*strand*.30);
  sz*=1.+crest*strand*.30;
  p+=.006*vec3(sin(uTime*.5+r*40.),cos(uTime*.43+r*31.),sin(uTime*.47+r*23.));
- vec3 sc=(vec3(fract(r*91.7),fract(r*47.3),fract(r*13.9))-.5)*vec3(13.,8.,5.);
- float it=s5(uIntro*1.40-fract(r*7.3)*.40);
- // A corkscrew-like assembly during the initial gathering, not a hard cut.
- float whirl=sin(3.14159265*it);
- vec3 loose=rY(sc,whirl*(.55+.32*r));
- p=mix(loose,p,it);
- p.z+=whirl*.42*sin(r*19.);
+ float it=1.; // Start in the final shape; the canvas fades in using CSS.
  vec3 q=uRot*p;float z=6.-q.z;vec2 v=q.xy*2.2/z;
  vec4 o=vec4(v.x*uK/uAsp+uOff.x,v.y*uK+uOff.y,0.,1.);
  vec2 d=o.xy-uMs;d.x*=uAsp;float f=exp(-dot(d,d)/.015);
@@ -491,7 +485,7 @@ try{
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1;ms=[tmx,-tmy]});
  document.addEventListener('pointerleave',()=>{tmx=tmy=0;ms=[9,9]});
  ok=true;html.classList.add('ready');
- textGate=performance.now()+(RM?0:900);
+ textGate=performance.now()+(RM?0:100);
  if(!RM){const t0=performance.now(),run=now=>{intro=clamp((now-t0)/(INTRO*1000));if(intro<1)requestAnimationFrame(run)};requestAnimationFrame(run)}
  requestAnimationFrame(safeFrame);
 }catch(err){html.classList.add('nogl');console.warn('WebGL off, showing text only:',err.message)}
