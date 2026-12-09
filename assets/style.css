@@ -287,3 +287,8 @@ button{font:inherit;color:inherit}
  #s1 .step>span:not(.mono){font-size:13px}
  #s1 .case-example{font-size:9px}
 }
+
+/* Experiment: numerical outcome readouts, anchored to each sphere. */
+.lbl.exp-number{font:600 clamp(32px,3.8vw,58px)/1 var(--f);font-variant-numeric:tabular-nums;letter-spacing:-.045em;color:#EDEDEA;text-shadow:0 2px 12px #0A0A0B}
+.lbl.exp-number.a{color:#B2D7F5}
+@media(max-width:720px){.lbl.exp-number{font-size:clamp(28px,8vw,36px)}#s2 .step{max-width:100%;gap:5px}#s2 .step>span:not(.mono){font-size:14px;line-height:1.35}}
