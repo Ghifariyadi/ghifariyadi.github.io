@@ -84,6 +84,7 @@ const paintText=now=>{
  const dt=lastTxt?Math.min(.1,(now-lastTxt)/1000):0;lastTxt=now;
  const c=Math.round(sT);if(c!==cand){cand=c;candAt=now}
  if(now>=textGate&&cand!==cur&&(RM||now-candAt>STAGGER_HOLD))setCur(cand);
+ if(window.paintAllocationSolver)window.paintAllocationSolver(now,cur===3);
  for(let i=0;i<NS;i++){let o,y=0;
   if(i===cur){if(!arrived&&Math.abs(sT-i)<.02)arrived=true;
    if(arrived){const d=sT-i;o=clamp(1-Math.abs(d)*TEXT_FADE);y=RM?0:-d*TEXT_DRIFT}else o=1}
@@ -195,8 +196,7 @@ const ST=[
   {t:'compare outcomes',p:[0,1.35,0],window:[3.6,12]},
   {t:'illustrative lift',p:[.95,.98,0],c:'a',window:[5,12]},
   {t:'illustration · not observed data',p:[0,-1.5,0],c:'dimc'}]},
- {g:'balls',ty:3,cam:{ax:.1,ay:-.06,sw:.04,off:[.27,0],offP:[0,.1],k:1.02,kP:1.12},
-  L:[{t:'lever A',p:[-1.66,.55,0],c:'k',al:'r'},{t:'lever B',p:[-1.66,-.3,0],c:'k',al:'r'},{t:'candidate setting',p:[-1.6+.62*2.2,.82,0],c:'a'},{t:'target metric',p:[1.3,-.82,0]},{t:'illustrative outcome',p:[1.3,-1.02,0],c:'dimc'}]},
+ {g:'balls',ty:3,cam:{ax:.05,ay:0,sw:0,off:[.30,.06],offP:[0,.14],k:1.02,kP:1.12},L:[]},
  {g:'globe',ty:4,cam:{ax:.3,ay:0,sw:0,off:[.34,0],offP:[0,.28],k:1.05,kP:1.55},
   L:[{t:'Jakarta · 2020–26',p:t=>sph(-6.2,106.8,t,1.21),c:'k',al:'r'},{t:'Berkeley · now',p:t=>sph(37.87,-122.27,t,1.21),c:'a',al:'l'}]},
  {g:'glyph',ty:5,cam:{ax:.03,ay:0,sw:.03,off:[.34,0],offP:[0,.33],k:.92,kP:1.33},L:glyphLabels},
@@ -277,16 +277,8 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
    c=shade(mix(spectral(d,uTime),treated?vec3(.74,1.,.34):GC,split),.95,d);
    return p;
   }
-  float g=B.x;float ph=fract(uTime/7.);float am=1.-s5(ph/.62);
-  float kp=clamp(.62+am*.34*sin(ph*23.),0.,1.);float ki=clamp(.4+am*.3*sin(ph*17.),0.,1.);
-  float v=exp(-((kp-.62)*(kp-.62)/.06+(ki-.4)*(ki-.4)/.08));
-  vec3 P0=vec3(-1.6,.55,0.);vec3 I0=vec3(-1.6,-.3,0.);float TW=2.2;
-  if(g<.28){bool ip=g>=.14;float u=fract(g/.14);float bu=ip?.4:.62;float nt=1.-step(.014,abs(u-bu));
-   c=nt>.5?vec4(BL,.6):vec4(GC,.42);s=nt>.5?.9:.8;
-   return (ip?I0:P0)+vec3((nt>.5?bu:u)*TW,(fract(g*977.)-.5)*(nt>.5?.18:.014),0.);}
-  if(g<.44){bool ip=g>=.36;vec3 cn=(ip?I0:P0)+vec3((ip?ki:kp)*TW,0.,.05);c=shade(mix(WH,PALE,v),.42,d);return cn+d*.12;}
-  vec3 col=mix(GC,BL,smoothstep(.15,.8,v));col=mix(col,PALE,smoothstep(.9,1.,v)*.6);
-  float rr=.2+.38*v;c=shade(col,clamp(rr*rr/.34,.14,1.),d);return vec3(1.3,.12,0.)+d*rr;
+  c=vec4(0.);s=.5;
+  return vec3((B.x-.5)*3.7,(B.y-.5)*1.7,(B.w-.5)*.18);
  }
  if(ty<4.5){
   float k=A.z;
