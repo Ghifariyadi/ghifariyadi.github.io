@@ -127,35 +127,15 @@ function balls(){
 
 /* 3: three-dimensional feasible allocation lattice, based on the same synthetic grid as the readouts. */
 function searchField(){
- const st=mk(),R=rng(113),ord=perm(R);
- const source=window.allocationField;
- if(!source)return st;
- const grid=source.grid,win=source.final.v;
- const coord=v=>[-1.30+2.6*v[0]/source.limit,-1.0+2.2*v[2]/source.limit,-1.05+2.2*v[1]/source.limit];
- const best=coord(win);
- let n=0;
- // Every discrete candidate appears once; the remaining particles form the coordinate frame and optimum marker.
- for(const q of grid){
-  const p=coord(q.v);
-  put(st,ord[n++],p[0],p[1],p[2],q.profit>=0?1:0,(q.orders-1000)/1000,q.profit/1800,0);
- }
- const corners=[coord([0,0,0]),coord([source.limit,0,0]),coord([0,source.limit,0]),coord([0,0,source.limit])];
- const edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
- const nEdge=Math.floor((N-grid.length)*.22);
- for(let j=0;j<nEdge;j++){
-  const e=edges[j%6],u=Math.floor(j/6)/Math.max(1,Math.floor(nEdge/6)-1);
-  const p=corners[e[0]].map((v,k)=>lerp(v,corners[e[1]][k],clamp(u)));
-  put(st,ord[n++],p[0],p[1],p[2],2,0,0,0);
- }
- // A second sparse set of points extends the candidate sampling into a luminous volume.
- const nCloud=Math.floor((N-n)*.63);
- for(let j=0;j<nCloud;j++){
-  const q=grid[Math.floor(R()*grid.length)],p=coord(q.v);
-  put(st,ord[n++],p[0],p[1],p[2],q.profit>=0?1:0,(q.orders-1000)/1000,q.profit/1800,1);
- }
- while(n<N){
-  const a=R()*6.283185,z=R()*2-1,rad=Math.sqrt(1-z*z);
-  put(st,ord[n++],best[0],best[1],best[2],3,Math.cos(a)*rad,z,Math.sin(a)*rad);
+ const st=mk(),R=rng(113),ord=perm(R),source=window.allocationField;
+ const grid=source?source.grid:[],nCandidates=Math.min(grid.length,Math.floor(N*.45)),nCore=N-nCandidates;
+ // Core is a conceptual metric; each surrounding candidate retains its computed feasibility.
+ for(let n=0;n<N;n++){
+  const core=n<nCore,k=core?n:n-nCore,count=core?nCore:nCandidates;
+  const y=1-2*(k+.5)/count,rr=Math.sqrt(Math.max(0,1-y*y)),a=k*2.39996323;
+  const q=core?null:grid[k];
+  const band=R(),quality=q?Math.max(0,Math.min(1,(q.orders-1000)/1000)):R();
+  put(st,ord[n],Math.cos(a)*rr,y,Math.sin(a)*rr,core?2:q.profit>=0?1:0,band,quality,0);
  }
  return st;
 }
@@ -238,7 +218,7 @@ const ST=[
   {t:'compare outcomes',p:[0,1.35,0],window:[3.6,12]},
   {t:'illustrative lift',p:[.95,.98,0],c:'a',window:[5,12]},
   {t:'illustration · not observed data',p:[0,-1.5,0],c:'dimc'}]},
- {g:'search',ty:3,cam:{ax:.29,ay:-.62,sw:.095,off:[.30,.01],offP:[.02,.03],k:1.16,kP:1.48},L:[]},
+ {g:'search',ty:3,cam:{ax:.14,ay:0,sw:.07,off:[.32,.01],offP:[0,.10],k:1.08,kP:1.05},L:[]},
  {g:'globe',ty:4,cam:{ax:.3,ay:0,sw:0,off:[.34,0],offP:[0,.28],k:1.05,kP:1.55},
   L:[{t:'Jakarta · 2020–26',p:t=>sph(-6.2,106.8,t,1.21),c:'k',al:'r'},{t:'Berkeley · now',p:t=>sph(37.87,-122.27,t,1.21),c:'a',al:'l'}]},
  {g:'glyph',ty:5,cam:{ax:.03,ay:0,sw:.03,off:[.34,0],offP:[0,.33],k:.92,kP:1.33},L:glyphLabels},
@@ -319,33 +299,37 @@ vec3 pos(float ty,vec4 A,vec4 B,out vec4 c,out float s){
    c=shade(mix(spectral(d,uTime),treated?vec3(.25,.65,1.):GC,split),.95,d);
    return p;
   }
+  // Iterative refinement: a stable core, orbital candidates, then a larger coherent sphere.
   float t=uSolve;
-  float reveal=s5((t+.18-B.w*1.3)/.62);
-  float reject=s5((t-2.50-B.w*.40)/.95);
-  float settle=s5((t-3.55)/1.95);
-  vec3 p=A.xyz;
-  if(A.w>2.5){
-   vec3 dir=vec3(B.x,B.y,B.z);
-   float radius=mix(.82,.11,settle);
-   float halo=s5((t-3.0)/1.2);
-   float spin=(1.-settle)*t*1.15;
-   p+=rY(dir,spin)*radius*(.78+.22*sin(4.*B.w+t*1.2));
-   c=vec4(mix(vec3(.14,.53,.90),vec3(.88,.97,1.),B.w),halo*(.07+.34*settle));
-   s=.65+.30*settle;
-   return p;
+  float grow=s5((t-3.35)/2.20);
+  float collect=s5((t-3.35-B.w*.40)/1.75);
+  float reject=s5((t-2.10-B.w*.60)/1.20);
+  float appear=s5((t+.25-B.w*.60)/.75);
+  vec3 n=normalize(A.xyz);
+  float radius=.77+.49*grow;
+  vec3 normal=rY(n,uTime*.18);
+  if(A.w>1.5){
+   float wave=exp(-18.*abs(n.y-(1.-2.*grow)))*(1.-s5((t-5.25)/.35))*s5((t-3.3)/.4);
+   vec3 base=spectral(normal,uTime);
+   c=shade(mix(base,vec3(.76,.92,1.),wave*.65),.94,normal);
+   s=.90+.20*wave;return normal*radius;
   }
-  if(A.w>1.5){c=vec4(vec3(.25,.49,.71),.13*s5((t+.2)/.9));s=.55;return p;}
   bool feasible=A.w>.5;
-  float shell=(B.z>.5?.46:1.);
-  float lift=clamp(B.x,0.,1.);
-  vec3 cold=vec3(.10,.29,.59),bright=vec3(.35,.75,1.);
-  vec3 co=feasible?mix(cold,bright,pow(lift,.8)):vec3(.96,.38,.27);
-  float alpha=feasible?mix(.65,.24,settle):mix(.60,.015,reject);
-  // Brief sweeping light follows the sampling front; lattice remains in its true coordinates.
-  float front=exp(-pow((B.w-clamp(t/1.65,0.,1.))*8.,2.))*(1.-s5((t-1.4)/.6));
-  p+=vec3(sin(B.w*45.),cos(B.w*33.),sin(B.w*27.))*.10*(1.-reveal);
-  c=vec4(mix(co,vec3(.82,.95,1.),front*.52),alpha*reveal*shell);
-  s=(.70+.36*lift)*(1.+front*.6);
+  float spin=t*1.15+B.x*6.283185;
+  float tilt=.42+.75*B.y;
+  vec3 q=rY(n,spin);
+  q=vec3(q.x,q.y*cos(tilt)-q.z*sin(tilt),q.y*sin(tilt)+q.z*cos(tilt));
+  float orbital=1.31+.34*B.x+.08*sin(spin*1.3);
+  vec3 p=q*orbital;
+  if(feasible){
+   p=mix(p,normal*radius,collect);
+   c=shade(mix(vec3(.25,.63,.98),spectral(normal,uTime),collect),appear*(.62+.30*collect),mix(q,normal,collect));
+   s=.86+.16*collect;
+  }else{
+   p*=1.+reject*.38;
+   c=vec4(vec3(.94,.42,.30),appear*(1.-reject)*.62);
+   s=.77;
+  }
   return p;
  }
  if(ty<4.5){
