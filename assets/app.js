@@ -23,6 +23,14 @@ const STAGGER_HOLD=60;// ms the scroll must sit on a new slide before its text s
 if(location.hash==='#skim'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 const tick=()=>{const t=new Date().toLocaleTimeString('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit'});$$('.clk').forEach(c=>c.textContent=t)};
 tick();setInterval(tick,15000);
+/* Rotating metric names are visual examples, not live business values. */
+const metricToggle=$('.metric-toggle');
+if(metricToggle)metricToggle.addEventListener('click',()=>{
+ const paused=metricToggle.getAttribute('aria-pressed')!=='true';
+ metricToggle.setAttribute('aria-pressed',String(paused));
+ metricToggle.setAttribute('aria-label',paused?'Resume metric rotation':'Pause metric rotation');
+ const line=metricToggle.closest('.metric-line');if(line)line.classList.toggle('is-paused',paused);
+});
 $$('.copy').forEach(b=>b.addEventListener('click',async()=>{const st=$('.st',b);let ok=false;
  try{await navigator.clipboard.writeText(b.dataset.v);ok=true}catch(e){}
  if(!ok){const r=document.createRange();r.selectNodeContents($('.addr',b));const g=getSelection();g.removeAllRanges();g.addRange(r)}
