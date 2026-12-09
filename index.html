@@ -594,41 +594,20 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 .js #s0.on .scroll-cue svg{animation:scroll-breathe 2.5s cubic-bezier(.4,0,.3,1) infinite}
 @keyframes scroll-breathe{0%,100%{transform:translateY(-3px);opacity:.65}50%{transform:translateY(5px);opacity:1}}
 #s-approach .chapter-in{justify-content:center;align-items:center;text-align:center}
-.chapter-title-wrap{width:100%;max-width:1200px;perspective:900px;perspective-origin:50% 50%}
-.chapter-title{position:relative;transform-style:preserve-3d;font:500 clamp(64px,10.4vw,152px)/.94 var(--f);letter-spacing:-.075em;margin:0;color:#F2F2EF}
-.chapter-line{display:block;transform-style:preserve-3d;position:relative;padding:.05em .08em .09em}
-.chapter-line>span{display:block;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform,opacity}
-.chapter-title em{font-style:normal;color:#B2D7F5}
-.js #s-approach .chapter-line>span{opacity:0;transform:translate3d(0,.6em,-520px) rotateX(-76deg) rotateY(-24deg);transition:transform .48s cubic-bezier(.7,0,.85,.45),opacity .32s}
-.js #s-approach .chapter-line-b>span{transform:translate3d(.6em,0,-680px) rotateY(68deg) rotateX(12deg)}
-.js #s-approach .chapter-line-c>span{transform:translate3d(-.3em,-.25em,-800px) rotateY(-60deg) rotateX(40deg)}
-.js #s-approach.past .chapter-line>span{transform:translate3d(0,-.7em,320px) rotateX(50deg);opacity:0}
-.js #s-approach.on .chapter-line>span{animation:chapter-flight 1.36s cubic-bezier(.2,.7,.2,1) both;animation-delay:.12s}
-.js #s-approach.on .chapter-line-b>span{animation-name:chapter-flight-b;animation-delay:.25s}
-.js #s-approach.on .chapter-line-c>span{animation-name:chapter-flight-c;animation-delay:.4s}
-@keyframes chapter-flight{
- 0%{opacity:0;transform:translate3d(0,.7em,-600px) rotateX(-78deg) rotateY(-22deg)}
- 40%{opacity:1;transform:translate3d(0,-.06em,75px) rotateX(12deg) rotateY(4deg)}
- 73%{opacity:1;transform:translate3d(0,.015em,-10px) rotateX(-2deg)}
- 100%{opacity:1;transform:translate3d(0,0,0) rotateX(0deg) rotateY(0deg)}
-}
-@keyframes chapter-flight-b{
- 0%{opacity:0;transform:translate3d(.65em,0,-700px) rotateY(70deg) rotateX(18deg)}
- 43%{opacity:1;transform:translate3d(-.035em,0,55px) rotateY(-8deg)}
- 100%{opacity:1;transform:translate3d(0,0,0) rotateY(0deg)}
-}
-@keyframes chapter-flight-c{
- 0%{opacity:0;transform:translate3d(-.45em,.25em,-820px) rotateY(-64deg) rotateX(35deg)}
- 43%{opacity:1;transform:translate3d(.04em,-.015em,65px) rotateY(9deg) rotateX(-4deg)}
- 100%{opacity:1;transform:translate3d(0,0,0) rotateY(0deg) rotateX(0deg)}
-}
+.chapter-title-wrap{width:100%;max-width:1100px}
+.chapter-title{font:450 clamp(44px,7.2vw,102px)/1.08 var(--f);letter-spacing:-.058em;margin:0;color:#F2F2EF}
+.chapter-line{display:block;overflow:hidden;padding:0 .06em .07em}
+.chapter-line>span{display:block}
+.js #s-approach .chapter-line>span{opacity:0;transform:translateY(.42em);transition:transform .45s cubic-bezier(.4,0,.7,1),opacity .32s ease}
+.js #s-approach.past .chapter-line>span{transform:translateY(-.25em)}
+.js #s-approach.on .chapter-line>span{opacity:1;transform:translateY(0);transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .8s ease;transition-delay:.12s}
+.js #s-approach.on .chapter-line:nth-child(2)>span{transition-delay:.23s}
 .chapter-next{position:absolute;bottom:calc(clamp(24px,5svh,56px) + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid #303034;text-decoration:none;color:#C2C2C4;transition:background .2s,color .2s}
 .chapter-next:hover{background:#252527;color:white}
 .js #s-approach .chapter-next{opacity:0;transition:opacity .25s ease,background .2s,color .2s}
-.js #s-approach.on .chapter-next{opacity:1;transition-delay:1.15s,0s,0s}
+.js #s-approach.on .chapter-next{opacity:1;transition-delay:.65s,0s,0s}
 @media(max-width:720px){
- .chapter-title-wrap{perspective:650px}
- .chapter-title{font-size:clamp(48px,13vw,76px);letter-spacing:-.065em}
+ .chapter-title{font-size:clamp(32px,8.6vw,60px);letter-spacing:-.05em}
  #s0 .hint{bottom:calc(15px + env(safe-area-inset-bottom))}
  #s0 .scroll-cue{font-size:10px;gap:2px}
  #s0 .scroll-cue svg{width:32px;height:32px}
@@ -785,6 +764,8 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
 #s0 .hero-copy .metric-window{flex:none;width:max-content;max-width:none}
 #s0 .hero-copy .hero-tail{display:block!important;white-space:nowrap}
 @media(max-width:720px){#s0 .hero-copy{font-size:clamp(13px,4.2vw,20px);letter-spacing:-.045em;width:100%;max-width:none;line-height:1.28}#s0 .hero-copy .hero-opening{gap:.24em}#s0 .hero-copy .metric-line{gap:.24em}}
+
+#s4 .career-rows .company-affiliation{display:inline;font-size:.65em;font-weight:400;letter-spacing:0;color:#A7A7A6;white-space:normal}
 </style>
 </head>
 <body>
@@ -801,7 +782,7 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
  <section class="slide" id="s0" aria-label="Introduction">
   <div class="in">
    <div class="fx">
-    <p class="hero-greeting">Hi, I’m Ghif <span class="hero-wave" aria-hidden="true">👋</span></p>
+    <p class="hero-greeting">Hi, I’m Ghif</p>
     <h1 class="l1 hero-copy">
      <span class="sr-only">I figure out which levers move business metrics, then test whether they actually did</span>
      <span class="hero-opening"><span class="hero-line hero-lead" aria-hidden="true">I figure out which levers</span>
@@ -823,7 +804,7 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
  <section class="slide chapter-slide" id="s-approach" aria-labelledby="approach-title">
   <div class="in chapter-in">
    <div class="chapter-title-wrap">
-    <h2 id="approach-title" class="chapter-title"><span class="chapter-line chapter-line-a"><span>How I</span></span><span class="chapter-line chapter-line-b"><span>approach</span></span><span class="chapter-line chapter-line-c"><span><em>problems</em></span></span></h2>
+    <h2 id="approach-title" class="chapter-title"><span class="chapter-line"><span>How I approach</span></span><span class="chapter-line"><span>problems</span></span></h2>
    </div>
    <a class="chapter-next" href="#s-understand" aria-label="Continue to the first step"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
   </div>
@@ -920,7 +901,7 @@ html:not(.js) #s5 .marquee-group[aria-hidden],.nogl #s5 .marquee-group[aria-hidd
     <h2 class="ttl" id="ex">From Jakarta to Berkeley</h2>
     <dl class="rows career-rows">
      <div><dt>Now</dt><dd><span class="row-primary">UC Berkeley</span><span class="row-role">Master of Computational Social Science</span><span class="row-detail">Expected May 2027</span></dd></div>
-     <div><dt>2025–26</dt><dd><span class="row-primary">Gojek</span><span class="row-role">Senior Analyst, Transport Strategic Insight</span><span class="row-detail">Southeast Asian ride-hailing marketplace</span></dd></div>
+     <div><dt>2025–26</dt><dd><span class="row-primary">Gojek <span class="company-affiliation">(part of GoTo Group)</span></span><span class="row-role">Senior Analyst, Transport Strategic Insight</span><span class="row-detail">Southeast Asian ride-hailing marketplace</span></dd></div>
      <div><dt>2023–25</dt><dd><span class="row-primary">Katadata</span><span class="row-role">Data &amp; Analytics Specialist</span><span class="row-detail">Indonesian business media &amp; research</span></dd></div>
      <div><dt>2021–23</dt><dd><span class="row-primary">Technology companies</span><span class="row-role">Analytics roles across Indonesian tech</span></dd></div>
      <div><dt>2020</dt><dd><span class="row-primary">Universitas Tazkia</span><span class="row-role">Bachelor of Economics</span></dd></div>
