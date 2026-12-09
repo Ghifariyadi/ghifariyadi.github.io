@@ -210,7 +210,7 @@ button{font:inherit;color:inherit}
 .js .move-word{display:inline-block;animation:move-impulse 1.1s cubic-bezier(.22,.85,.22,1) infinite both;animation-play-state:paused;transform-origin:100% 60%}
 .js #s0.on .move-word{animation-play-state:running}
 .js #s0.on .metric-line.is-paused .move-word{animation-play-state:paused}
-@keyframes move-impulse{0%,58%,100%{transform:translate3d(0,0,0)}68%{transform:translate3d(-.25em,.10em,0) rotate(-5deg) scale(.94)}83%{transform:translate3d(.10em,-.16em,0) rotate(5deg) scale(1.10)}94%{transform:translate3d(-.025em,.025em,0) rotate(-1deg)}}
+@keyframes move-impulse{0%,54%,100%{transform:translate3d(0,0,0)}65%{transform:translate3d(-.42em,0,0)}77%{transform:translate3d(.26em,0,0)}89%{transform:translate3d(-.06em,0,0)}}
 @media(max-width:370px){.metric-window{font-size:clamp(14px,4.4vw,17px)}}
 @media(prefers-reduced-motion:reduce){.js .move-word{animation:none!important}}
 
@@ -264,3 +264,11 @@ button{font:inherit;color:inherit}
 }
 @media(prefers-reduced-motion:reduce){.js #s0 .move-word{animation:none!important}}
 @media print{#s3 .solver,#s3.on .solver,#s3 .sol-head,#s3 .sol-statusline,#s3 .sol-end{position:static;inset:auto;display:block;transform:none;text-align:left}}
+
+/* Horizontal impact: the verb pushes the metric reel, then both settle. */
+.js .metric-window{animation:metric-impact 1.1s cubic-bezier(.22,.85,.22,1) infinite both;animation-play-state:paused}
+.js #s0.on .metric-window{animation-play-state:running}
+.js #s0.on .metric-line.is-paused .metric-window{animation-play-state:paused}
+@keyframes metric-impact{0%,65%,100%{transform:translate3d(0,0,0)}77%{transform:translate3d(.20em,0,0)}89%{transform:translate3d(.04em,0,0)}}
+@media(prefers-reduced-motion:reduce){.js .metric-window{animation:none!important}}
+@media print{.js .metric-window,.js .move-word{animation:none!important}}
