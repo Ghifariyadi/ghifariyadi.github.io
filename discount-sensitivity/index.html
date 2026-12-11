@@ -532,7 +532,7 @@ h2{font-weight:550;letter-spacing:-.04em}
 .rv{transition-timing-function:cubic-bezier(.16,1,.3,1)}
 
 /* hero layout: copy left, 3D mark right (like the main site); on phones the mark sits above the copy */
-@media (min-width:900px){.hero .mid{justify-items:start;text-align:left;max-width:1240px;padding-right:44vw}.hero h1{max-width:11em;font-size:clamp(40px,4.6vw,74px)}.hero .lede{margin-left:0}}
+@media (min-width:900px){.hero .mid{justify-items:start;text-align:left;max-width:1320px;padding-right:0}.hero .mid>*{max-width:min(620px,48vw)}.hero h1{max-width:14ch;font-size:clamp(40px,4.3vw,70px);line-height:1.02}.hero .lede{margin-left:0;max-width:30em}}
 @media (max-width:899px){.hero .mid{align-self:end;padding-top:46svh;padding-bottom:0}.hero h1{font-size:clamp(32px,9vw,44px)}.hero .lede{margin:18px 0 24px}.hero .cue{visibility:hidden}}
 </style>
 </head>
@@ -797,54 +797,58 @@ function onScroll(){ tk = false; if (RM) return; const yy = scrollY, h = innerHe
   const r = br.getBoundingClientRect(), q = Math.min(1, Math.max(0, (h - r.top) / (h * .8))); br.style.transform = `translateY(${(1 - q) * 40}px) scale(${.95 + q * .05}) rotateX(${(1 - q) * 5}deg)`; }
 addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(onScroll); } }, { passive:true }); onScroll();
 
-// ---------- Hero mark: a big 3D percent sign built from lit dots (discounts, without implying any data) ----------
+// ---------- Hero mark: a 3D percent sign drawn as an even halftone of round dots (discounts, without implying any data) ----------
 (() => {
   const cv = document.getElementById('orb'); if (!cv) return; const g = cv.getContext('2d');
-  const small = Math.min(innerWidth, innerHeight) < 700, D = .34;                 // extrusion depth
-  const rnd = (() => { let t = 7; return () => { t = t + 0x6D2B79F5 | 0; let r = Math.imul(t ^ t >>> 15, 1 | t); r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r; return ((r ^ r >>> 14) >>> 0) / 4294967296; }; })();
-  // shape: two rings and a slash
+  const small = Math.min(innerWidth, innerHeight) < 700, D = .3, h = small ? .036 : .027;          // depth, dot spacing
   const RG = [[-.56, .6], [.56, -.6]], RO = .36, RI = .17, SL = { a:[-.62, -1.02], b:[.62, 1.02], w:.2 };
-  const sd = SL.b.map((v, k) => v - SL.a[k]), sl = Math.hypot(sd[0], sd[1]), su = [sd[0] / sl, sd[1] / sl], sn = [-su[1], su[0]];
-  const inRing = (x, y) => RG.some(([cx, cy]) => { const r = Math.hypot(x - cx, y - cy); return r <= RO && r >= RI; });
-  const inSlash = (x, y) => { const px = x - SL.a[0], py = y - SL.a[1], t = px * su[0] + py * su[1], n = px * sn[0] + py * sn[1]; return t >= 0 && t <= sl && Math.abs(n) <= SL.w / 2; };
-  const pts = [];      // x, y, z, nx, ny, nz, face(1) or wall(0)
-  const NF = small ? 2600 : 4200, NW = small ? 2200 : 3600;
-  while (pts.length < NF * 7) { const x = (rnd() * 2 - 1) * 1.05, y = (rnd() * 2 - 1) * 1.1; if (!inRing(x, y) && !inSlash(x, y)) continue; const f = rnd() < .5 ? 1 : -1; pts.push(x, y, f * D / 2, 0, 0, f, 1); }
-  const wall = (x, y, nx, ny) => pts.push(x, y, (rnd() - .5) * D, nx, ny, 0, 0);
-  for (let i = 0; i < NW; i++) { const r = rnd(), z = 0;
-    if (r < .62) { const [cx, cy] = RG[rnd() < .5 ? 0 : 1], a = rnd() * 6.2832, outer = rnd() < .66, rr = outer ? RO : RI, s = outer ? 1 : -1; wall(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, Math.cos(a) * s, Math.sin(a) * s); }
-    else { const t = rnd() * sl, side = rnd() < .5 ? 1 : -1, x = SL.a[0] + su[0] * t + sn[0] * side * SL.w / 2, y = SL.a[1] + su[1] * t + sn[1] * side * SL.w / 2; if (!inRing(x, y)) wall(x, y, sn[0] * side, sn[1] * side); } }
+  const sd = [SL.b[0] - SL.a[0], SL.b[1] - SL.a[1]], sl = Math.hypot(sd[0], sd[1]), su = [sd[0] / sl, sd[1] / sl], sn = [-su[1], su[0]];
+  const ring = (x, y) => RG.some(([cx, cy]) => { const r = Math.hypot(x - cx, y - cy); return r <= RO && r >= RI; });
+  const slash = (x, y) => { const px = x - SL.a[0], py = y - SL.a[1], t = px * su[0] + py * su[1], n = px * sn[0] + py * sn[1]; return t >= 0 && t <= sl && Math.abs(n) <= SL.w / 2; };
+  const pts = [];                                                   // x, y, z, nx, ny, nz, face
+  // faces: hexagonal grid, so the dots sit evenly like a print halftone
+  for (let row = 0, y = -1.1; y <= 1.1; row++, y += h * .866) for (let x = -1.05 + (row % 2) * h / 2; x <= 1.05; x += h) {
+    if (!ring(x, y) && !slash(x, y)) continue; pts.push(x, y, D / 2, 0, 0, 1, 1, x, y, -D / 2, 0, 0, -1, 1); }
+  // walls: even rows along every edge
+  const rows = Math.max(3, Math.round(D / h)), wz = k => -D / 2 + D * (k + .5) / rows;
+  const edge = (x, y, nx, ny) => { for (let k = 0; k < rows; k++) pts.push(x, y, wz(k), nx, ny, 0, 0); };
+  RG.forEach(([cx, cy]) => [[RO, 1], [RI, -1]].forEach(([r, s]) => { const n = Math.round(6.2832 * r / h); for (let i = 0; i < n; i++) { const a = (i + (s < 0 ? .5 : 0)) / n * 6.2832; edge(cx + Math.cos(a) * r, cy + Math.sin(a) * r, Math.cos(a) * s, Math.sin(a) * s); } }));
+  [-1, 1].forEach(side => { const n = Math.round(sl / h); for (let i = 0; i <= n; i++) { const t = i / n * sl, x = SL.a[0] + su[0] * t + sn[0] * side * SL.w / 2, y = SL.a[1] + su[1] * t + sn[1] * side * SL.w / 2; if (!ring(x, y)) edge(x, y, sn[0] * side, sn[1] * side); } });
+  [0, sl].forEach((t, e) => { const n = Math.round(SL.w / h); for (let i = 0; i <= n; i++) { const o = (i / n - .5) * SL.w, x = SL.a[0] + su[0] * t + sn[0] * o, y = SL.a[1] + su[1] * t + sn[1] * o; edge(x, y, su[0] * (e ? 1 : -1), su[1] * (e ? 1 : -1)); } });
   const N = pts.length / 7, P = new Float32Array(pts), S = new Float32Array(N * 2);
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   for (let i = 0; i < N; i++) { S[i*2] = rnd() - .5; S[i*2+1] = rnd() - .5; }
-  const L = [-.5, .55, .67]; let W = 0, H = 0, dpr = 1, mx = 0, my = 0, tmx = 0, tmy = 0, t0 = performance.now(), vis = true;
+  const L = [-.45, .5, .74]; let W = 0, H = 0, dpr = 1, mx = 0, my = 0, tmx = 0, tmy = 0, t0 = performance.now(), vis = true;
   const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
   new ResizeObserver(size).observe(cv); size();
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; } }, { passive:true });
   new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(cv);
   const s5 = x => { x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (x * 6 - 15) + 10); };
-  const order = new Uint32Array(N), zz = new Float32Array(N), sx = new Float32Array(N), sy = new Float32Array(N), al = new Float32Array(N), sz = new Float32Array(N), bl = new Uint8Array(N);
+  const order = new Uint32Array(N), zz = new Float32Array(N), sx = new Float32Array(N), sy = new Float32Array(N), al = new Float32Array(N), rr = new Float32Array(N), fc = new Uint8Array(N);
   const draw = now => {
     if (vis || RM) {
-      const T = RM ? 2 : (now - t0) / 1000, intro = RM ? 1 : Math.min(1, T / 2.8);
-      mx += (tmx - mx) * .035; my += (tmy - my) * .035;
-      const ay = .55 * Math.sin(T * .32) + mx * .7, ax = -.22 + .12 * Math.sin(T * .23) + my * .4, az = .06 * Math.sin(T * .19);
-      const ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax), cc = Math.cos(az), sc = Math.sin(az);
-      const wide = W >= 900, R = wide ? Math.min(W * .2, H * .36) : Math.min(W * .3, H * .155), cx = wide ? W * .74 : W / 2, cy = (wide ? H * .5 : H * .265) + Math.sin(T * .8) * 6, cam = 3.2;
-      for (let i = 0; i < N; i++) { const o = i * 7; let x = P[o], y = P[o+1], z = P[o+2], nx = P[o+3], ny = P[o+4], nz = P[o+5];
-        let x0 = cc * x - sc * y, y0 = sc * x + cc * y; x = x0; y = y0; x0 = cc * nx - sc * ny; const ny0 = sc * nx + cc * ny; nx = x0; ny = ny0;
+      const T = RM ? 0 : (now - t0) / 1000, intro = RM ? 1 : Math.min(1, T / 2.6);
+      mx += (tmx - mx) * .03; my += (tmy - my) * .03;
+      const ay = -.42 + .22 * Math.sin(T * .22) + mx * .35, ax = -.16 + .06 * Math.sin(T * .17) + my * .2;   // turned a little, gently swaying
+      const ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax);
+      const wide = W >= 900, R = wide ? Math.min(W * .17, H * .3) : Math.min(W * .3, H * .155);
+      const cx = wide ? W * .72 : W / 2, cy = (wide ? H * .53 : H * .265) + Math.sin(T * .6) * 4, cam = 3.4, dot = Math.max(1.1, h * R * .27);
+      for (let i = 0; i < N; i++) { const o = i * 7, x = P[o], y = P[o+1], z = P[o+2], nx = P[o+3], ny = P[o+4], nz = P[o+5];
         const x1 = ca * x + sa * z, z1 = -sa * x + ca * z, y2 = cb * y - sb * z1, z2 = sb * y + cb * z1;
         const n1 = ca * nx + sa * nz, nz1 = -sa * nx + ca * nz, n2 = cb * ny - sb * nz1, nz2 = sb * ny + cb * nz1;
-        const lit = Math.max(0, n1 * L[0] + n2 * L[1] + nz2 * L[2]), facing = Math.max(0, nz2), per = cam / (cam - z2);
-        const k = s5(intro * 1.4 - (i % 113) / 113 * .4);
-        sx[i] = cx + (x1 * per * R) * k + S[i*2] * W * .9 * (1 - k); sy[i] = cy - (y2 * per * R) * k + S[i*2+1] * H * .9 * (1 - k);
-        zz[i] = z2; al[i] = (.1 + .7 * lit * lit + .25 * facing) * (.3 + .7 * k); sz[i] = (1.2 + 1.2 * per * (.6 + .4 * facing)) * (small ? 1.05 : 1.45); bl[i] = P[o+6] && nz2 > 0 ? 1 : 0; order[i] = i; }
+        const lit = Math.max(0, n1 * L[0] + n2 * L[1] + nz2 * L[2]), per = cam / (cam - z2);
+        const k = s5(intro * 1.35 - (i % 101) / 101 * .35);
+        sx[i] = cx + x1 * per * R * k + S[i*2] * W * .7 * (1 - k); sy[i] = cy - y2 * per * R * k + S[i*2+1] * H * .7 * (1 - k);
+        zz[i] = z2; fc[i] = P[o+6] && nz2 > 0 ? 1 : 0;
+        al[i] = (fc[i] ? .5 + .45 * lit : (P[o+6] ? .06 : .18 + .55 * lit)) * (.25 + .75 * k);
+        rr[i] = dot * per * (fc[i] ? 1 : .85); order[i] = i; }
       order.sort((a, b) => zz[a] - zz[b]);
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-      const sh = g.createRadialGradient(cx, cy + R * 1.45, 0, cx, cy + R * 1.45, R * 1.1); sh.addColorStop(0, `rgba(20,24,27,${(.16 * intro).toFixed(3)})`); sh.addColorStop(1, 'rgba(20,24,27,0)');
-      g.save(); g.translate(cx, cy + R * 1.45); g.scale(1, .18); g.translate(-cx, -(cy + R * 1.45)); g.fillStyle = sh; g.beginPath(); g.arc(cx, cy + R * 1.45, R * 1.1, 0, 6.2832); g.fill(); g.restore();
+      const sy0 = cy + R * 1.4, sh = g.createRadialGradient(cx, sy0, 0, cx, sy0, R * 1.05); sh.addColorStop(0, `rgba(20,24,27,${(.13 * intro).toFixed(3)})`); sh.addColorStop(1, 'rgba(20,24,27,0)');
+      g.save(); g.translate(cx, sy0); g.scale(1, .16); g.translate(-cx, -sy0); g.fillStyle = sh; g.beginPath(); g.arc(cx, sy0, R * 1.05, 0, 6.2832); g.fill(); g.restore();
       for (let n = 0; n < N; n++) { const i = order[n];
-        g.fillStyle = bl[i] ? `rgba(46,134,209,${Math.min(1, .25 + al[i]).toFixed(3)})` : `rgba(20,24,27,${Math.min(1, .12 + al[i] * .8).toFixed(3)})`;
-        g.fillRect(sx[i] - sz[i] / 2, sy[i] - sz[i] / 2, sz[i], sz[i]); }
+        g.fillStyle = fc[i] ? `rgba(46,134,209,${al[i].toFixed(3)})` : `rgba(28,34,44,${al[i].toFixed(3)})`;
+        g.beginPath(); g.arc(sx[i], sy[i], rr[i], 0, 6.2832); g.fill(); }
     }
     if (!RM) requestAnimationFrame(draw);
   };
