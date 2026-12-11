@@ -69,7 +69,7 @@ const spring=dt=>{
  sC=o;if(Math.abs(sC-sT)<1e-4&&Math.abs(sV)<1e-3){sC=sT;sV=0}};
 
 /* text: fixed layers. The one you leave fades and drifts with raw scroll; the one you reach reveals line by line */
-const RV=slides.map(s=>$$('.name,.l1,.who,.step>*,.ttl,.rows>div,.copy,.links,.foot,.hint,.skill-stack,.skill-theatre,.globe-hint',s));
+const RV=slides.map(s=>$$('.name,.l1,.who,.step>*,.ttl,.rows>div,.copy,.links,.foot,.hint,.skill-stack,.skill-theatre,.globe-hint,.proj-sub,.proj-filters,.proj-list>li,.proj-pane',s));
 const skillPause=$('#skill-pause');if(skillPause)skillPause.addEventListener('click',()=>{const paused=skillPause.getAttribute('aria-pressed')!=='true';skillPause.setAttribute('aria-pressed',String(paused));skillPause.textContent=paused?'Play':'Pause';$('#skill-reel').classList.toggle('paused',paused);});
 RV.forEach(l=>l.forEach((e,j)=>{e.classList.add('rv');e.style.setProperty('--i',j)}));
 // Reveal words as a typographic cascade; preserve text, spaces, and accessible headings.
@@ -240,6 +240,7 @@ const ST=[
  {g:'globe',ty:4,cam:{ax:.3,ay:0,sw:0,off:[.34,0],offP:[0,.43],k:1.05,kP:1.23,capP:.64},
   L:[{t:'CGK',p:t=>sph(-6.12556,106.65583,t,1.21),c:'k',al:'r'},{t:'SFO',p:t=>sph(37.61889,-122.375,t,1.21),c:'a',al:'l'}]},
  {g:'balls',ty:5,cam:{ax:.03,ay:0,sw:.03,off:[.34,0],offP:[0,.22],k:.92,kP:1.1},L:[]},
+ {g:'balls',ty:7,cam:{ax:.04,ay:0,sw:0,off:[0,0],offP:[0,0],k:.14,kP:.14},L:[]},   // projects: a quiet, mostly empty scene behind the list
  {g:'balls',ty:0,cam:{ax:.2,ay:.1,sw:.06,off:[.36,0],offP:[0,.5],k:.9,kP:.8},L:[]}];
 
 const VS=`precision highp float;
